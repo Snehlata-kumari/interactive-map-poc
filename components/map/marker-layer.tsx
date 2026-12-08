@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { Marker } from "@/lib/schema";
+import type { Marker, MarkerCategory, Point } from "@/lib/schema";
 import { PANEL, cx } from "../ui";
 import { useStage } from "./map-stage";
 
@@ -10,8 +10,10 @@ const STEM = 18;
 
 /** Fixed-size pins (schools, malls…) placed with `toScreen`, so they stay
  *  readable at any zoom. Clicking one opens its card or zooms into `link`. */
-export function MarkerLayer({ markers, selectedId, onActivate }: {
+export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }: {
   markers: Marker[];
+  /** The project's markerCategories: pin colour, compact pins. */
+  categories?: Record<string, MarkerCategory>;
   selectedId?: string | null;
   onActivate: (id: string) => void;
 }) {
@@ -20,6 +22,23 @@ export function MarkerLayer({ markers, selectedId, onActivate }: {
     <>
       {markers.map((m) => {
         const { x, y } = toScreen(m.point);
+        const cat = m.category ? categories[m.category] : undefined;
+        if (cat?.compact)
+          return (
+            <button
+              key={m.id}
+              type="button"
+              data-id={m.id}
+              onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
+              aria-pressed={m.id === selectedId}
+              aria-label={`${m.label} (${cat.label})`}
+              title={m.label}
+              className={cx("absolute grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-transform hover:scale-125", m.id === selectedId && "scale-125 ring-brand")}
+              style={{ left: x, top: y, background: cat.color ?? "var(--color-brand)" }}
+            >
+              {m.icon ? <Image src={m.icon} alt="" width={24} height={24} sizes="24px" className="size-6 rounded-full" /> : cat.label.charAt(0)}
+            </button>
+          );
         return (
           <button
             key={m.id}
@@ -36,12 +55,12 @@ export function MarkerLayer({ markers, selectedId, onActivate }: {
               className="pointer-events-none absolute top-full left-1/2 w-0.5 -translate-x-1/2 bg-ink/80 ring-1 ring-surface/80"
               style={{ height: STEM }}
             >
-              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface" />
+              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface" style={cat?.color ? { background: cat.color } : undefined} />
             </span>
             {m.icon ? (
               <Image src={m.icon} alt="" width={22} height={22} sizes="22px" className="size-[22px] rounded-full" />
             ) : (
-              <span className="size-[22px] rounded-full bg-brand" aria-hidden />
+              <span className="size-[22px] rounded-full bg-brand" style={cat?.color ? { background: cat.color } : undefined} aria-hidden />
             )}
             {m.label}
           </button>
@@ -51,17 +70,44 @@ export function MarkerLayer({ markers, selectedId, onActivate }: {
   );
 }
 
-/** The hovered/focused hotspot's name, above its centroid. */
-export function Tooltip({ text, at }: { text: string; at: [number, number] }) {
+/** The hovered/focused hotspot's name (and a second line), above its centroid. */
+export function Tooltip({ text, sub, at }: { text: string; sub?: string; at: Point }) {
   const { toScreen } = useStage();
   const { x, y } = toScreen(at);
   return (
     <div
       role="tooltip"
-      className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-control bg-ink/90 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-white shadow-panel"
+      className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-control bg-ink/90 px-2.5 py-1 text-center text-xs font-medium whitespace-nowrap text-white shadow-panel"
       style={{ left: x, top: y - 8 }}
     >
       {text}
+      {sub && <span className="block text-[11px] font-normal text-white/75">{sub}</span>}
     </div>
+  );
+}
+
+/** Always-visible name tags at hotspot centroids (scene.showLabels). Not
+ *  interactive: the polygon under each one is the button. */
+export function HotspotLabels({ labels }: { labels: { id: string; text: string; at: Point }[] }) {
+  const { toScreen } = useStage();
+  return (
+    <>
+      {labels.map((l) => {
+        const { x, y } = toScreen(l.at);
+        // "Master Bedroom · 3.80 × 4.10 m": name, then the rest on a smaller line.
+        const [name, ...rest] = l.text.split(" · ");
+        return (
+          <span
+            key={l.id}
+            aria-hidden
+            className="pointer-events-none absolute -translate-1/2 rounded-control bg-surface/95 px-2.5 py-1 text-center text-[11px] leading-tight font-semibold whitespace-nowrap shadow-panel"
+            style={{ left: x, top: y }}
+          >
+            <span className="block tracking-wide uppercase">{name}</span>
+            {rest.length > 0 && <span className="block text-[10px] font-normal text-ink-muted">{rest.join(" · ")}</span>}
+          </span>
+        );
+      })}
+    </>
   );
 }

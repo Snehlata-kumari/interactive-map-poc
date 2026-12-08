@@ -1,5 +1,25 @@
 /** Scene tree helpers, colours and data checks — pure, shared by client and BFF. */
-import type { ContentPatch, Hotspot, Point, Project, Scene, Unit } from "./schema";
+import type { ContentPatch, Hotspot, Point, Project, Scene, Unit, ValueField } from "./schema";
+
+/** Any parsed JSON as a Project: an empty or partial file (`{}`) becomes an
+ *  empty project, so the UI shows "No map data yet" instead of crashing. */
+export function toProject(json: unknown): Project {
+  const raw = (json && typeof json === "object" && !Array.isArray(json) ? json : {}) as Partial<Project>;
+  return {
+    ...raw,
+    name: typeof raw.name === "string" ? raw.name : "",
+    rootScene: typeof raw.rootScene === "string" ? raw.rootScene : "",
+    scenes: Array.isArray(raw.scenes) ? raw.scenes : [],
+  };
+}
+
+/** "AED 3,412,790" / "157.75 sq m". */
+export const formatValue = (v: number, field: ValueField) =>
+  `${field.prefix ? `${field.prefix} ` : ""}${v.toLocaleString()}${field.unit ? ` ${field.unit}` : ""}`;
+
+/** Scenes with a `floor` that open from `from`, top floor first (floor picker). */
+export const floorsOf = (p: Project, from: Scene) =>
+  p.scenes.filter((s) => s.floor !== undefined && opensFrom(from, s)).sort((a, b) => b.floor! - a.floor!);
 
 export const getScene = (p: Project, id: string) => p.scenes.find((s) => s.id === id);
 
@@ -21,10 +41,15 @@ export function scenePath(p: Project, id: string): string {
   return scene ? chainPath(p, sceneChain(p, scene)) : "/";
 }
 
-/** Can `to` be opened from `from`? Its parent, or a hotspot / marker links to it.
- *  A scene linked from several places (a shared floor plan) has several. */
+/** A scene opens from its parent, from any other side of its parent
+ *  (`angles`: a floor opens from every view of its building), or via a link,
+ *  also one to another side of it (Change View keeps working on that path). */
 export const opensFrom = (from: Scene, to: Scene) =>
-  to.parent === from.id || !!from.hotspots?.some((h) => h.link === to.id) || !!from.markers?.some((m) => m.link === to.id);
+  to.parent === from.id || !!(to.parent && from.angles?.some((a) => a.scene === to.parent)) ||
+  linksTo(from, to.id) || !!to.angles?.some((a) => linksTo(from, a.scene));
+
+const linksTo = (from: Scene, id: string) =>
+  !!from.hotspots?.some((h) => h.link === id) || !!from.markers?.some((m) => m.link === id);
 
 /** The chain a URL walks (root → … → scene), or undefined (→ 404). Each step
  *  must open from the one before, so the URL keeps the path actually taken. */
@@ -107,8 +132,12 @@ export function checkProject(p: Project): string[] {
   for (const s of p.scenes ?? []) {
     if (s.parent && !ids.has(s.parent)) problems.push(`scene "${s.id}": parent "${s.parent}" not found`);
     if (s.colorBy && !p.categories?.[s.colorBy]) problems.push(`scene "${s.id}": colorBy "${s.colorBy}" not a category`);
+    if (s.focus && !s.focus.every((n) => n >= 0 && n <= 100)) problems.push(`scene "${s.id}": focus must be image percentages (0–100)`);
+    if (s.hotspotColor && !/^#[0-9a-f]{6}$/i.test(s.hotspotColor)) problems.push(`scene "${s.id}": hotspotColor "${s.hotspotColor}" is not a #rrggbb colour`);
     for (const c of s.filters?.categories ?? []) if (!p.categories?.[c]) problems.push(`scene "${s.id}": filter "${c}" not a category`);
     for (const v of s.filters?.ranges ?? []) if (!p.values?.[v]) problems.push(`scene "${s.id}": range filter "${v}" not a value`);
+    for (const a of s.angles ?? []) if (!ids.has(a.scene)) problems.push(`scene "${s.id}": angle "${a.label}" → "${a.scene}" not a scene`);
+    if (s.angles?.length && !s.angles.some((a) => a.scene === s.id)) problems.push(`scene "${s.id}": angles should list this scene too`);
     for (const h of s.hotspots ?? []) {
       if (h.points.length < 3 || !h.points.every(pct)) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);
       if (h.link && !ids.has(h.link)) problems.push(`${s.id}/${h.id}: link "${h.link}" not a scene`);
@@ -121,7 +150,17 @@ export function checkProject(p: Project): string[] {
       }
       for (const v of Object.keys(h.values ?? {})) if (!p.values?.[v]) problems.push(`${s.id}/${h.id}: value "${v}" not defined in values`);
     }
-    for (const m of s.markers ?? []) if (!pct(m.point)) problems.push(`${s.id}/${m.id}: point not in 0–100`);
+    for (const m of s.markers ?? []) {
+      if (!pct(m.point)) problems.push(`${s.id}/${m.id}: point not in 0–100`);
+      if (m.category && !p.markerCategories?.[m.category]) problems.push(`${s.id}/${m.id}: category "${m.category}" not in markerCategories`);
+      if (m.link && !ids.has(m.link)) problems.push(`${s.id}/${m.id}: link "${m.link}" not a scene`);
+    }
+    for (const x of [...(s.hotspots ?? []), ...(s.markers ?? [])]) {
+      for (const a of x.info?.amenities ?? []) if (!p.amenities?.[a]) problems.push(`${s.id}/${x.id}: amenity "${a}" not in amenities`);
+      const labels = new Set(x.info?.media?.map((m) => m.label));
+      for (const m of x.info?.media ?? [])
+        for (const l of m.links ?? []) if (!labels.has(l.to)) problems.push(`${s.id}/${x.id}: tour link "${l.to}" (from "${m.label}") is not a media label`);
+    }
   }
   return problems;
 }

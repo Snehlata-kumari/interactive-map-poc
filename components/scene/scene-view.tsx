@@ -4,111 +4,117 @@
  * One scene: its image on the pan/zoom stage, hotspots (+ live units),
  * markers, filters, legend and the details card. Click: card when there are
  * details → else zoom into `link` → else open `href` → else zoom closer.
+ * The card can open media (VR, plans) and a full details page.
  */
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, hotspotColor, linkPath, withUnits } from "@/lib/project";
+import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnits } from "@/lib/project";
 import type { Hotspot, Marker, Point, Scene } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
-import { MarkerLayer, Tooltip } from "../map/marker-layer";
-import { ZoomControls } from "../map/zoom-controls";
-import { useProject } from "../project-provider";
+import { MediaViewer } from "../media/media-viewer";
+import { useProject, withBase } from "../project-provider";
 import { PLACEMENT_AVAILABLE, usePlacement } from "../svg-placement/store";
-import { Button, IconButton, PANEL, cx } from "../ui";
-import { CloseIcon, FilterIcon } from "../ui/icons";
-import { FilterPanel, Legend } from "./filter-panel";
-import { InfoCard, type CardContent } from "./info-card";
+import { DetailsSheet, type SimilarUnit } from "./details-sheet";
+import { FilterShell } from "./filter-shell";
+import { cardChips, cardRows, InfoCard, type CardContent } from "./info-card";
+import { SceneOverlays } from "./scene-overlays";
 import { TopBar } from "./top-bar";
+import { TourView } from "./tour-view";
+import { UnitExplore } from "./unit-explore";
 
 type Target = { link?: string; href?: string; at: Point };
 
 // The SVG placement tool loads only while its switch is on.
-const PlacementOverlay = dynamic(
-  () =>
-    import("../svg-placement/svg-placement").then((m) => m.PlacementOverlay),
-  { ssr: false },
-);
-const PlacementPanel = dynamic(
-  () => import("../svg-placement/svg-placement").then((m) => m.PlacementPanel),
-  { ssr: false },
-);
+const PlacementOverlay = dynamic(() => import("../svg-placement/svg-placement").then((m) => m.PlacementOverlay), { ssr: false });
+const PlacementPanel = dynamic(() => import("../svg-placement/svg-placement").then((m) => m.PlacementPanel), { ssr: false });
 
 /** `chain` = root → … → this scene, as the URL walked it. */
 export function SceneView({ chain }: { chain: Scene[] }) {
   const scene = chain.at(-1)!;
-  const { project, units } = useProject();
+  const { project, units, base, actions } = useProject();
   const router = useRouter();
   const stage = useRef<StageApi | null>(null);
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [media, setMedia] = useState<number | null>(null);
+  const [details, setDetails] = useState(false);
+  /** "Explore Plan": zoomed into the selected unit. */
+  const [exploring, setExploring] = useState(false);
+  const [view, setView] = useState(scene.views?.[0]?.id ?? "");
+  /** The category the shapes are coloured by: the scene's, or the one the visitor last filtered or picked in the legend. */
+  const [colorBy, setColorBy] = useState(scene.colorBy);
   const placing = usePlacement().enabled && PLACEMENT_AVAILABLE;
 
-  const hotspots = useMemo(
-    () => withUnits(scene.hotspots ?? [], units, scene.id),
-    [scene, units],
-  );
+  const hotspots = useMemo(() => withUnits(scene.hotspots ?? [], units, scene.id), [scene, units]);
   const markers = scene.markers ?? [];
   const drawn = useMemo(
-    () =>
-      hotspots.map((h) => ({
-        ...h,
-        color: hotspotColor(project, h, scene.colorBy),
-        dimmed: !matches(h, filters),
-      })),
-    [hotspots, project, scene.colorBy, filters],
+    () => hotspots.map((h) => ({ ...h, color: hotspotColor(project, h, colorBy), dimmed: !matches(h, filters) })),
+    [hotspots, project, colorBy, filters],
   );
   const shown = drawn.filter((h) => !h.dimmed).length;
-  const hasFilters = !!(
-    scene.filters?.categories?.length ||
-    scene.filters?.ranges?.length ||
-    scene.filters?.search
-  );
+  const colorable = (scene.filters?.categories ?? []).filter((c) => project.categories?.[c]?.options.some((o) => o.color));
+  const filter = (next: FilterState) => {
+    const changed = colorable.find((c) => String(next.categories[c] ?? []) !== String(filters.categories[c] ?? []));
+    if (changed && scene.colorBy) setColorBy(changed);
+    setFilters(next);
+  };
+  const image = scene.views?.find((v) => v.id === view)?.image ?? scene.image;
+
+  // Floor picker: on a floor, its siblings; on a building, its floors.
+  const floorBase = scene.floor !== undefined ? chain.at(-2) : scene;
+  const baseAt = floorBase ? chain.indexOf(floorBase) : -1;
+  const floors = floorBase
+    ? floorsOf(project, floorBase).map((f) => ({ id: f.id, floor: f.floor!, href: withBase(base, chainPath(project, [...chain.slice(0, baseAt + 1), f])) }))
+    : [];
+
+  // "Change View": the same place from its sibling scenes.
+  const angles = (scene.angles ?? []).flatMap((a) => {
+    const to = getScene(project, a.scene);
+    return to ? [{ label: a.label, current: to.id === scene.id, href: withBase(base, chainPath(project, [...chain.slice(0, -1), to])) }] : [];
+  });
 
   /** Zoom toward the target, then navigate (or just zoom closer). */
   const follow = useCallback(
     async ({ link, href, at }: Target) => {
       if (link) {
         await stage.current?.zoomTo(at, 3);
-        router.push(linkPath(project, chain, link));
+        router.push(withBase(base, linkPath(project, chain, link)));
       } else if (href) {
         if (/^https?:/.test(href)) window.open(href, "_blank", "noopener");
         else router.push(href);
-      } else
-        void stage.current?.zoomTo(
-          at,
-          Math.max(2.5, (stage.current?.view.scale ?? 1) * 1.6),
-        );
+      } else void stage.current?.zoomTo(at, Math.max(2.5, (stage.current?.view.scale ?? 1) * 1.6));
     },
-    [project, chain, router],
+    [project, chain, router, base],
   );
 
-  const find = (id: string): (Hotspot | Marker) | undefined =>
-    hotspots.find((h) => h.id === id) ?? markers.find((m) => m.id === id);
-  const at = (x: Hotspot | Marker): Point =>
-    "points" in x ? centroid(x.points) : x.point;
+  const find = (id: string): (Hotspot | Marker) | undefined => hotspots.find((h) => h.id === id) ?? markers.find((m) => m.id === id);
+  const at = (x: Hotspot | Marker): Point => ("points" in x ? centroid(x.points) : x.point);
+  const select = (id: string | null) => {
+    setSelected(id);
+    setMedia(null);
+    setExploring(false);
+  };
 
   const activate = (id: string) => {
     const x = find(id);
     if (!x) return;
-    const hasData =
-      "points" in x &&
-      (Object.keys(x.categories ?? {}).length ||
-        Object.keys(x.values ?? {}).length);
-    if (x.info || hasData) setSelected(id);
-    else
-      void follow({
-        link: x.link,
-        href: "href" in x ? x.href : undefined,
-        at: at(x),
-      });
+    const hasData = "points" in x && (Object.keys(x.categories ?? {}).length || Object.keys(x.values ?? {}).length);
+    if (x.info || (hasData && !x.link)) select(id);
+    else void follow({ link: x.link, href: "href" in x ? x.href : undefined, at: at(x) });
   };
 
   const closeCard = useCallback(() => setSelected(null), []);
+  const zoomOut = useCallback(() => {
+    stage.current?.reset();
+    setExploring(false);
+  }, []);
+  const closeMedia = useCallback(() => setMedia(null), []);
+  const toFloor = useCallback(() => { setMedia(null); zoomOut(); }, [zoomOut]);
+  const closeDetails = useCallback(() => setDetails(false), []);
   const picked = selected ? find(selected) : undefined;
   const card: CardContent | null = picked
     ? {
@@ -116,123 +122,92 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         info: picked.info,
         categories: "categories" in picked ? picked.categories : undefined,
         values: "values" in picked ? picked.values : undefined,
-        action: picked.link
-          ? "Explore"
-          : "href" in picked && picked.href
-            ? "Open"
-            : undefined,
+        action: picked.link ? "Explore" : "href" in picked && picked.href ? "Open" : "points" in picked ? scene.explore : undefined,
       }
     : null;
+  const unit = card ? card.info?.title ?? card.title : "";
+  const tours = (picked?.info?.media ?? []).map((m, i) => ({ ...m, i })).filter((m) => m.type === "tour");
+  const tourAt = (tours.find((m) => m.start) ?? tours[0])?.i ?? -1; // "Enter VR" in Explore Plan
+  const hasDetails = !!(picked?.info?.gallery?.length || picked?.info?.amenities?.length);
   const followPicked = () => {
-    if (picked)
-      void follow({
-        link: picked.link,
-        href: "href" in picked ? picked.href : undefined,
-        at: at(picked),
-      });
+    if (!picked) return;
+    if (!picked.link && "points" in picked && !picked.href) {
+      // "Explore Plan": the shape fills most of the screen; Zoom Out (or Esc) returns.
+      const xs = picked.points.map((p) => p[0]), ys = picked.points.map((p) => p[1]);
+      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 1);
+      setExploring(true);
+      void stage.current?.zoomTo(at(picked), Math.min(8, Math.max(1.5, 80 / span)));
+    } else void follow({ link: picked.link, href: "href" in picked ? picked.href : undefined, at: at(picked) });
   };
-  const tip = hovered ? hotspots.find((h) => h.id === hovered) : undefined;
 
-  const filterPanel = (
-    <FilterPanel
-      project={project}
-      scene={scene}
-      hotspots={hotspots}
-      value={filters}
-      onChange={setFilters}
-      shown={shown}
-    />
-  );
+  /** Other units of the same kind (the scene's first filter category, else
+   *  its colour category) for the details page. */
+  const kind = scene.filters?.categories?.[0] ?? scene.colorBy;
+  const similar: SimilarUnit[] = picked && "points" in picked
+    ? hotspots
+        .filter((h) => h.id !== picked.id && (!kind || h.categories?.[kind] === picked.categories?.[kind]))
+        .slice(0, 4)
+        .map((h) => ({
+          id: h.id,
+          title: h.label ?? h.id,
+          image: h.info?.image ?? h.info?.gallery?.[0],
+          line: Object.entries(h.values ?? {})
+            .flatMap(([k, v]) => {
+              const f = project.values?.[k];
+              return f ? [f.unit || f.prefix ? formatValue(v, f) : `${v} ${f.label.toLowerCase()}`] : [];
+            })
+            .join(" · "),
+        }))
+    : [];
 
   return (
     <main className="flex h-dvh overflow-hidden">
-      <h1 className="sr-only">
-        {project.name} — {scene.title}
-      </h1>
-      {hasFilters && (
-        <aside
-          className="hidden w-80 shrink-0 overflow-y-auto border-e border-line bg-surface pt-16 md:block"
-          aria-label="Filters"
-        >
-          {filterPanel}
-        </aside>
-      )}
-      <div className="relative min-w-0 flex-1">
+      <h1 className="sr-only">{project.name} — {scene.title}</h1>
+      <FilterShell project={project} scene={scene} hotspots={hotspots} value={filters} onChange={filter} shown={shown} actions={actions}>
         <MapStage
           apiRef={stage}
-          image={scene.image}
+          image={image}
+          video={scene.video}
           alt={scene.title}
           size={scene.size}
           fit={scene.fit}
+          focus={scene.focus}
+          flip={scene.flip}
           chrome={
-            <>
-              <MarkerLayer
-                markers={markers}
-                selectedId={selected}
-                onActivate={activate}
-              />
-              {tip && (
-                <Tooltip text={tip.label ?? tip.id} at={centroid(tip.points)} />
-              )}
-              <ZoomControls />
-              {scene.colorBy && (
-                <div className="absolute inset-x-0 bottom-4 flex justify-center px-16">
-                  <Legend project={project} categoryId={scene.colorBy} />
-                </div>
-              )}
-            </>
+            <SceneOverlays
+              project={project} scene={scene} hotspots={drawn} hovered={hovered} selected={selected}
+              colorBy={colorBy} colorChoices={scene.colorBy ? colorable : []} onColorBy={setColorBy}
+              floors={floors} angles={angles} view={view} onView={setView} onActivate={activate}
+            />
           }
         >
-          <HotspotLayer
-            hotspots={drawn}
-            style={scene.hotspotStyle}
-            activeId={hovered}
-            selectedId={selected}
-            onActivate={activate}
-            onHover={setHovered}
-          />
+          <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
-
-        <TopBar project={project} chain={chain} />
-        <div className="absolute end-4 top-4 z-10 flex gap-2">
-          {hasFilters && (
-            <Button className="md:hidden" onClick={() => setFiltersOpen(true)}>
-              <FilterIcon /> Filters
-            </Button>
-          )}
-        </div>
-        {filtersOpen && (
-          <div
-            role="dialog"
-            aria-label="Filters"
-            className={cx(
-              PANEL,
-              "absolute inset-x-2 bottom-2 z-30 max-h-[75dvh] overflow-y-auto md:hidden",
-            )}
-          >
-            <div className="flex justify-end p-2 pb-0">
-              <IconButton
-                label="Close filters"
-                variant="ghost"
-                onClick={() => setFiltersOpen(false)}
-              >
-                <CloseIcon />
-              </IconButton>
-            </div>
-            {filterPanel}
-          </div>
-        )}
+        <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
-        {card && !placing && (
-          <InfoCard
-            project={project}
-            content={card}
-            onClose={closeCard}
-            onAction={followPicked}
+        {card && exploring && !placing && (
+          <UnitExplore
+            title={card.info?.title ?? card.title} subtitle={card.info?.subtitle} chips={cardChips(project, card)}
+            rows={cardRows(project, card)} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
           />
         )}
-      </div>
+        {card && !exploring && !placing && !details && (
+          <InfoCard
+            project={project} content={card} onClose={closeCard} onAction={followPicked}
+            onMedia={setMedia} onDetails={hasDetails ? () => setDetails(true) : undefined}
+          />
+        )}
+      </FilterShell>
+      {card && details && <DetailsSheet project={project} content={card} similar={similar} onSelect={select} onClose={closeDetails} />}
+      {media !== null && card && picked?.info?.media && (picked.info.media[media]?.type === "tour" ? (
+        <TourView
+          project={project} chain={chain} items={picked.info.media} start={media} unit={unit} subtitle={card.info?.subtitle}
+          facts={cardRows(project, card).slice(0, 4)} onClose={closeMedia} onFloor={toFloor}
+        />
+      ) : (
+        <MediaViewer items={picked.info.media} start={media} title={unit} onClose={closeMedia} />
+      ))}
     </main>
   );
 }

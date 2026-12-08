@@ -1,13 +1,15 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import { bounds, counts, isActive, type FilterState } from "@/lib/filters";
+import { bounds, counts, isActive, isTicked, toggleOption, type FilterState } from "@/lib/filters";
+import { formatValue } from "@/lib/project";
 import type { Hotspot, Project, Scene } from "@/lib/schema";
 import { Button, Checkbox, SectionTitle } from "../ui";
 import { SearchIcon } from "../ui/icons";
 
 /** The scene's configured filters (scene.filters): search, category
- *  checkboxes with counts, min/max ranges. */
+ *  checkboxes with counts (all ticked while nothing is filtered; untick to
+ *  hide; only options some hotspot here has), min/max ranges. */
 export function FilterPanel({ project, scene, hotspots, value, onChange, shown }: {
   project: Project;
   scene: Scene;
@@ -19,8 +21,8 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
   const config = scene.filters ?? {};
   const toggle = (e: ChangeEvent<HTMLInputElement>) => {
     const [cat, option] = e.currentTarget.name.split(":");
-    const current = value.categories[cat] ?? [];
-    const next = e.currentTarget.checked ? [...current, option] : current.filter((v) => v !== option);
+    const options = present(project, hotspots, cat).map((o) => o.value);
+    const next = toggleOption(value.categories[cat] ?? [], options, option, e.currentTarget.checked);
     onChange({ ...value, categories: { ...value.categories, [cat]: next } });
   };
   const setRange = (id: string, range: [number, number], full: [number, number]) => {
@@ -32,7 +34,7 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
 
   return (
     <div className="space-y-5 p-4">
-      <div className="flex items-center justify-between">
+      <div className="flex min-h-9 items-center justify-between">
         <p className="text-sm text-ink-muted" aria-live="polite">Showing {shown} of {hotspots.length}</p>
         {isActive(value) && <Button variant="ghost" onClick={() => onChange({ categories: {}, ranges: {}, query: "" })}>Clear</Button>}
       </div>
@@ -55,10 +57,10 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
         return (
           <fieldset key={cat}>
             <SectionTitle>{category.label}</SectionTitle>
-            {category.options.map((o) => (
+            {present(project, hotspots, cat).map((o) => (
               <Checkbox
                 key={o.value} name={`${cat}:${o.value}`} label={o.label} color={o.color} count={n[o.value] ?? 0}
-                checked={value.categories[cat]?.includes(o.value) ?? false} onChange={toggle}
+                checked={isTicked(value.categories[cat], o.value)} onChange={toggle}
               />
             ))}
           </fieldset>
@@ -70,12 +72,11 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
         const full = bounds(hotspots, id);
         if (!field || !full || full[0] === full[1]) return null;
         const [lo, hi] = value.ranges[id] ?? full;
-        const unit = field.unit ? ` ${field.unit}` : "";
         return (
           <fieldset key={id}>
             <SectionTitle>{field.label}</SectionTitle>
             <div className="flex justify-between text-xs tabular-nums text-ink-muted">
-              <span>{lo.toLocaleString()}{unit}</span><span>{hi.toLocaleString()}{unit}</span>
+              <span>{formatValue(lo, field)}</span><span>{formatValue(hi, field)}</span>
             </div>
             <input
               type="range" aria-label={`${field.label} minimum`} min={full[0]} max={full[1]} value={lo} className="w-full accent-(--color-brand)"
@@ -92,13 +93,39 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
   );
 }
 
-/** Colour key for `scene.colorBy`. */
-export function Legend({ project, categoryId }: { project: Project; categoryId: string }) {
+/** A category's options that at least one of `hotspots` has. */
+function present(project: Project, hotspots: Hotspot[], cat: string) {
+  const n = counts(hotspots, cat);
+  return project.categories?.[cat]?.options.filter((o) => n[o.value]) ?? [];
+}
+
+/** Colour key for the category shapes are coloured by (the options used in
+ *  the scene); with several `choices`, a "Status | Type" switch before it. */
+export function Legend({ project, categoryId, hotspots, choices = [], onPick }: {
+  project: Project;
+  categoryId: string;
+  hotspots: Hotspot[];
+  choices?: string[];
+  onPick?: (id: string) => void;
+}) {
   const category = project.categories?.[categoryId];
-  if (!category) return null;
+  const options = present(project, hotspots, categoryId);
+  if (!category || !options.length) return null;
   return (
     <ul className="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-full border border-line bg-surface/95 px-4 py-2 text-xs shadow-panel" aria-label={`${category.label} legend`}>
-      {category.options.map((o) => (
+      {choices.length > 1 && onPick && (
+        <li role="group" aria-label="Colour by" className="-ms-2 flex rounded-full bg-surface-muted p-0.5">
+          {choices.map((c) => (
+            <button
+              key={c} type="button" data-c={c} aria-pressed={c === categoryId} onClick={(e) => onPick(e.currentTarget.dataset.c!)}
+              className={c === categoryId ? "rounded-full bg-brand px-2.5 py-0.5 font-medium text-white" : "rounded-full px-2.5 py-0.5 text-ink-muted hover:text-ink"}
+            >
+              {project.categories?.[c]?.label ?? c}
+            </button>
+          ))}
+        </li>
+      )}
+      {options.map((o) => (
         <li key={o.value} className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full" style={{ background: o.color }} aria-hidden />
           {o.label}

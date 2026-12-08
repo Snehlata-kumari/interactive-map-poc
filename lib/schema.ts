@@ -17,7 +17,71 @@ export interface Project {
   categories?: Record<string, Category>;
   /** Numeric fields (area, price…): card rows and range filters. */
   values?: Record<string, ValueField>;
+  /** Project facts for the "About" panel (developer, handover, description…). */
+  about?: About;
+  /** Sales contact: the toolbar's call / WhatsApp / email links and the card CTAs. */
+  contact?: { phone?: string; whatsapp?: string; email?: string };
+  /** Project media (renders, videos, brochure), opened from the toolbar. */
+  gallery?: Media[];
+  /** Marker groups (landmarks, schools, pools…): a show/hide bar on scenes
+   *  whose markers use them. */
+  markerCategories?: Record<string, MarkerCategory>;
+  /** Amenities by id; a unit lists the ones it has in `info.amenities`. */
+  amenities?: Record<string, string>;
+  /** Nearby places (with travel time) shown in a unit's details. */
+  nearby?: { label: string; distance?: string; category?: string }[];
+  paymentPlans?: PaymentPlan[];
   scenes: Scene[];
+}
+
+export interface About {
+  developer?: string;
+  location?: string;
+  tagline?: string;
+  description?: string;
+  /** Free-form facts: Handover, Units, Starting price… */
+  facts?: { label: string; value: string }[];
+  /** Brochure PDF URL. */
+  brochure?: string;
+  website?: string;
+  /** Placeholder images and fictional inventory: shows a "Demo data" badge. */
+  demo?: boolean;
+}
+
+export interface MarkerCategory {
+  label: string;
+  color?: string;
+  /** Small round pins without a label (the label shows on hover). */
+  compact?: boolean;
+}
+
+export interface PaymentPlan {
+  name: string;
+  steps: { label: string; value: string }[];
+}
+
+/** A photo, video, 360° tour (equirectangular image or tour URL) or PDF. */
+export interface Media {
+  type: "image" | "video" | "tour" | "pdf";
+  src: string;
+  /** Button / tab label ("Balcony view", "Floor plan", "Enter VR"). */
+  label?: string;
+  /** Video poster image. */
+  poster?: string;
+  /** Of several items sharing a button ("Enter VR · Kitchen", "Enter VR · Living"…), the one it opens on. */
+  start?: boolean;
+  /** Tour: the direction it opens facing, in degrees from the image's centre (−180…180, right is +). */
+  yaw?: number;
+  /** Tour: doorways to other tours of the same list (`to` = their `label`), drawn as rings to click (walk through). */
+  links?: TourLink[];
+}
+
+export interface TourLink {
+  to: string;
+  /** Degrees from the image's centre, right is + (as `yaw`). */
+  yaw: number;
+  /** Degrees above the horizon; default −20 (the floor in the doorway). */
+  pitch?: number;
 }
 
 export interface Category {
@@ -28,6 +92,8 @@ export interface Category {
 export interface ValueField {
   label: string;
   unit?: string;
+  /** Written before the number, e.g. "AED" → "AED 3,412,790". */
+  prefix?: string;
 }
 
 export interface Scene {
@@ -44,6 +110,37 @@ export interface Scene {
   size?: [number, number];
   /** "fill" coloured plots, "outline" zones, "hidden" until hovered. */
   hotspotStyle?: "fill" | "outline" | "hidden";
+  /** Image point (percent) the scene opens centred on, e.g. a tall tower's
+   *  upper floors when "cover" crops the top. Default: the centre. */
+  focus?: Point;
+  /** Show the image (and video) mirrored left-right, e.g. one building's
+   *  clip standing in for another's back. Hotspots are given as shown. */
+  flip?: boolean;
+  /** Colour of "outline" zones: a soft wash of it over each shape with a
+   *  faint edge, deeper on hover (ICTReD's towers, "#DB324D"). Without it
+   *  outlines are white. */
+  hotspotColor?: string;
+  /** Looping background video (a building façade); `image` is its poster
+   *  and fallback, `size` the video's size. Hotspots are drawn over it. */
+  video?: string;
+  /** Looping ambient sound (MP3) for the scene. A Sound button turns it on;
+   *  it starts off (browsers only allow sound after a click) and the choice
+   *  carries over to the next scene. */
+  audio?: string;
+  /** Sibling scenes showing the same place from other sides ("Change View"):
+   *  list every one, this scene included, on each of them. */
+  angles?: { label: string; scene: string }[];
+  /** Label of a card button that zooms onto the selected shape
+   *  ("Explore Plan" on a furnished floor plan). */
+  explore?: string;
+  /** Alternative images of the same view (Day / Night): same geometry, so
+   *  the hotspots fit every one. The first is shown by default. */
+  views?: { id: string; label: string; image: string }[];
+  /** Floor number: scenes with one that open from the same scene get a floor
+   *  picker (on the building and on each floor). */
+  floor?: number;
+  /** Always show the hotspots' labels on the map (buildings on a masterplan). */
+  showLabels?: boolean;
   /** Category id the hotspots are coloured by (and shown as a legend). */
   colorBy?: string;
   filters?: { categories?: string[]; ranges?: string[]; search?: boolean };
@@ -57,7 +154,8 @@ export interface Hotspot {
   points: Point[];
   /** Accessible name and tooltip. Default: the id. */
   label?: string;
-  /** Scene id to zoom into. */
+  /** Scene id to zoom into. Without `info`, a click goes there even when the
+   *  hotspot has data (façade units → their floor). */
   link?: string;
   /** Any other URL (http opens in a new tab). */
   href?: string;
@@ -73,6 +171,8 @@ export interface Marker {
   label: string;
   /** Image URL shown in the pin. */
   icon?: string;
+  /** Id in `markerCategories` (colour, show/hide bar). */
+  category?: string;
   link?: string;
   info?: Info;
 }
@@ -84,6 +184,12 @@ export interface Info {
   description?: string;
   rows?: { label: string; value: string }[];
   cta?: { label: string; href: string };
+  /** Buttons that open media: "Enter VR", "Unit plan", "Balcony view". */
+  media?: Media[];
+  /** Photos; with these (or amenities) the card offers a full details page. */
+  gallery?: string[];
+  /** Ids in the project's `amenities`. */
+  amenities?: string[];
 }
 
 /** What the content API may change — never geometry. Keys are scene ids,

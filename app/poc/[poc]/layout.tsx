@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PocSwitcher } from "@/components/poc/poc-switcher";
+import { ProjectProvider } from "@/components/project-provider";
+import { PlacementSwitch } from "@/components/svg-placement/placement-switch";
+import { loadPocProject } from "@/lib/poc-projects";
+import { POCS, getPoc } from "@/lib/pocs";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => POCS.map((p) => ({ poc: p.slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ poc: string }> }): Promise<Metadata> {
+  const poc = getPoc((await params).poc);
+  return { title: poc ? `${poc.name} · POC` : "POC" };
+}
+
+/** One POC: its own project.json under /poc/<slug>, with the POC switcher. */
+export default async function PocLayout({ children, params }: { children: React.ReactNode; params: Promise<{ poc: string }> }) {
+  const { poc } = await params;
+  const project = getPoc(poc) && (await loadPocProject(poc));
+  if (!project) notFound();
+  return (
+    <ProjectProvider project={project} base={`/poc/${poc}`} actions={<PocSwitcher current={poc} />}>
+      {children}
+      <PlacementSwitch />
+    </ProjectProvider>
+  );
+}

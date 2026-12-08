@@ -23,7 +23,13 @@ export function ProjectData() {
             ["rootScene", "yes", <>Id of the scene shown at <Code>/</Code>.</>],
             ["theme.brand", "no", "Brand colour for buttons and highlights."],
             ["categories", "no", "Text dimensions (status, type…) for colours and filters."],
-            ["values", "no", "Number fields (area, price…) for card rows and range filters."],
+            ["values", "no", <>Number fields (area, price…) for card rows and range filters. <Code>prefix</Code> writes e.g. <Code>AED 3,412,790</Code>.</>],
+            ["about", "no", <>Project facts for the <b>About</b> panel: developer, location, tagline, description, <Code>facts</Code>, brochure, <Code>demo</Code> (shows a &ldquo;Demo data&rdquo; badge).</>],
+            ["contact", "no", <><Code>phone</Code> / <Code>whatsapp</Code> / <Code>email</Code>: contact links in the About panel, Enquire now.</>],
+            ["gallery", "no", <>Project media (<Code>image</Code>, <Code>video</Code>, <Code>tour</Code>, <Code>pdf</Code>) behind the toolbar&apos;s Gallery button.</>],
+            ["markerCategories", "no", <>Marker groups (Landmarks, Pools…): colour, <Code>compact</Code> round pins, and a show/hide bar.</>],
+            ["amenities / nearby", "no", "Amenity labels by id, and nearby places with travel time, for the unit details page."],
+            ["paymentPlans", "no", "Named plans with their instalments (About panel and unit details)."],
             ["scenes", "yes", "List of scenes."],
           ]}
         />
@@ -47,8 +53,18 @@ export function ProjectData() {
             ["size", <><Code>[width, height]</Code> in px, so the map lays out before the image loads.</>],
             ["fit", <><Code>cover</Code> (default) fills the screen; <Code>contain</Code> shows it all (floor plans).</>],
             ["hotspotStyle", <><Code>fill</Code> coloured plots · <Code>outline</Code> zones · <Code>hidden</Code> until hover.</>],
-            ["colorBy", "Category id used for colours and the legend."],
+            ["focus", <>[x, y] in image percent: where the scene opens (e.g. a tall tower&apos;s upper floors). Default: the centre.</>],
+            ["flip", <>true: the image and video are shown mirrored left-right (hotspots are given as shown).</>],
+            ["hotspotColor", <>Colour of <Code>outline</Code> zones (e.g. <Code>#DB324D</Code>): a soft wash over each shape with a faint edge, deeper on hover. Default: white outlines.</>],
+            ["colorBy", "Category id used for colours and the legend; filtering another coloured category (or the legend switch) recolours by it."],
             ["filters", "Which categories / ranges to filter by, and whether to show search."],
+            ["views", <>Other images of the same view (Day / Night), same geometry: a switch at the bottom.</>],
+            ["floor", "Floor number: floors that open from the same building get a floor picker."],
+            ["showLabels", "Always show the hotspots' labels (buildings on a masterplan, rooms on a plan)."],
+            ["video", "A looping MP4 behind the hotspots (a building façade). image is its poster, size the video's size. The scene fills the screen; its filters float over it."],
+            ["audio", "A looping MP3 of ambient sound. A Sound button turns it on (off by default); the choice carries to the next scene."],
+            ["angles", "[{ label, scene }]: the same place from other sides, shown as Change View links. List every side, this one included, on each."],
+            ["explore", "Label of a card button that zooms onto the clicked unit (\"Explore Plan\" on a furnished floor plan), with Zoom Out (or Esc) and Enter VR at the bottom and the unit in the breadcrumb."],
           ]}
         />
       </Section>
@@ -80,7 +96,8 @@ export function ProjectData() {
             ["link", "Scene id to zoom into."],
             ["href", "Any URL (http opens in a new tab)."],
             ["categories / values", "Data for colours, filters and the card."],
-            ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>.</>],
+            ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>; <Code>media</Code> (buttons such as Enter VR / Unit plan; “Enter VR · Kitchen”-style labels become rooms of one tour, <Code>start: true</Code> picks the room it opens in, a tour&apos;s <Code>yaw</Code> the direction it faces and its <Code>links</Code> the doorways to walk through to other rooms); <Code>gallery</Code> and <Code>amenities</Code> add a full <b>View details</b> page.</>],
+            ["category (markers)", <>Id in <Code>markerCategories</Code>.</>],
           ]}
         />
         <Callout><b>Pixels → percent:</b> <Code>x = px / imageWidth × 100</Code>, <Code>y = py / imageHeight × 100</Code>.</Callout>

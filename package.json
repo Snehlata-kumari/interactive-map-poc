@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "pretype-check": "npm run ensure-project",
     "type-check": "tsc --noEmit",
-    "import-editor": "node scripts/import-editor.mjs"
+    "import-editor": "node scripts/import-editor.mjs",
+    "poc:seed": "node scripts/pocs/seed.mjs",
+    "poc:assets": "node scripts/pocs/assets.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

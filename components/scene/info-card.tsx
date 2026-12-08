@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import type { Info, Project } from "@/lib/schema";
+import { useEffect, useRef, type JSX } from "react";
+import { formatValue } from "@/lib/project";
+import type { Info, Media, Project } from "@/lib/schema";
 import { Button, Chip, IconButton, PANEL, cx } from "../ui";
-import { CloseIcon } from "../ui/icons";
+import { CloseIcon, FileIcon, GalleryIcon, PlanIcon, PlayIcon, TourIcon } from "../ui/icons";
+
+const MEDIA_ICON: Record<Media["type"], () => JSX.Element> = { tour: TourIcon, image: PlanIcon, video: PlayIcon, pdf: FileIcon };
 
 export interface CardContent {
   title: string;
@@ -15,37 +18,61 @@ export interface CardContent {
   action?: string;
 }
 
+/** The card's category chips (type, status…) with their colours. */
+export function cardChips(project: Project, { categories = {} }: CardContent) {
+  return Object.entries(categories).flatMap(([cat, v]) => {
+    const option = project.categories?.[cat]?.options.find((o) => o.value === v);
+    return option ? [{ key: cat, label: option.label, color: option.color }] : [];
+  });
+}
+
+/** The card's label/value rows: its values (formatted), then `info.rows`. */
+export function cardRows(project: Project, { info, values = {} }: CardContent) {
+  return [
+    ...Object.entries(values).flatMap(([id, v]) => {
+      const field = project.values?.[id];
+      return field ? [{ label: field.label, value: formatValue(v, field) }] : [];
+    }),
+    ...(info?.rows ?? []),
+  ];
+}
+
 /** Details card: a side panel on desktop, a bottom sheet on mobile.
  *  Non-modal dialog — takes focus on open, Esc closes, map stays usable. */
-export function InfoCard({ project, content, onClose, onAction }: {
+export function InfoCard({ project, content, onClose, onAction, onMedia, onDetails }: {
   project: Project;
   content: CardContent;
   onClose: () => void;
   onAction: () => void;
+  /** Open `info.media[i]` in the media viewer. */
+  onMedia: (i: number) => void;
+  /** Open the full details page (shown when the item has photos or amenities). */
+  onDetails?: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { title, info, categories = {}, values = {}, action } = content;
+  const { title, info, action } = content;
   // Focus once per opened item (not on every re-render).
   useEffect(() => {
-    ref.current?.focus();
+    ref.current?.focus({ preventScroll: true });
   }, [title]);
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // A modal on top (media viewer) takes Esc first.
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && !document.querySelector('[aria-modal="true"]') && onClose();
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
 
-  const chips = Object.entries(categories).flatMap(([cat, v]) => {
-    const option = project.categories?.[cat]?.options.find((o) => o.value === v);
-    return option ? [{ key: cat, label: option.label, color: option.color }] : [];
+  const chips = cardChips(project, content);
+  const rows = cardRows(project, content);
+  // "Enter VR · Kitchen", "Enter VR · Bedroom"…: one button (opening on the `start` room); the rooms are chips in the viewer.
+  const media = info?.media ?? [];
+  const group = (m: (typeof media)[number]) => m.label?.split(" · ")[0] ?? m.type;
+  const mediaButtons = media.flatMap((m, i) => {
+    const label = group(m);
+    if (media.findIndex((o) => group(o) === label) !== i) return [];
+    const start = media.findIndex((o) => o.start && group(o) === label);
+    return [{ i: start < 0 ? i : start, label, Icon: MEDIA_ICON[m.type] }];
   });
-  const rows = [
-    ...Object.entries(values).flatMap(([id, v]) => {
-      const field = project.values?.[id];
-      return field ? [{ label: field.label, value: `${v.toLocaleString()}${field.unit ? ` ${field.unit}` : ""}` }] : [];
-    }),
-    ...(info?.rows ?? []),
-  ];
 
   return (
     <div
@@ -53,7 +80,7 @@ export function InfoCard({ project, content, onClose, onAction }: {
       role="dialog"
       aria-label={title}
       tabIndex={-1}
-      className={cx(PANEL, "absolute inset-x-2 bottom-2 z-20 max-h-[70dvh] overflow-y-auto outline-none sm:inset-x-auto sm:end-4 sm:top-20 sm:bottom-auto sm:w-80")}
+      className={cx(PANEL, "absolute inset-x-2 bottom-2 z-20 max-h-[70dvh] overflow-y-auto outline-none sm:inset-x-auto sm:end-16 sm:top-20 sm:bottom-auto sm:w-80")}
     >
       {info?.image && (
         <div className="relative aspect-video overflow-hidden rounded-t-panel bg-surface-muted">
@@ -82,8 +109,17 @@ export function InfoCard({ project, content, onClose, onAction }: {
             ))}
           </dl>
         )}
-        <div className="flex flex-col gap-2">
-          {action && <Button variant="primary" onClick={onAction}>{action}</Button>}
+        {/* Media buttons ("Enter VR", "Unit plan"…) and the action ("Explore Plan") share one row, equal width. */}
+        {(mediaButtons.length > 0 || action) && (
+          <div className={cx("grid gap-2", mediaButtons.length + (action ? 1 : 0) > 1 && "grid-cols-2")}>
+            {mediaButtons.map(({ i, label, Icon }) => (
+              <Button key={i} data-i={i} onClick={(e) => onMedia(Number(e.currentTarget.dataset.i))}><Icon /> {label}</Button>
+            ))}
+            {action && <Button variant="primary" onClick={onAction}>{action}</Button>}
+          </div>
+        )}
+        <div className="flex flex-col gap-2 empty:hidden">
+          {onDetails && <Button variant="chrome" onClick={onDetails}><GalleryIcon /> View details</Button>}
           {info?.cta && (
             <a href={info.cta.href} target="_blank" rel="noopener noreferrer" className="text-center text-sm font-medium text-brand underline-offset-2 hover:underline">
               {info.cta.label}

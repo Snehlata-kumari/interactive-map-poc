@@ -6,3 +6,8 @@ next-env.d.ts
 .env*.local
 .env
 .DS_Store
+
+# Lumen Ridge stock downloads (large; scripts/pocs/lumen-ridge/build.mjs re-fetches them). POC videos are committed.
+/.cache/
+# /public/projects/*/videos/
+# /scripts/pocs/lumen-ridge/assets/*.mp4
