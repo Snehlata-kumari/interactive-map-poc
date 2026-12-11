@@ -39,8 +39,8 @@ export function Guides() {
         <p>Places shapes traced in Figma, Illustrator or Inkscape on a scene, whatever their size or coordinate system.</p>
         <Steps>
           <li>
-            Turn on <b>Align SVG</b> (bottom left) or press <KeyCombo keys={["Alt", "Shift", "P"]} />. Always available in dev; a production
-            build needs <Code>NEXT_PUBLIC_SVG_PLACEMENT=1</Code>.
+            Turn on <b>Align SVG</b> (bottom left) or press <KeyCombo keys={["Alt", "Shift", "P"]} />. Available in dev unless{" "}
+            <Code>NEXT_PUBLIC_SVG_PLACEMENT=0</Code>; a production build needs <Code>NEXT_PUBLIC_SVG_PLACEMENT=1</Code>.
           </li>
           <li>Open the scene and click <b>Load SVG…</b>. The shapes appear in a yellow box.</li>
           <li>Drag the box to move it; drag a corner to resize it (<KeyCombo keys={["Alt"]} /> resizes from the centre).</li>

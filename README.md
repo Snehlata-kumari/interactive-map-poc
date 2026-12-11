@@ -67,13 +67,14 @@ Types with comments: `lib/schema.ts`. The shape:
     // "flip": true,                         // image/video shown mirrored (hotspots as shown)
     "hotspotStyle": "fill",                  // "fill" | "outline" | "hidden"
     // "hotspotColor": "#DB324D",           // tints "outline" zones (soft wash, deeper on hover)
-    "colorBy": "status",                     // colour + legend (only values used in the scene); changing another coloured category filter, or the legend switch, recolours by that category
-    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },  // a category with every box unticked (or all ticked) doesn't filter
+    "colorBy": "status",                     // colour + legend (only values used in the scene; hidden on desktop when the sidebar filters by that category, its checkboxes show the colours); changing another coloured category filter, or the legend switch, recolours by that category
+    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },  // all boxes ticked = no filter; every box of a category unticked = nothing shows; counts and slider ends follow the other filters
     "hotspots": [{
       "id": "A-002", "label": "Building 1",
       "points": [[14.55, 83.86], [15.47, 88.35], [20.1, 87.2], [19.3, 82.9]],
-      "categories": { "status": "available" }, "values": { "area": 900 },
+      "categories": { "status": "available" }, "values": { "area": 900 },  // a "floor" value also shows as "Floor 12" on hover
       "link": "building-1",                  // zoom into a scene, or "href": "https://…"
+      // "style": "outline",                 // this shape only: overrides the scene's hotspotStyle
       "info": { "title": "…", "image": "…", "description": "…",
                 "rows": [{ "label": "View", "value": "Park" }],
                 "cta": { "label": "Brochure", "href": "https://…" } }
@@ -100,11 +101,25 @@ Types with comments: `lib/schema.ts`. The shape:
   Sound button turns it on, off by default, and the choice carries to the next scene), `angles` (`[{ label, scene }]`: the same
   place from other sides, shown as **Change View** links; list every side, this
   scene included, on each of them; a floor opens from every side of its building),
+  `orbit` (`{ video, frames, tower }`: a video of the camera circling the
+  building, frame 0 being the scene's image; dragging sideways scrubs it so
+  the building turns, the arrow buttons move it by an eighth, and it stops at
+  the video's ends. `tower` describes the building as filmed: `floors`, floor
+  `spacing` and measured `keys`; for a round/oval tower its plan's `ratio` and
+  the camera's angle `turn: [start, per frame]` and optionally `bends` (how its
+  floors curve on screen, measured per frame), for a boxy one `shape:
+  "faces"` and per key the `corners` of its faces. A hotspot with a `slot`
+  (`{ floor, from, to }`: a floor between two angles round the building, or on
+  a "faces" tower between two places across its faces, 0–100 the first face,
+  100–200 the second, …) is drawn on the building in every frame and hidden
+  while it faces away; its `points` are just its outline on frame 0. Made by the Maserati Island build script;
+  `NEXT_PUBLIC_ORBIT_AUTOPLAY=1` in `.env.local` makes every orbit view turn by itself, back and forth,
+  pausing while the visitor drags, zooms in or has a unit open; unset or `0`, it only turns when dragged),
   `explore` (label of a card button that zooms onto the clicked unit, e.g.
   "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
   keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
-- Marker: `category`. Card (`info`): `media` (`[{ type: "image" | "video" | "tour" | "pdf", src, label }]`
-  → buttons such as *Enter VR* / *Unit plan*; a tour image is an equirectangular
+- Marker: `category`. Card (`info`): `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
+  → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
   360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",
   "Enter VR · Bedroom"… share one *Enter VR* button and become rooms in the VR view, which
   fills the screen under the map's breadcrumb (… › Floor › Unit › Room) with the card's first four
@@ -184,7 +199,8 @@ Use this for plots traced in Figma, Illustrator or Inkscape, at any size or
 position. It works whatever coordinate system the SVG was drawn in.
 
 1. Turn on **Align SVG**, the switch at the bottom left (or press Alt+Shift+P).
-   It's there in `npm run dev`; a production build needs
+   It's there in `npm run dev` (hide it there with
+   `NEXT_PUBLIC_SVG_PLACEMENT=0`); a production build needs
    `NEXT_PUBLIC_SVG_PLACEMENT=1`.
 2. Open the scene, then use **Load SVG…** in the panel. Every path, polygon and
    rect becomes a yellow shape inside a box.
@@ -215,12 +231,32 @@ own file. A switcher at the top right of every POC screen jumps between them.
 `data/project.json`), kept as the reference for the Al Metlaa experience: map →
 region → city maps with plots by status → building → villa → floor plans.
 
+**Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
+(`npm run poc:seed -- maserati-island --force`). Each building opens on the
+team's drone video circling a tower ("rotating-building.mp4", ~150° round it):
+drag sideways (or use the arrows) and the building turns, with its units (40
+floors × 4, coloured by type) drawn on it in every frame. `node
+scripts/pocs/maserati-island/build.mjs [video.mp4]` re-encodes the video for
+dragging (1080×1920, a key frame every 3 frames; headless Chrome WebCodecs, no
+ffmpeg) to `videos/rotating-building.mp4` and saves its first frame as
+`buildings/tower.webp`. The tower's floors and outline were measured by hand on
+its frames (`scripts/pocs/maserati-island/tower.mjs`); how the floors curve on
+screen is measured from the frames by `node scripts/pocs/maserati-island/bends.mjs`
+(writes `tower-bends.json`, read by `tower.mjs`). A new video needs new
+measurements; then re-run `bends.mjs` and copy the tower into project.json. All six buildings use this one video. To compare, Mistral also
+has a second view, `mistral-2` (opened from its own tower on the first screen): the team's second drone orbit
+("rotating-building-2.mp4", a boxy office tower at dusk, its top 8 floors in
+shot, measured as faces in `tower-2.mjs`); `build.mjs 2` rebuilds just that
+one. The other images are placeholders.
+
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
-uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, an
+uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, which
+opens a map of the Gulf coast (the team's `assets/abu-dhabi.webp`, licence to confirm) shown whole (its sides filled with a blurred copy so it fills the screen),
+with a pin on "The Palm - Jumeirah" that opens an
 aerial city view (the team's photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
-licence to confirm before public use) with the five waterfront Towers A–E
+licence to confirm before public use) with waterfront Towers A–C
 outlined like ICTReD's marina district and nearby places, plus a *Night View*
-(the team's night photo, `assets/city-night.webp`, same towers traced again), a district photo with all five towers and
+(the team's night photo, `assets/city-night.webp`, all five Towers A–E traced again), a Day View 2 to compare (`assets/city-2.webp`, an Unsplash photo from higher up, Towers A–C traced again), a district photo with all five towers and
 Phase 2, two façade views per tower (*Change View*), each a
 clean, unedited video filmed from a fixed camera (so the units never
 move; Towers B and C use the team's own clips, `assets/tower-b.mp4` and

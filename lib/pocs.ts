@@ -41,9 +41,9 @@ export const POCS: Poc[] = [
     developer: "SAMANA Collecta",
     location: "The World Islands, Dubai",
     reference: "https://www.samana-collecta.com/experience",
-    summary: "Island aerial with buildings and amenity zones → building inventory with units on the façade → unit card with balcony view, unit plan and tour.",
-    flow: ["Dubai", "Island", "Building", "Unit"],
-    cover: "/projects/maserati-island/gallery/hero.webp",
+    summary: "Island aerial with buildings and amenity zones → each building in a drone orbit (drag to turn it) with its units outlined on the façade as it turns → unit card with balcony view, unit plan and tour.",
+    flow: ["Dubai", "Island", "Building 360°", "Unit"],
+    cover: "/projects/maserati-island/location/palm-beach.webp",
   },
   {
     slug: "verdes-by-haven",

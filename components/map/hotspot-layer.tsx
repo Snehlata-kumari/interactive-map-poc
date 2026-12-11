@@ -12,7 +12,7 @@ export interface DrawnHotspot extends Hotspot {
 /** Clickable SVG polygons over the image (viewBox = image percentages, so
  *  they scale with the map). Each is a focusable button named by its label;
  *  hover/focus highlights it and reports it for the tooltip. */
-export function HotspotLayer({ hotspots, style = "fill", tint, activeId, selectedId, onActivate, onHover }: {
+export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, activeId, selectedId, onActivate, onHover }: {
   hotspots: DrawnHotspot[];
   style?: "fill" | "outline" | "hidden";
   /** Colour for "outline" zones (light fill, deeper when lit); default white outlines. */
@@ -37,6 +37,7 @@ export function HotspotLayer({ hotspots, style = "fill", tint, activeId, selecte
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
       {hotspots.map((h) => {
         const lit = h.id === activeId || h.id === selectedId;
+        const style = h.style ?? sceneStyle;
         // A tinted zone (ICTReD's towers): a soft wash over the building, a faint
         // thin edge, deeper when lit. Otherwise coloured plots or white outlines.
         const zone = !!tint && style === "outline";

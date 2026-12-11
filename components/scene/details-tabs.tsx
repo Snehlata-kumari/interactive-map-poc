@@ -6,7 +6,7 @@ import { MediaFrame } from "../media/media-frame";
 import { Button, SectionTitle, cx } from "../ui";
 import { CheckIcon } from "../ui/icons";
 
-const TAB_OF: Record<Media["type"], string> = { tour: "Virtual Tour", image: "Floor Plans", video: "Video", pdf: "Documents" };
+const TAB_OF: Record<Media["type"], string> = { tour: "Virtual Tour", image: "Floor Plans", video: "Video", pdf: "Documents", model: "3D Model" };
 
 /** Aldar-style tabs under a unit: Virtual Tour / Floor Plans / Video /
  *  Nearby Places, each with its items (Lower / Upper floor…) to pick from. */

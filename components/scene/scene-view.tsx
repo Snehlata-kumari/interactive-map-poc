@@ -22,6 +22,9 @@ import { FilterShell } from "./filter-shell";
 import { cardChips, cardRows, InfoCard, type CardContent } from "./info-card";
 import { SceneOverlays } from "./scene-overlays";
 import { TopBar } from "./top-bar";
+import { OrbitControls } from "./orbit-controls";
+import { OrbitLayer, type Turner } from "./orbit-layer";
+import { placeOnOrbit } from "@/lib/orbit-hotspots";
 import { TourView } from "./tour-view";
 import { UnitExplore } from "./unit-explore";
 
@@ -48,14 +51,19 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   /** The category the shapes are coloured by: the scene's, or the one the visitor last filtered or picked in the legend. */
   const [colorBy, setColorBy] = useState(scene.colorBy);
   const placing = usePlacement().enabled && PLACEMENT_AVAILABLE;
+  /** Orbit scenes: the frame on screen, and how the turn buttons move it. */
+  const [turn, setTurn] = useState(0);
+  const turner = useRef<Turner | null>(null);
 
   const hotspots = useMemo(() => withUnits(scene.hotspots ?? [], units, scene.id), [scene, units]);
+  // As drawn: in an orbit scene, the units facing the camera, where that frame shows them.
+  const placed = useMemo(() => (scene.orbit ? placeOnOrbit(scene.orbit, hotspots, turn) : hotspots), [scene.orbit, hotspots, turn]);
   const markers = scene.markers ?? [];
   const drawn = useMemo(
-    () => hotspots.map((h) => ({ ...h, color: hotspotColor(project, h, colorBy), dimmed: !matches(h, filters) })),
-    [hotspots, project, colorBy, filters],
+    () => placed.map((h) => ({ ...h, color: hotspotColor(project, h, colorBy), dimmed: !matches(h, filters) })),
+    [placed, project, colorBy, filters],
   );
-  const shown = drawn.filter((h) => !h.dimmed).length;
+  const shown = hotspots.filter((h) => matches(h, filters)).length;
   const colorable = (scene.filters?.categories ?? []).filter((c) => project.categories?.[c]?.options.some((o) => o.color));
   const filter = (next: FilterState) => {
     const changed = colorable.find((c) => String(next.categories[c] ?? []) !== String(filters.categories[c] ?? []));
@@ -91,7 +99,8 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     [project, chain, router, base],
   );
 
-  const find = (id: string): (Hotspot | Marker) | undefined => hotspots.find((h) => h.id === id) ?? markers.find((m) => m.id === id);
+  const find = (id: string): (Hotspot | Marker) | undefined =>
+    placed.find((h) => h.id === id) ?? hotspots.find((h) => h.id === id) ?? markers.find((m) => m.id === id);
   const at = (x: Hotspot | Marker): Point => ("points" in x ? centroid(x.points) : x.point);
   const select = (id: string | null) => {
     setSelected(id);
@@ -181,9 +190,11 @@ export function SceneView({ chain }: { chain: Scene[] }) {
             />
           }
         >
-          <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />
+          {scene.orbit && <OrbitLayer orbit={scene.orbit} poster={image} stage={stage} onFrame={setTurn} turner={turner} hold={!!selected} />}
+          {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
+        {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} turner={turner} />}
         <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
         {card && exploring && !placing && (

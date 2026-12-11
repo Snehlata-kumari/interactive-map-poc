@@ -62,7 +62,8 @@ export interface PaymentPlan {
 
 /** A photo, video, 360° tour (equirectangular image or tour URL) or PDF. */
 export interface Media {
-  type: "image" | "video" | "tour" | "pdf";
+  /** `model`: a 3D model (.glb / .gltf), turned and zoomed in the viewer. */
+  type: "image" | "video" | "tour" | "pdf" | "model";
   src: string;
   /** Button / tab label ("Balcony view", "Floor plan", "Enter VR"). */
   label?: string;
@@ -130,6 +131,10 @@ export interface Scene {
   /** Sibling scenes showing the same place from other sides ("Change View"):
    *  list every one, this scene included, on each of them. */
   angles?: { label: string; scene: string }[];
+  /** A video of the camera circling the building (frame 0 = the scene's
+   *  image): dragging sideways scrubs it, so the building turns. Hotspots with
+   *  a `slot` are drawn on the building in every frame (lib/orbit.mjs). */
+  orbit?: Orbit;
   /** Label of a card button that zooms onto the selected shape
    *  ("Explore Plan" on a furnished floor plan). */
   explore?: string;
@@ -151,7 +156,11 @@ export interface Scene {
 export interface Hotspot {
   /** Unique in its scene; API content and live units match on it. */
   id: string;
+  /** Image percentages. With a `slot`: the outline on the scene's image
+   *  (frame 0), empty when that unit faces away there. */
   points: Point[];
+  /** Orbit scenes: the unit's place on the building, drawn on every frame. */
+  slot?: OrbitSlot;
   /** Accessible name and tooltip. Default: the id. */
   label?: string;
   /** Scene id to zoom into. Without `info`, a click goes there even when the
@@ -159,6 +168,9 @@ export interface Hotspot {
   link?: string;
   /** Any other URL (http opens in a new tab). */
   href?: string;
+  /** Overrides the scene's `hotspotStyle` for this shape, e.g. an "outline"
+   *  region around coloured "fill" districts. */
+  style?: "fill" | "outline" | "hidden";
   categories?: Record<string, string>;
   values?: Record<string, number>;
   /** A details card opened on click (its button then follows link/href). */
@@ -207,4 +219,43 @@ export interface Unit {
   scene?: string;
   categories?: Record<string, string>;
   values?: Record<string, number>;
+}
+
+/** A floor of the building between two plan angles (degrees round it); on a
+ *  "faces" tower, between two places across its faces (0–100 the first face,
+ *  100–200 the second, …). */
+export interface OrbitSlot {
+  /** 1 = the lowest floor of the model. */
+  floor: number;
+  from: number;
+  to: number;
+}
+
+export interface Orbit {
+  video: string;
+  /** Frames in the video. */
+  frames: number;
+  /** The building as filmed (lib/orbit.mjs), a stack of `floors` floors
+   *  thinning downwards by `spacing`, measured at key frames (percent).
+   *  Oval (default): plan `ratio` (depth / width), the camera's angle round it
+   *  at frame f = turn[0] + turn[1] × f (degrees), and per key the top and
+   *  bottom slab and [y, left, right] edges. "faces" (a boxy building): per
+   *  key the `corners` [x, top, bottom] of its faces, left to right. */
+  tower: {
+    shape?: "oval" | "faces";
+    floors: number;
+    ratio?: number;
+    turn?: [number, number];
+    spacing: number;
+    keys: {
+      frame: number;
+      top?: number;
+      bottom?: number;
+      edges?: [number, number, number][];
+      corners?: [number, number, number][];
+    }[];
+    /** Oval: how floors curve on screen, measured per frame (`at`: [height
+     *  0–1 from the top slab, bow, tilt] in percent of the frame). */
+    bends?: { frame: number; at: [number, number, number][] }[];
+  };
 }

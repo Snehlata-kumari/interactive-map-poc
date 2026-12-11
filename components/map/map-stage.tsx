@@ -143,6 +143,8 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
     const move = (e: PointerEvent) => {
       const prev = pointers.current.get(e.pointerId);
       if (!prev) return;
+      // A mouse moving with no button down: its release never reached us, so the drag is over.
+      if (e.pointerType === "mouse" && e.buttons === 0) { pointers.current.delete(e.pointerId); return; }
       const p = local(e);
       const others = [...pointers.current].filter(([id]) => id !== e.pointerId).map(([, q]) => q);
       pointers.current.set(e.pointerId, p);

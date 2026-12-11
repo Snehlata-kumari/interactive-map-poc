@@ -5,7 +5,7 @@ import { PANEL, cx } from "../ui";
 import { PLACEMENT_AVAILABLE, placement, usePlacement } from "./store";
 
 /** The SVG placement tool's on/off switch, mounted once in the root layout
- *  (also Alt+Shift+P). Renders nothing outside dev / NEXT_PUBLIC_SVG_PLACEMENT=1. */
+ *  (also Alt+Shift+P). Renders nothing unless PLACEMENT_AVAILABLE (store.ts). */
 export function PlacementSwitch() {
   const { enabled } = usePlacement();
 

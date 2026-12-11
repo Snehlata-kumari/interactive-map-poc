@@ -139,8 +139,13 @@ export function checkProject(p: Project): string[] {
     for (const a of s.angles ?? []) if (!ids.has(a.scene)) problems.push(`scene "${s.id}": angle "${a.label}" → "${a.scene}" not a scene`);
     if (s.angles?.length && !s.angles.some((a) => a.scene === s.id)) problems.push(`scene "${s.id}": angles should list this scene too`);
     for (const h of s.hotspots ?? []) {
-      if (h.points.length < 3 || !h.points.every(pct)) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);
+      if (h.slot && !s.orbit) problems.push(`${s.id}/${h.id}: slot is only for orbit scenes`);
+      if (h.slot && s.orbit && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
+    }
+    for (const h of s.hotspots ?? []) {
+      if (!(h.slot && !h.points.length) && (h.points.length < 3 || !h.points.every(pct))) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);
       if (h.link && !ids.has(h.link)) problems.push(`${s.id}/${h.id}: link "${h.link}" not a scene`);
+      if (h.style && !["fill", "outline", "hidden"].includes(h.style)) problems.push(`${s.id}/${h.id}: style "${h.style}" is not fill, outline or hidden`);
       // Unknown categories / options / values are silently ignored by the
       // filters, colours and card, so flag them here.
       for (const [c, v] of Object.entries(h.categories ?? {})) {
@@ -158,6 +163,7 @@ export function checkProject(p: Project): string[] {
     for (const x of [...(s.hotspots ?? []), ...(s.markers ?? [])]) {
       for (const a of x.info?.amenities ?? []) if (!p.amenities?.[a]) problems.push(`${s.id}/${x.id}: amenity "${a}" not in amenities`);
       const labels = new Set(x.info?.media?.map((m) => m.label));
+      for (const m of x.info?.media ?? []) if (!["image", "video", "tour", "pdf", "model"].includes(m.type)) problems.push(`${s.id}/${x.id}: media type "${m.type}" is not image, video, tour, pdf or model`);
       for (const m of x.info?.media ?? [])
         for (const l of m.links ?? []) if (!labels.has(l.to)) problems.push(`${s.id}/${x.id}: tour link "${l.to}" (from "${m.label}") is not a media label`);
     }

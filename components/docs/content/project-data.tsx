@@ -64,6 +64,7 @@ export function ProjectData() {
             ["video", "A looping MP4 behind the hotspots (a building façade). image is its poster, size the video's size. The scene fills the screen; its filters float over it."],
             ["audio", "A looping MP3 of ambient sound. A Sound button turns it on (off by default); the choice carries to the next scene."],
             ["angles", "[{ label, scene }]: the same place from other sides, shown as Change View links. List every side, this one included, on each."],
+            ["orbit", "{ video, frames, tower }: a video of the camera circling the building (frame 0 = the scene's image). Drag sideways to turn it. Hotspots with a slot { floor, from, to } are drawn on the building in every frame, using the measured tower (an oval plan, or shape \"faces\" for a boxy one)."],
             ["explore", "Label of a card button that zooms onto the clicked unit (\"Explore Plan\" on a furnished floor plan), with Zoom Out (or Esc) and Enter VR at the bottom and the unit in the breadcrumb."],
           ]}
         />
@@ -95,8 +96,9 @@ export function ProjectData() {
             ["label", "Tooltip and accessible name."],
             ["link", "Scene id to zoom into."],
             ["href", "Any URL (http opens in a new tab)."],
+            ["style", <>Overrides the scene&apos;s <Code>hotspotStyle</Code> for this shape (e.g. an <Code>outline</Code> region around <Code>fill</Code> districts).</>],
             ["categories / values", "Data for colours, filters and the card."],
-            ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>; <Code>media</Code> (buttons such as Enter VR / Unit plan; “Enter VR · Kitchen”-style labels become rooms of one tour, <Code>start: true</Code> picks the room it opens in, a tour&apos;s <Code>yaw</Code> the direction it faces and its <Code>links</Code> the doorways to walk through to other rooms); <Code>gallery</Code> and <Code>amenities</Code> add a full <b>View details</b> page.</>],
+            ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>; <Code>media</Code> (buttons such as Enter VR / Unit plan / 3D model: <Code>type</Code> is <Code>image</Code>, <Code>video</Code>, <Code>tour</Code>, <Code>pdf</Code> or <Code>model</Code>, a .glb 3D file; “Enter VR · Kitchen”-style labels become rooms of one tour, <Code>start: true</Code> picks the room it opens in, a tour&apos;s <Code>yaw</Code> the direction it faces and its <Code>links</Code> the doorways to walk through to other rooms); <Code>gallery</Code> and <Code>amenities</Code> add a full <b>View details</b> page.</>],
             ["category (markers)", <>Id in <Code>markerCategories</Code>.</>],
           ]}
         />

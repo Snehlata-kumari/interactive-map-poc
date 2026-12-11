@@ -46,7 +46,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
     <>
       <HotspotLabels labels={labels} />
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
-      {tip && <Tooltip text={tip.label ?? tip.id} sub={summary(project, tip.link)} at={centroid(tip.points)} />}
+      {tip && <Tooltip text={tip.label ?? tip.id} sub={summary(project, tip.link) ?? floorOf(project, tip)} at={centroid(tip.points)} />}
       {floors.length > 1 && (
         <div className="absolute start-4 top-1/2 -translate-y-1/2 transition-[inset-inline-start] md:group-data-[filters=open]/shell:start-72">
           <FloorPicker floors={floors} current={scene.floor !== undefined ? scene.id : undefined} />
@@ -55,7 +55,12 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-16">
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
-        {colorBy && <Legend project={project} categoryId={colorBy} hotspots={hotspots} choices={colorChoices} onPick={onColorBy} />}
+        {colorBy && (
+          // The sidebar's checkboxes already show these colours on desktop; phones keep the key (their filters fold away).
+          <div className={scene.filters?.categories?.includes(colorBy) ? "md:hidden" : undefined}>
+            <Legend project={project} categoryId={colorBy} hotspots={hotspots} choices={colorChoices} onPick={onColorBy} />
+          </div>
+        )}
         <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />
       </div>
       <div className="absolute end-4 bottom-4 flex flex-col gap-2">
@@ -65,6 +70,12 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       </div>
     </>
   );
+}
+
+/** "Floor 12" for a unit with a `floor` value (named as the project's values call it). */
+function floorOf(project: Project, h: DrawnHotspot): string | undefined {
+  const floor = h.values?.floor;
+  return floor === undefined ? undefined : `${project.values?.floor?.label ?? "Floor"} ${floor}`;
 }
 
 /** Units (hotspots with data and no onward link) in a scene, or in the

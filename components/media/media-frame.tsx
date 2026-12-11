@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Media } from "@/lib/schema";
 import { FileIcon } from "../ui/icons";
+import { ModelView } from "./model-view";
 import { Pano, type PanoLink } from "./pano";
 
 /** One media item filling its box: photo, video, 360° tour (with doorways
- *  `links` to walk to: `onLink(i)`) or PDF link. */
+ *  `links` to walk to: `onLink(i)`), 3D model or PDF link. */
 export function MediaFrame({ item, sizes, links, onLink }: { item: Media; sizes: string; links?: PanoLink[]; onLink?: (i: number) => void }) {
   const label = item.label ?? item.type;
   if (item.type === "tour")
@@ -16,6 +17,7 @@ export function MediaFrame({ item, sizes, links, onLink }: { item: Media; sizes:
     ) : (
       <Pano src={item.src} label={label} yaw={item.yaw} links={links} onLink={onLink} />
     );
+  if (item.type === "model") return <ModelView src={item.src} label={label} />;
   if (item.type === "video") return <Video item={item} label={label} sizes={sizes} />;
   if (item.type === "pdf")
     return (

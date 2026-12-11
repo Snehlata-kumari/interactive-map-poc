@@ -57,6 +57,7 @@ function collect(project) {
   for (const s of project.scenes ?? []) {
     add(s.image, `scene "${s.title}"`, s);
     add(s.video, `scene "${s.title}" video`, s);
+    add(s.orbit?.video, `scene "${s.title}" 360° video`);
     add(s.audio, `scene "${s.title}" sound`);
     for (const v of s.views ?? []) add(v.image, `scene "${s.title}" – ${v.label}`, s);
     for (const h of s.hotspots ?? []) info(h.info, `${s.title} / ${h.label ?? h.id}`);

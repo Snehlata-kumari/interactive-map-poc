@@ -5,9 +5,9 @@ import { useEffect, useRef, type JSX } from "react";
 import { formatValue } from "@/lib/project";
 import type { Info, Media, Project } from "@/lib/schema";
 import { Button, Chip, IconButton, PANEL, cx } from "../ui";
-import { CloseIcon, FileIcon, GalleryIcon, PlanIcon, PlayIcon, TourIcon } from "../ui/icons";
+import { CloseIcon, CubeIcon, FileIcon, GalleryIcon, PlanIcon, PlayIcon, TourIcon } from "../ui/icons";
 
-const MEDIA_ICON: Record<Media["type"], () => JSX.Element> = { tour: TourIcon, image: PlanIcon, video: PlayIcon, pdf: FileIcon };
+const MEDIA_ICON: Record<Media["type"], () => JSX.Element> = { tour: TourIcon, image: PlanIcon, video: PlayIcon, pdf: FileIcon, model: CubeIcon };
 
 export interface CardContent {
   title: string;

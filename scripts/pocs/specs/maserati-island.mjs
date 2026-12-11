@@ -2,7 +2,8 @@
  * Maserati Island (SAMANA Collecta), modelled on
  * https://www.samana-collecta.com/experience: Dubai map → island aerial
  * (Projects = building outlines, Amenities = zone pins with a view each) →
- * building inventory (units on the façade, coloured by type; filters: unit
+ * building inventory (the building turning in a drone orbit, drag to turn it,
+ * units on the façade, coloured by type; filters: unit
  * number search, unit type, bedrooms, total floor area) → unit card
  * ("#321 · 1BR | 724 sq ft") with Balcony view, Unit plan, Explore unit.
  * From the reference: six buildings (Mistral, Ghibli, Bora, Levante,
@@ -11,6 +12,9 @@
  * Unit numbers, statuses and exact prices are demo data.
  */
 import { STATUS, between, ellipse, pad, pt, rng, weighted } from "../lib.mjs";
+import { unitAt } from "../../../lib/orbit.mjs";
+import { TOWER } from "../maserati-island/tower.mjs";
+import { TOWER_2 } from "../maserati-island/tower-2.mjs";
 
 const SLUG = "maserati-island";
 const img = (p) => `/projects/${SLUG}/${p}`;
@@ -26,9 +30,6 @@ const TYPES = [
 ];
 const typeOf = (v) => TYPES.find((t) => t.value === v);
 
-/** Unit types across one floor of a building, left → right (8 per floor). */
-const FLOOR_MIX = ["3br", "2br", "1br", "suite", "suite", "1br", "2br", "3br"];
-
 const BUILDINGS = [
   { id: "mistral", title: "Mistral", code: "mis", shape: ellipse(36.4, 23, 9, 6.5, 14) },
   { id: "ghibli", title: "Ghibli", code: "ghi", shape: ellipse(32.6, 37, 9, 6.5, -10) },
@@ -38,29 +39,56 @@ const BUILDINGS = [
   { id: "shamal", title: "Shamal", code: "sha", shape: ellipse(59.8, 23, 9, 6.5, -14) },
 ];
 
-/** G + 4: five rows of eight units on the façade, slightly curved. */
-function facadeUnits(b) {
+/** Each building's 360° view: the team's drone orbit round a tower
+ * (scripts/pocs/maserati-island/build.mjs) and the tower measured on it. */
+const ORBIT = { video: img("videos/rotating-building.mp4"), frames: 599, tower: TOWER };
+/** A second drone orbit (a boxy office tower, only its top 8 floors in shot),
+ *  to compare with the first: Mistral's second view ("mistral-2"). */
+const ORBIT_2 = { video: img("videos/rotating-building-2.mp4"), frames: 714, tower: TOWER_2 };
+/** Reference 2's units per floor, across its faces: the logo face, the terrace face, the long face. */
+const FACE_SLOTS = [[0, 50], [50, 100], [100, 133], [133, 167], [167, 200], [200, 233], [233, 267], [267, 300]];
+const FACE_MIX = ["2br", "1br", "3br", "suite", "2br", "3br", "2br", "1br"];
+/** Units per floor, round the tower (90° each), and their types by floor band. */
+const ROUND = 4;
+const MIX = [
+  [36, ["4br", "4br", "4br", "4br"]],
+  [28, ["3br", "2br", "3br", "2br"]],
+  [12, ["2br", "1br", "2br", "suite"]],
+  [1, ["1br", "suite", "1br", "suite"]],
+];
+
+/** A building's units on reference 1: ROUND per floor of the tower, numbered floor + 01–04. */
+const towerUnits = (b) =>
+  orbitUnits(b, TOWER, (floor) => {
+    const mix = MIX.find(([from]) => floor >= from)[1];
+    return mix.map((type, i) => ({ type, from: i * (360 / ROUND), to: (i + 1) * (360 / ROUND) }));
+  });
+/** Its units on reference 2: the top 8 floors (33–40), across the faces in view. */
+const towerUnits2 = (b) =>
+  orbitUnits(b, TOWER_2, () => FACE_SLOTS.map(([from, to], i) => ({ type: FACE_MIX[i], from, to })), 32);
+
+/** Units on a filmed tower: per model floor, the slots `perFloor` gives; `base` is added to the floor number shown. */
+function orbitUnits(b, tower, perFloor, base = 0) {
   const units = [];
-  for (let floor = 4; floor >= 0; floor--) {
-    const row = 4 - floor;
-    FLOOR_MIX.forEach((mix, i) => {
-      // Top-floor corners are the 4-bedroom residences.
-      const type = floor === 4 && (i === 0 || i === 7) ? "4br" : mix;
+  for (let floor = tower.floors; floor >= 1; floor--) {
+    perFloor(floor).forEach(({ type, from, to }, i) => {
+      const slot = { floor, from, to };
       const t = typeOf(type);
-      const num = `${floor === 0 ? "G" : floor}${pad(i + 1)}`;
-      const x = 12 + i * 9.5, y = 22 + row * 11.2 + Math.abs(i - 3.5) * 0.9;
+      const shown = floor + base;
+      const num = `${shown}${pad(i + 1)}`;
       const area = between(rand, t.area[0], t.area[1]);
       const size = t.area[1] > t.area[0] ? (area - t.area[0]) / (t.area[1] - t.area[0]) : 0;
-      const price = t.price && Math.round((t.price * (1 + floor * 0.025) * (1 + size * 0.6) * (0.98 + rand() * 0.04)) / 1000) * 1000;
+      const price = t.price && Math.round((t.price * (1 + shown * 0.012) * (1 + size * 0.6) * (0.98 + rand() * 0.04)) / 1000) * 1000;
       units.push({
         id: `${b.code}-${num}`,
         label: `Unit ${num}`,
-        points: [pt(x + 0.3, y), pt(x + 9.2, y), pt(x + 9.2, y + 10.4), pt(x + 0.3, y + 10.4)],
+        slot,
+        points: unitAt(tower, slot, 0) ?? [],
         categories: { type, status: weighted(rand, { available: 62, reserved: 13, sold: 25 }) },
-        values: { area, bedrooms: t.beds, ...(price && { price }) },
+        values: { floor: shown, area, bedrooms: t.beds, ...(price && { price }) },
         info: {
           title: `#${num}`,
-          subtitle: `${t.short} | ${area.toLocaleString("en")} sq ft`,
+          subtitle: `${t.short} | ${area.toLocaleString("en")} sq ft · Floor ${shown}`,
           ...(!price && { rows: [{ label: "Price", value: "On request" }] }),
           media: unitMedia(type),
         },
@@ -88,21 +116,25 @@ const zone = (id, label, category, x, y, description) => ({
   info: { title: label, image: img(`amenities/${id}.webp`), description },
 });
 
-const landmark = (id, label, x, y) => ({ id, label, point: pt(x, y), category: "landmarks" });
 
 export default function build() {
-  const filters = { categories: ["type", "status"], ranges: ["bedrooms", "area", "price"], search: true };
+  const filters = { categories: ["type", "status"], ranges: ["floor", "bedrooms", "area", "price"], search: true };
   const scenes = [
     {
-      id: "dubai", title: "Dubai", image: img("location/dubai.webp"), size: [2400, 1350],
-      markers: [
-        { id: "maserati-island", label: "Maserati Island", point: pt(30, 36), link: "island" },
-        landmark("burj-al-arab", "Burj Al Arab", 42, 58),
-        landmark("palm-jumeirah", "Palm Jumeirah", 30, 66),
-        landmark("dubai-marina", "Dubai Marina", 20, 80),
-        landmark("burj-khalifa", "Burj Khalifa", 66, 52),
-        landmark("port-rashid", "Port Rashid", 66, 30),
-        landmark("dxb", "Dubai International Airport", 84, 34),
+      id: "dubai", title: "Dubai", image: img("location/palm-beach.webp"), size: [2240, 1260],
+      hotspotStyle: "outline", hotspotColor: "#14b8a6",
+      // The team's render of a palm island: two towers are plotted, each the
+      // closest match to one of the 360° drone videos, and each opens that view:
+      // the tall glass tower → Reference 1, the flat-topped block beside it → Reference 2.
+      hotspots: [
+        {
+          id: "tower-360", label: "Mistral · Reference 1 (360°)", link: "mistral",
+          points: [[1589, 444], [1599, 443], [1615, 446], [1612, 453], [1610, 568], [1597, 571], [1582, 568], [1586, 458]].map(([x, y]) => pt((x / 2240) * 100, (y / 1260) * 100)),
+        },
+        {
+          id: "tower-360-2", label: "Mistral · Reference 2 (360°)", link: "mistral-2",
+          points: [[1498, 459], [1520, 456], [1541, 471], [1541, 527], [1528, 530], [1498, 524]].map(([x, y]) => pt((x / 2240) * 100, (y / 1260) * 100)),
+        },
       ],
     },
     {
@@ -124,10 +156,17 @@ export default function build() {
         zone("floating-restaurant", "Floating Restaurant", "dining", 48.4, 80, "Il Tavolo: dining on the water at the island's tip."),
       ],
     },
+    // Each building in 360°: drag to circle it; its units are drawn on it in every frame.
     ...BUILDINGS.map((b) => ({
-      id: b.id, parent: "island", title: b.title, image: img(`buildings/${b.id}.webp`), size: [2400, 1350],
-      hotspotStyle: "fill", colorBy: "type", filters, hotspots: facadeUnits(b),
+      id: b.id, parent: "island", title: b.title, image: img("buildings/tower.webp"), size: [1080, 1920], fit: "contain",
+      orbit: ORBIT, hotspotStyle: "fill", colorBy: "type", filters, hotspots: towerUnits(b),
     })),
+    // Mistral's second reference video (opened from its own tower on the first screen).
+    {
+      id: "mistral-2", parent: "island", title: "Mistral", image: img("buildings/tower-2.webp"), size: [1920, 1080],
+      orbit: ORBIT_2, hotspotStyle: "fill", colorBy: "type", filters,
+      hotspots: towerUnits2(BUILDINGS.find((b) => b.id === "mistral")),
+    },
     {
       id: "water-villas", parent: "island", title: "Water Villas", image: img("buildings/water-villas.webp"), size: [2400, 1350],
       hotspotStyle: "fill", colorBy: "status", filters: { categories: ["status"], search: true },
@@ -163,7 +202,6 @@ export default function build() {
       { type: "pdf", label: "Brochure", src: img("brochures/brochure.pdf") },
     ],
     markerCategories: {
-      landmarks: { label: "Landmarks", color: "#334155" },
       arrival: { label: "Arrival", color: "#0f4c5c" },
       leisure: { label: "Leisure", color: "#0891b2" },
       dining: { label: "Dining", color: "#c2410c" },
@@ -187,6 +225,7 @@ export default function build() {
       status: STATUS,
     },
     values: {
+      floor: { label: "Floor" },
       area: { label: "Total floor area", unit: "sq ft" },
       bedrooms: { label: "Number of bedrooms" },
       price: { label: "Price", prefix: "AED" },

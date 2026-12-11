@@ -11,13 +11,13 @@ Full list with what uses each file: [assets.csv](assets.csv). Data to ask for: [
 
 | Folder | Files | Supplied | What to supply |
 |---|---|---|---|
-| `location/` | 1 | 0 | Location map or satellite view of the city, ≥ 3840×2160, same framing as the placeholder (pins are placed in % of the image). |
+| `location/` | 1 | 1 | Location map or satellite view of the city, ≥ 3840×2160, same framing as the placeholder (pins are placed in % of the image). |
 | `masterplan/` | 1 | 0 | Masterplan aerial render, ≥ 3840×2160. Building outlines are redrawn on it in the SVG editor. |
 | `units/` | 6 | 0 | Photo or render, landscape, ≥ 1920×1080. |
 | `plans/` | 6 | 0 | Unit plan for this type: 2D render with furniture and room sizes, ≥ 2400 px wide. |
 | `tours/` | 6 | 0 | 360° equirectangular panorama, 2:1, ≥ 6000×3000 (or a hosted tour link, e.g. Matterport / Kuula). |
 | `amenities/` | 14 | 0 | Square photo of the amenity for its map pin, 512×512. |
-| `buildings/` | 7 | 0 | Building render facing the façade, ≥ 3840×2160. Floors / units are traced on it in the SVG editor. |
+| `buildings/` | 3 | 2 | Building render facing the façade, ≥ 3840×2160. Floors / units are traced on it in the SVG editor. |
+| `videos/` | 3 | 2 | MP4 (H.264), 1080p or better, ideally ≤ 60 s. |
 | `gallery/` | 4 | 0 | Photo or render, landscape, ≥ 1920×1080. |
-| `videos/` | 1 | 0 | MP4 (H.264), 1080p or better, ideally ≤ 60 s. |
 | `brochures/` | 1 | 0 | PDF. |
