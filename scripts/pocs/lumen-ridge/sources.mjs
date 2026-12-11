@@ -18,7 +18,6 @@ export const SOURCES = {
   district: { url: px(26599716), page: "https://www.pexels.com/photo/26599716/", what: "Row of residential towers on a hillside (district view)", licence: PEXELS },
   city: { local: "assets/city.webp", page: "Supplied by the project team (Downloads/dubai-city.webp)", what: "Aerial city view (city scene, waterfront Towers A–E)", licence: "To confirm before any public use" },
   "city-night": { local: "assets/city-night.webp", page: "Supplied by the project team (Downloads/dubai-city-night-view.webp)", what: "Aerial city view at night (Night View of the city scene)", licence: "To confirm before any public use" },
-  "abu-dhabi": { local: "assets/abu-dhabi.webp", page: "Supplied by the project team (Downloads/Abu-dhabi.jpeg)", what: "Road map of Abu Dhabi (region scene; its \"A\" pin opens Palm Beach)", licence: "To confirm before any public use" },
   "city-2": { local: "assets/city-2.webp", page: "Supplied by the project team (Downloads/thanzi-thanzeer-UCdK13ut424-unsplash.jpg: Thanzi Thanzeer on Unsplash)", what: "Aerial city view from above (Day View 2 of the city scene)", licence: "Unsplash licence (to confirm)" },
   "g-living-1": { url: px(6920439, 2400), page: "https://www.pexels.com/photo/6920439/", what: "Living room", licence: PEXELS },
   "g-living-2": { url: px(6585598, 2400), page: "https://www.pexels.com/photo/6585598/", what: "Living and dining", licence: PEXELS },

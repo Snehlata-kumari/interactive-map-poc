@@ -95,6 +95,8 @@ Types with comments: `lib/schema.ts`. The shape:
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
   picker across the floors of a building), `showLabels` (always show hotspot labels),
+  `hotspotRings` (`true`: a pulsing ring with the zone's name marks each zone's centre; the
+  shape shows on hover of the ring or the area, e.g. a city on a world map, plot areas on an aerial),
   `video` (a looping MP4 drawn behind the hotspots, e.g. a building façade; `image`
   is its poster, `size` the video's size; a video scene fills the screen and its
   filters float over it as a card that folds away), `audio` (a looping MP3 of ambient sound; a
@@ -251,12 +253,11 @@ one. The other images are placeholders.
 
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
 uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, which
-opens a map of the Gulf coast (the team's `assets/abu-dhabi.webp`, licence to confirm) shown whole (its sides filled with a blurred copy so it fills the screen),
-with a pin on "The Palm - Jumeirah" that opens an
+opens an
 aerial city view (the team's photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
-licence to confirm before public use) with waterfront Towers A–C
+licence to confirm before public use) with waterfront Towers B and C
 outlined like ICTReD's marina district and nearby places, plus a *Night View*
-(the team's night photo, `assets/city-night.webp`, all five Towers A–E traced again), a Day View 2 to compare (`assets/city-2.webp`, an Unsplash photo from higher up, Towers A–C traced again), a district photo with all five towers and
+(the team's night photo, `assets/city-night.webp`, Towers B, C and E traced again and outlined in cyan), a Day View 2 to compare (`assets/city-2.webp`, an Unsplash photo from higher up, Towers B and C traced again), a district photo with all five towers and
 Phase 2, two façade views per tower (*Change View*), each a
 clean, unedited video filmed from a fixed camera (so the units never
 move; Towers B and C use the team's own clips, `assets/tower-b.mp4` and

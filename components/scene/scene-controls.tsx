@@ -1,32 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import type { ChangeEvent } from "react";
+import { useEffect, useRef, type ChangeEvent } from "react";
 import type { Marker, MarkerCategory } from "@/lib/schema";
 import { PANEL, cx } from "../ui";
 
-/** Floors of a building, top first (vertical picker). */
+/** Floors of a building, top first (vertical picker). Its parent caps the
+ *  height (a flex column): the "Floor" heading stays put and only the list
+ *  under it scrolls, with no scrollbar (it would square the panel's corners)
+ *  and soft fades at its ends to show there is more. */
 export function FloorPicker({ floors, current }: {
   floors: { id: string; floor: number; href: string }[];
   current?: string;
 }) {
+  const list = useRef<HTMLDivElement>(null);
+  // A long list scrolls: bring the open floor into view (only the list moves, not the page).
+  useEffect(() => {
+    const el = list.current;
+    const link = el?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (el && link) el.scrollTop = link.offsetTop - (el.clientHeight - link.offsetHeight) / 2;
+  }, [current]);
   if (floors.length < 2) return null;
   // Many floors: shorter rows, so a tall tower's list still fits the screen.
   const compact = floors.length > 12;
   return (
-    <nav aria-label="Floors" className={cx(PANEL, "pointer-events-auto flex max-h-[calc(100dvh-11rem)] w-12 flex-col items-center overflow-x-hidden overflow-y-auto p-1.5 [scrollbar-width:thin]", compact ? "gap-0.5" : "gap-1")}>
-      <span className="sticky top-0 shrink-0 bg-surface pb-0.5 text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Floor</span>
-      {floors.map((f) => (
-        <Link
-          key={f.id}
-          href={f.href}
-          aria-current={f.id === current ? "page" : undefined}
-          aria-label={`Floor ${f.floor}`}
-          className={cx("grid w-8 shrink-0 place-items-center rounded-control font-semibold tabular-nums", compact ? "h-6 text-[11px]" : "h-8 text-xs", f.id === current ? "bg-brand text-white" : "hover:bg-surface-muted")}
-        >
-          {f.floor === 0 ? "G" : f.floor}
-        </Link>
-      ))}
+    <nav aria-label="Floors" data-no-pan className={cx(PANEL, "pointer-events-auto flex min-h-0 w-12 flex-col overflow-hidden")}>
+      <span className="shrink-0 border-b border-line py-1.5 text-center text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Floor</span>
+      <div
+        ref={list}
+        className={cx(
+          "relative flex min-h-0 flex-col items-center overflow-y-auto overscroll-contain px-1.5 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "[mask-image:linear-gradient(transparent,#000_10px,#000_calc(100%-10px),transparent)]",
+          compact ? "gap-0.5" : "gap-1",
+        )}
+      >
+        {floors.map((f) => (
+          <Link
+            key={f.id}
+            href={f.href}
+            aria-current={f.id === current ? "page" : undefined}
+            aria-label={`Floor ${f.floor}`}
+            className={cx("grid w-8 shrink-0 place-items-center rounded-control font-semibold tabular-nums", compact ? "h-6 text-[11px]" : "h-8 text-xs", f.id === current ? "bg-brand text-white" : "hover:bg-surface-muted")}
+          >
+            {f.floor === 0 ? "G" : f.floor}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

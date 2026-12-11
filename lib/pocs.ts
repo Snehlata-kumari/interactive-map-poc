@@ -43,7 +43,7 @@ export const POCS: Poc[] = [
     reference: "https://www.samana-collecta.com/experience",
     summary: "Island aerial with buildings and amenity zones → each building in a drone orbit (drag to turn it) with its units outlined on the façade as it turns → unit card with balcony view, unit plan and tour.",
     flow: ["Dubai", "Island", "Building 360°", "Unit"],
-    cover: "/projects/maserati-island/location/palm-beach.webp",
+    cover: "/projects/maserati-island/location/marina.webp",
   },
   {
     slug: "verdes-by-haven",

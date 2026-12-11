@@ -85,35 +85,26 @@ const DISTRICT_PINS = [
  *  pins; all in its px. */
 const CITY_SCALE = 2;
 const CITY_TOWERS = {
-  "tower-a": [[492, 288], [510, 286], [530, 292], [545, 305], [553, 320], [560, 335], [568, 353], [573, 373], [583, 390], [587, 400], [590, 420], [595, 445], [598, 470], [602, 487], [605, 493], [617, 503], [622, 515], [622, 522], [613, 533], [597, 540], [583, 547], [572, 553], [573, 570], [568, 578], [553, 580], [540, 577], [534, 567], [532, 553], [531, 537], [530, 522], [535, 515], [529, 500], [522, 480], [515, 460], [506, 430], [507, 420], [502, 400], [497, 380], [495, 360], [492, 335], [502, 330], [500, 322], [493, 295]],
   "tower-b": [[1100, 535], [1104, 523], [1118, 520], [1125, 528], [1129, 543], [1125, 560], [1120, 577], [1115, 597], [1112, 603], [1082, 603], [1079, 598], [1080, 590], [1085, 573], [1092, 557]],
   "tower-c": [[1200, 545], [1205, 541], [1217, 541], [1225, 549], [1227, 553], [1214, 562], [1210, 568], [1205, 585], [1197, 605], [1188, 625], [1183, 637], [1165, 638], [1163, 630], [1167, 618], [1173, 598], [1182, 578], [1192, 560], [1200, 550]],
 };
 /** Night View (its own scene, a sibling of "city"): the team's night photo
  *  (800×600), framed differently, so the same towers are traced again in its
- *  px. Tower E stands at its right edge, only partly in frame. */
+ *  px (Towers B, C and E; E stands at its right edge, only partly in frame).
+ *  Outlined in cyan: amber would vanish in the warm night lights. */
 const NIGHT_TOWERS = {
-  "tower-a": [[180, 58], [190, 50], [200, 55], [210, 65], [220, 80], [228, 100], [233, 125], [240, 160], [248, 200], [255, 240], [262, 260], [268, 280], [268, 300], [255, 315], [240, 325], [222, 335], [205, 345], [192, 338], [185, 315], [183, 290], [182, 265], [178, 230], [174, 190], [173, 150], [174, 115], [177, 90]],
-  "tower-b": [[668, 253], [680, 250], [691, 254], [688, 275], [680, 310], [672, 340], [668, 352], [652, 358], [645, 352], [650, 320], [658, 290], [664, 265]],
-  "tower-c": [[718, 253], [745, 255], [768, 262], [762, 285], [752, 320], [742, 350], [735, 375], [715, 378], [695, 372], [700, 340], [708, 300], [713, 275]],
-  "tower-d": [[766, 322], [782, 316], [797, 322], [793, 345], [786, 375], [777, 405], [768, 435], [758, 458], [742, 465], [732, 458], [737, 435], [745, 405], [752, 375], [760, 345]],
-  "tower-e": [[773, 478], [790, 470], [800, 472], [800, 525], [792, 528], [782, 512], [774, 495]],
+  "tower-b": [[669, 231], [685, 230], [698, 238], [698, 253], [692, 265], [682, 290], [672, 315], [663, 338], [658, 347], [643, 347], [637, 342], [640, 325], [648, 295], [657, 270], [667, 248]],
+  "tower-c": [[723, 251], [747, 253], [762, 258], [762, 267], [753, 285], [745, 308], [734, 338], [727, 365], [712, 370], [697, 355], [695, 332], [702, 308], [712, 282], [721, 258]],
+  "tower-e": [[772, 480], [790, 470], [800, 466], [800, 533], [793, 532], [783, 520], [773, 507], [768, 493]],
 };
 /** Day View 2 (its own scene, a sibling of "city", to compare with it): the
  *  team's second daytime photo of the same skyline (Unsplash, 2779×1853 after
  *  halving), straight down from higher up, so the towers are traced again in its px
  *  (A–C only, as on Day View). */
 const CITY_2_TOWERS = {
-  "tower-a": [[298, 463], [374, 441], [440, 458], [488, 506], [502, 563], [526, 639], [554, 705], [583, 801], [630, 915], [659, 943], [673, 991], [669, 1029], [630, 1076], [564, 1095], [554, 1181], [535, 1219], [478, 1228], [440, 1209], [426, 1143], [431, 1057], [417, 1038], [393, 991], [355, 877], [331, 791], [322, 724], [312, 667], [307, 610], [303, 572], [298, 515]],
   "tower-b": [[2078, 1086], [2116, 1091], [2154, 1108], [2159, 1133], [2146, 1163], [2137, 1205], [2125, 1248], [2112, 1290], [2095, 1324], [2052, 1346], [2027, 1346], [2006, 1324], [2014, 1265], [2035, 1205], [2061, 1154], [2074, 1112]],
   "tower-c": [[2214, 1222], [2256, 1218], [2303, 1244], [2307, 1269], [2290, 1316], [2273, 1367], [2248, 1418], [2222, 1443], [2188, 1448], [2154, 1443], [2125, 1422], [2142, 1367], [2171, 1307], [2197, 1256]],
 };
-/** Region map between the world and the city: the team's road map of Abu Dhabi
- *  (670×458) at REGION_SCALE×, alone on the canvas so it fills the screen edge to
- *  edge (cover: a wide screen crops a little top and bottom); a pin on the map's own
- *  "A" pin (its tip, in map px) opens the city view (Palm Jumeirah). */
-const REGION_SCALE = 3;
-const PALM = [197, 205];
 /** Signs to cover: [x, y, w, h], each patched with the image just above it. */
 const CITY_SIGNS = [];
 const CITY_PINS = [
@@ -166,10 +157,6 @@ const citySize = [cityMeta.width * CITY_SCALE, cityMeta.height * CITY_SCALE];
 const nightMeta = await sharp(src("city-night")).metadata();
 const nightSize = [nightMeta.width * CITY_SCALE, nightMeta.height * CITY_SCALE];
 await sharp(src("city-night")).resize(nightSize[0], nightSize[1], { kernel: "lanczos3" }).sharpen({ sigma: 0.8 }).webp({ quality: 90 }).toFile(out("location/city-night.webp"));
-const regionMeta = await sharp(src("abu-dhabi")).metadata();
-const regionMap = [regionMeta.width * REGION_SCALE, regionMeta.height * REGION_SCALE];
-const regionSize = regionMap;
-await sharp(src("abu-dhabi")).resize(regionMap[0], regionMap[1], { kernel: "lanczos3" }).sharpen({ sigma: 0.8 }).webp({ quality: 90 }).toFile(out("location/abu-dhabi-full.webp"));
 const city2Meta = await sharp(src("city-2")).metadata(); // already large: shown as is
 const city2Size = [city2Meta.width, city2Meta.height];
 fs.copyFileSync(src("city-2"), out("location/city-2.webp"));
@@ -331,36 +318,31 @@ const worldPct = ([lon, lat]) => [r2(((lon + 180) / 360) * 100), r2(((WORLD.nort
 
 const cityPct = pctIn({ left: 0, top: 0, width: cityMeta.width, height: cityMeta.height }); // photo px → %
 const nightPct = pctIn({ left: 0, top: 0, width: nightMeta.width, height: nightMeta.height });
-const regionPct = pctIn({ left: 0, top: 0, width: regionMeta.width, height: regionMeta.height }); // map px → %
 const city2Pct = pctIn({ left: 0, top: 0, width: city2Meta.width, height: city2Meta.height });
 const DAY_NIGHT = [{ label: "Day View", scene: "city" }, { label: "Day View 2", scene: "city-2" }, { label: "Night View", scene: "city-night" }];
 const towerZones = (traced, pct) => BUILDINGS.filter((b) => traced[b.id]).map((b) => ({ id: b.id, label: b.name, link: b.id, points: traced[b.id].map(pct) }));
 const scenes = [
   {
     id: "world", title: "World", image: `${BASE}/location/world.webp`, size: worldSize, hotspotStyle: "outline",
-    hotspots: [{ id: "uae", label: "United Arab Emirates", link: "abu-dhabi", points: UAE.map(worldPct) }],
-    markers: [{ id: "abu-dhabi", point: worldPct(ABU_DHABI), label: "Abu Dhabi", link: "abu-dhabi" }],
+    hotspots: [{ id: "uae", label: "United Arab Emirates", link: "city", points: UAE.map(worldPct) }],
+    markers: [{ id: "abu-dhabi", point: worldPct(ABU_DHABI), label: "Abu Dhabi", link: "city" }],
   },
   {
-    id: "abu-dhabi", parent: "world", title: "Abu Dhabi", image: `${BASE}/location/abu-dhabi-full.webp`, size: regionSize,
-    markers: [{ id: "palm-jumeirah", point: regionPct(PALM), label: "Palm Jumeirah", link: "city" }],
-  },
-  {
-    id: "city", parent: "abu-dhabi", title: "The Palm", image: `${BASE}/location/city-aerial.webp`, size: citySize,
-    hotspotStyle: "outline", hotspotColor: "#DB324D", showLabels: true, angles: DAY_NIGHT,
+    id: "city", parent: "world", title: "The Palm", image: `${BASE}/location/city-aerial.webp`, size: citySize,
+    hotspotStyle: "outline", hotspotColor: "#F59E0B", showLabels: true, angles: DAY_NIGHT,
     hotspots: towerZones(CITY_TOWERS, cityPct),
     markers: [
       ...CITY_PINS.map(([category, label, x, y], i) => ({ id: `${category}-${i + 1}`, point: cityPct([x, y]), label, category })),
     ],
   },
   {
-    id: "city-night", parent: "abu-dhabi", title: "The Palm", image: `${BASE}/location/city-night.webp`, size: nightSize,
-    hotspotStyle: "outline", hotspotColor: "#DB324D", showLabels: true, angles: DAY_NIGHT,
+    id: "city-night", parent: "world", title: "The Palm", image: `${BASE}/location/city-night.webp`, size: nightSize,
+    hotspotStyle: "outline", hotspotColor: "#22D3EE", showLabels: true, angles: DAY_NIGHT,
     hotspots: towerZones(NIGHT_TOWERS, nightPct),
   },
   {
-    id: "city-2", parent: "abu-dhabi", title: "The Palm", image: `${BASE}/location/city-2.webp`, size: city2Size,
-    hotspotStyle: "outline", hotspotColor: "#DB324D", showLabels: true, angles: DAY_NIGHT,
+    id: "city-2", parent: "world", title: "The Palm", image: `${BASE}/location/city-2.webp`, size: city2Size,
+    hotspotStyle: "outline", hotspotColor: "#F59E0B", showLabels: true, angles: DAY_NIGHT,
     hotspots: towerZones(CITY_2_TOWERS, city2Pct),
   },
   {

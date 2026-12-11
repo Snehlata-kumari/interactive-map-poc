@@ -161,6 +161,8 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
       if (moved.current > 4) { e.stopPropagation(); e.preventDefault(); }
     };
     const wheel = (e: WheelEvent) => {
+      // Panels that scroll (the floor list) keep the wheel; the map doesn't zoom.
+      if ((e.target as Element).closest("[data-no-pan]")) return;
       e.preventDefault();
       const p = local(e);
       zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), p.x, p.y);

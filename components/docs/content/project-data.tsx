@@ -60,6 +60,7 @@ export function ProjectData() {
             ["filters", "Which categories / ranges to filter by, and whether to show search."],
             ["views", <>Other images of the same view (Day / Night), same geometry: a switch at the bottom.</>],
             ["floor", "Floor number: floors that open from the same building get a floor picker."],
+            ["hotspotRings", <><Code>true</Code>: a pulsing ring with its name marks each zone&apos;s centre; the shape shows while the ring or the area is hovered (a city on a world map, plot areas on an aerial). Rings are red; the shape shows in <Code>hotspotColor</Code>.</>],
             ["showLabels", "Always show the hotspots' labels (buildings on a masterplan, rooms on a plan)."],
             ["video", "A looping MP4 behind the hotspots (a building façade). image is its poster, size the video's size. The scene fills the screen; its filters float over it."],
             ["audio", "A looping MP3 of ambient sound. A Sound button turns it on (off by default); the choice carries to the next scene."],
