@@ -12,9 +12,11 @@ export interface DrawnHotspot extends Hotspot {
 /** Clickable SVG polygons over the image (viewBox = image percentages, so
  *  they scale with the map). Each is a focusable button named by its label;
  *  hover/focus highlights it and reports it for the tooltip. */
-export function HotspotLayer({ hotspots, style = "fill", activeId, selectedId, onActivate, onHover }: {
+export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, activeId, selectedId, onActivate, onHover }: {
   hotspots: DrawnHotspot[];
   style?: "fill" | "outline" | "hidden";
+  /** Colour for "outline" zones (light fill, deeper when lit); default white outlines. */
+  tint?: string;
   activeId?: string | null;
   selectedId?: string | null;
   onActivate: (id: string) => void;
@@ -30,11 +32,19 @@ export function HotspotLayer({ hotspots, style = "fill", activeId, selectedId, o
   const enter = (e: { currentTarget: Element }) => onHover(idOf(e));
   const leave = () => onHover(null);
 
+  const filtered = hotspots.some((h) => h.dimmed);
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
       {hotspots.map((h) => {
         const lit = h.id === activeId || h.id === selectedId;
-        const rest = style === "fill" ? 0.45 : 0;
+        const style = h.style ?? sceneStyle;
+        // A tinted zone (ICTReD's towers): a soft wash over the building, a faint
+        // thin edge, deeper when lit. Otherwise coloured plots or white outlines.
+        const zone = !!tint && style === "outline";
+        const color = zone ? tint : h.color;
+        // While a filter is on, the matches fill deeper so they stand out on a busy photo.
+        const rest = style === "fill" ? (filtered ? 0.62 : 0.45) : zone ? 0.3 : 0;
+        const edge = zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? 0.9 : 0;
         return (
           <polygon
             key={h.id}
@@ -46,11 +56,12 @@ export function HotspotLayer({ hotspots, style = "fill", activeId, selectedId, o
             aria-pressed={h.id === selectedId}
             className="hotspot cursor-pointer transition-[fill-opacity,stroke-opacity] duration-150"
             vectorEffect="non-scaling-stroke"
-            fill={h.color}
-            fillOpacity={h.dimmed ? 0.08 : lit ? 0.7 : rest}
-            stroke={style === "fill" ? h.color : "#fff"}
-            strokeOpacity={h.dimmed ? 0.2 : lit || style === "outline" ? 1 : style === "fill" ? 0.9 : 0}
-            strokeWidth={lit ? 2.5 : 1.25}
+            fill={color}
+            fillOpacity={h.dimmed ? 0.08 : lit ? (zone ? 0.55 : 0.7) : rest}
+            stroke={style === "fill" || zone ? color : "#fff"}
+            strokeOpacity={h.dimmed ? 0.2 : edge}
+            strokeWidth={zone ? (lit ? 1.5 : 1) : lit ? 2.5 : 1.25}
+            strokeLinejoin="round"
             style={{ pointerEvents: h.dimmed ? "none" : "auto" }}
             onClick={click}
             onKeyDown={key}

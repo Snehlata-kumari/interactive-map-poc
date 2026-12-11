@@ -13,7 +13,7 @@ export default function MapLayout({ children }: { children: React.ReactNode }) {
   return (
     <ProjectProvider>
       {children}
-      {/* SVG placement tool toggle (dev, or NEXT_PUBLIC_SVG_PLACEMENT=1). */}
+      {/* SVG placement tool toggle (NEXT_PUBLIC_SVG_PLACEMENT, default: dev only). */}
       <PlacementSwitch />
     </ProjectProvider>
   );

@@ -1,0 +1,1946 @@
+{
+  "J1-101": {
+    "hotspotId": "J1-101",
+    "zone": "Juman 1",
+    "plotLabel": "101",
+    "status": "Booked",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "263.5",
+      "Balcony Area (sq m)": "39",
+      "Sellable Area (sq m)": "302.5",
+      "View": "Marina & sea",
+      "Price (AED)": "5499000"
+    }
+  },
+  "J1-102": {
+    "hotspotId": "J1-102",
+    "zone": "Juman 1",
+    "plotLabel": "102",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "195",
+      "Balcony Area (sq m)": "22.5",
+      "Sellable Area (sq m)": "217.5",
+      "View": "Marina",
+      "Price (AED)": "4064000"
+    }
+  },
+  "J1-103": {
+    "hotspotId": "J1-103",
+    "zone": "Juman 1",
+    "plotLabel": "103",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "134.5",
+      "Balcony Area (sq m)": "18.5",
+      "Sellable Area (sq m)": "153",
+      "View": "Marina",
+      "Price (AED)": "2936000"
+    }
+  },
+  "J1-104": {
+    "hotspotId": "J1-104",
+    "zone": "Juman 1",
+    "plotLabel": "104",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "1",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "65",
+      "Balcony Area (sq m)": "10.5",
+      "Sellable Area (sq m)": "75.5",
+      "View": "Marina",
+      "Price (AED)": "1563000"
+    }
+  },
+  "J1-105": {
+    "hotspotId": "J1-105",
+    "zone": "Juman 1",
+    "plotLabel": "105",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "1",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "111.5",
+      "Balcony Area (sq m)": "15.5",
+      "Sellable Area (sq m)": "127",
+      "View": "Marina",
+      "Price (AED)": "2501000"
+    }
+  },
+  "J1-106": {
+    "hotspotId": "J1-106",
+    "zone": "Juman 1",
+    "plotLabel": "106",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "1",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "41",
+      "Balcony Area (sq m)": "7",
+      "Sellable Area (sq m)": "48",
+      "View": "Marina",
+      "Price (AED)": "1042000"
+    }
+  },
+  "J1-107": {
+    "hotspotId": "J1-107",
+    "zone": "Juman 1",
+    "plotLabel": "107",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "1",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1053000"
+    }
+  },
+  "J1-108": {
+    "hotspotId": "J1-108",
+    "zone": "Juman 1",
+    "plotLabel": "108",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "1",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "105.5",
+      "Balcony Area (sq m)": "13.5",
+      "Sellable Area (sq m)": "119",
+      "View": "Marina",
+      "Price (AED)": "2344000"
+    }
+  },
+  "J1-109": {
+    "hotspotId": "J1-109",
+    "zone": "Juman 1",
+    "plotLabel": "109",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "1",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "67",
+      "Balcony Area (sq m)": "9.5",
+      "Sellable Area (sq m)": "76.5",
+      "View": "Marina",
+      "Price (AED)": "1584000"
+    }
+  },
+  "J1-110": {
+    "hotspotId": "J1-110",
+    "zone": "Juman 1",
+    "plotLabel": "110",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "138",
+      "Balcony Area (sq m)": "19.5",
+      "Sellable Area (sq m)": "157.5",
+      "View": "Marina",
+      "Price (AED)": "3022000"
+    }
+  },
+  "J1-111": {
+    "hotspotId": "J1-111",
+    "zone": "Juman 1",
+    "plotLabel": "111",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "190",
+      "Balcony Area (sq m)": "24.5",
+      "Sellable Area (sq m)": "214.5",
+      "View": "Marina",
+      "Price (AED)": "4008000"
+    }
+  },
+  "J1-112": {
+    "hotspotId": "J1-112",
+    "zone": "Juman 1",
+    "plotLabel": "112",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "1",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "274",
+      "Balcony Area (sq m)": "39.5",
+      "Sellable Area (sq m)": "313.5",
+      "View": "Marina & sea",
+      "Price (AED)": "5699000"
+    }
+  },
+  "J1-201": {
+    "hotspotId": "J1-201",
+    "zone": "Juman 1",
+    "plotLabel": "201",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "266",
+      "Balcony Area (sq m)": "40",
+      "Sellable Area (sq m)": "306",
+      "View": "Marina & sea",
+      "Price (AED)": "5618000"
+    }
+  },
+  "J1-202": {
+    "hotspotId": "J1-202",
+    "zone": "Juman 1",
+    "plotLabel": "202",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "191.5",
+      "Balcony Area (sq m)": "22",
+      "Sellable Area (sq m)": "213.5",
+      "View": "Marina",
+      "Price (AED)": "4029000"
+    }
+  },
+  "J1-203": {
+    "hotspotId": "J1-203",
+    "zone": "Juman 1",
+    "plotLabel": "203",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "134.5",
+      "Balcony Area (sq m)": "17",
+      "Sellable Area (sq m)": "151.5",
+      "View": "Marina",
+      "Price (AED)": "2936000"
+    }
+  },
+  "J1-204": {
+    "hotspotId": "J1-204",
+    "zone": "Juman 1",
+    "plotLabel": "204",
+    "status": "Booked",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "2",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "66.5",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "76.5",
+      "View": "Marina",
+      "Price (AED)": "1600000"
+    }
+  },
+  "J1-205": {
+    "hotspotId": "J1-205",
+    "zone": "Juman 1",
+    "plotLabel": "205",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "2",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "109",
+      "Balcony Area (sq m)": "14",
+      "Sellable Area (sq m)": "123",
+      "View": "Marina",
+      "Price (AED)": "2446000"
+    }
+  },
+  "J1-206": {
+    "hotspotId": "J1-206",
+    "zone": "Juman 1",
+    "plotLabel": "206",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "2",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "43",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "49.5",
+      "View": "Marina",
+      "Price (AED)": "1086000"
+    }
+  },
+  "J1-207": {
+    "hotspotId": "J1-207",
+    "zone": "Juman 1",
+    "plotLabel": "207",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "2",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "41.5",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "48",
+      "View": "Marina",
+      "Price (AED)": "1053000"
+    }
+  },
+  "J1-208": {
+    "hotspotId": "J1-208",
+    "zone": "Juman 1",
+    "plotLabel": "208",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "2",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "104.5",
+      "Balcony Area (sq m)": "15.5",
+      "Sellable Area (sq m)": "120",
+      "View": "Marina",
+      "Price (AED)": "2387000"
+    }
+  },
+  "J1-209": {
+    "hotspotId": "J1-209",
+    "zone": "Juman 1",
+    "plotLabel": "209",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "2",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "67.5",
+      "Balcony Area (sq m)": "10.5",
+      "Sellable Area (sq m)": "78",
+      "View": "Marina",
+      "Price (AED)": "1631000"
+    }
+  },
+  "J1-210": {
+    "hotspotId": "J1-210",
+    "zone": "Juman 1",
+    "plotLabel": "210",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "134.5",
+      "Balcony Area (sq m)": "18",
+      "Sellable Area (sq m)": "152.5",
+      "View": "Marina",
+      "Price (AED)": "2955000"
+    }
+  },
+  "J1-211": {
+    "hotspotId": "J1-211",
+    "zone": "Juman 1",
+    "plotLabel": "211",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "185.5",
+      "Balcony Area (sq m)": "25",
+      "Sellable Area (sq m)": "210.5",
+      "View": "Marina",
+      "Price (AED)": "3972000"
+    }
+  },
+  "J1-212": {
+    "hotspotId": "J1-212",
+    "zone": "Juman 1",
+    "plotLabel": "212",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "2",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "283.5",
+      "Balcony Area (sq m)": "39.5",
+      "Sellable Area (sq m)": "323",
+      "View": "Marina & sea",
+      "Price (AED)": "5930000"
+    }
+  },
+  "J1-301": {
+    "hotspotId": "J1-301",
+    "zone": "Juman 1",
+    "plotLabel": "301",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "266",
+      "Balcony Area (sq m)": "39.5",
+      "Sellable Area (sq m)": "305.5",
+      "View": "Marina & sea",
+      "Price (AED)": "5664000"
+    }
+  },
+  "J1-302": {
+    "hotspotId": "J1-302",
+    "zone": "Juman 1",
+    "plotLabel": "302",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "185",
+      "Balcony Area (sq m)": "24",
+      "Sellable Area (sq m)": "209",
+      "View": "Marina",
+      "Price (AED)": "3982000"
+    }
+  },
+  "J1-303": {
+    "hotspotId": "J1-303",
+    "zone": "Juman 1",
+    "plotLabel": "303",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "135",
+      "Balcony Area (sq m)": "20",
+      "Sellable Area (sq m)": "155",
+      "View": "Marina",
+      "Price (AED)": "3033000"
+    }
+  },
+  "J1-304": {
+    "hotspotId": "J1-304",
+    "zone": "Juman 1",
+    "plotLabel": "304",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "3",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "70",
+      "Balcony Area (sq m)": "9",
+      "Sellable Area (sq m)": "79",
+      "View": "Marina",
+      "Price (AED)": "1668000"
+    }
+  },
+  "J1-305": {
+    "hotspotId": "J1-305",
+    "zone": "Juman 1",
+    "plotLabel": "305",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "3",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "106.5",
+      "Balcony Area (sq m)": "14",
+      "Sellable Area (sq m)": "120.5",
+      "View": "Marina",
+      "Price (AED)": "2420000"
+    }
+  },
+  "J1-306": {
+    "hotspotId": "J1-306",
+    "zone": "Juman 1",
+    "plotLabel": "306",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "3",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1074000"
+    }
+  },
+  "J1-307": {
+    "hotspotId": "J1-307",
+    "zone": "Juman 1",
+    "plotLabel": "307",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "3",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "41.5",
+      "Balcony Area (sq m)": "7",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1074000"
+    }
+  },
+  "J1-308": {
+    "hotspotId": "J1-308",
+    "zone": "Juman 1",
+    "plotLabel": "308",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "3",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "105.5",
+      "Balcony Area (sq m)": "14",
+      "Sellable Area (sq m)": "119.5",
+      "View": "Marina",
+      "Price (AED)": "2400000"
+    }
+  },
+  "J1-309": {
+    "hotspotId": "J1-309",
+    "zone": "Juman 1",
+    "plotLabel": "309",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "3",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "70",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "80",
+      "View": "Marina",
+      "Price (AED)": "1689000"
+    }
+  },
+  "J1-310": {
+    "hotspotId": "J1-310",
+    "zone": "Juman 1",
+    "plotLabel": "310",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "142",
+      "Balcony Area (sq m)": "17.5",
+      "Sellable Area (sq m)": "159.5",
+      "View": "Marina",
+      "Price (AED)": "3121000"
+    }
+  },
+  "J1-311": {
+    "hotspotId": "J1-311",
+    "zone": "Juman 1",
+    "plotLabel": "311",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "185",
+      "Balcony Area (sq m)": "24",
+      "Sellable Area (sq m)": "209",
+      "View": "Marina",
+      "Price (AED)": "3982000"
+    }
+  },
+  "J1-312": {
+    "hotspotId": "J1-312",
+    "zone": "Juman 1",
+    "plotLabel": "312",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "3",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "267.5",
+      "Balcony Area (sq m)": "38",
+      "Sellable Area (sq m)": "305.5",
+      "View": "Marina & sea",
+      "Price (AED)": "5664000"
+    }
+  },
+  "J1-401": {
+    "hotspotId": "J1-401",
+    "zone": "Juman 1",
+    "plotLabel": "401",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "275",
+      "Balcony Area (sq m)": "36.5",
+      "Sellable Area (sq m)": "311.5",
+      "View": "Marina & sea",
+      "Price (AED)": "5831000"
+    }
+  },
+  "J1-402": {
+    "hotspotId": "J1-402",
+    "zone": "Juman 1",
+    "plotLabel": "402",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "192.5",
+      "Balcony Area (sq m)": "23.5",
+      "Sellable Area (sq m)": "216",
+      "View": "Marina",
+      "Price (AED)": "4156000"
+    }
+  },
+  "J1-403": {
+    "hotspotId": "J1-403",
+    "zone": "Juman 1",
+    "plotLabel": "403",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "136.5",
+      "Balcony Area (sq m)": "17.5",
+      "Sellable Area (sq m)": "154",
+      "View": "Marina",
+      "Price (AED)": "3043000"
+    }
+  },
+  "J1-404": {
+    "hotspotId": "J1-404",
+    "zone": "Juman 1",
+    "plotLabel": "404",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "4",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "66.5",
+      "Balcony Area (sq m)": "9.5",
+      "Sellable Area (sq m)": "76",
+      "View": "Marina",
+      "Price (AED)": "1620000"
+    }
+  },
+  "J1-405": {
+    "hotspotId": "J1-405",
+    "zone": "Juman 1",
+    "plotLabel": "405",
+    "status": "Booked",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "4",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "111.5",
+      "Balcony Area (sq m)": "13.5",
+      "Sellable Area (sq m)": "125",
+      "View": "Marina",
+      "Price (AED)": "2535000"
+    }
+  },
+  "J1-406": {
+    "hotspotId": "J1-406",
+    "zone": "Juman 1",
+    "plotLabel": "406",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "4",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "41",
+      "Balcony Area (sq m)": "7.5",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1084000"
+    }
+  },
+  "J1-407": {
+    "hotspotId": "J1-407",
+    "zone": "Juman 1",
+    "plotLabel": "407",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "4",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42.5",
+      "Balcony Area (sq m)": "8",
+      "Sellable Area (sq m)": "50.5",
+      "View": "Marina",
+      "Price (AED)": "1129000"
+    }
+  },
+  "J1-408": {
+    "hotspotId": "J1-408",
+    "zone": "Juman 1",
+    "plotLabel": "408",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "4",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "108",
+      "Balcony Area (sq m)": "13.5",
+      "Sellable Area (sq m)": "121.5",
+      "View": "Marina",
+      "Price (AED)": "2464000"
+    }
+  },
+  "J1-409": {
+    "hotspotId": "J1-409",
+    "zone": "Juman 1",
+    "plotLabel": "409",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "4",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "67.5",
+      "Balcony Area (sq m)": "9",
+      "Sellable Area (sq m)": "76.5",
+      "View": "Marina",
+      "Price (AED)": "1631000"
+    }
+  },
+  "J1-410": {
+    "hotspotId": "J1-410",
+    "zone": "Juman 1",
+    "plotLabel": "410",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "135",
+      "Balcony Area (sq m)": "16",
+      "Sellable Area (sq m)": "151",
+      "View": "Marina",
+      "Price (AED)": "2984000"
+    }
+  },
+  "J1-411": {
+    "hotspotId": "J1-411",
+    "zone": "Juman 1",
+    "plotLabel": "411",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "183.5",
+      "Balcony Area (sq m)": "24",
+      "Sellable Area (sq m)": "207.5",
+      "View": "Marina",
+      "Price (AED)": "3992000"
+    }
+  },
+  "J1-412": {
+    "hotspotId": "J1-412",
+    "zone": "Juman 1",
+    "plotLabel": "412",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "4",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "286",
+      "Balcony Area (sq m)": "37.5",
+      "Sellable Area (sq m)": "323.5",
+      "View": "Marina & sea",
+      "Price (AED)": "6056000"
+    }
+  },
+  "J1-501": {
+    "hotspotId": "J1-501",
+    "zone": "Juman 1",
+    "plotLabel": "501",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "283",
+      "Balcony Area (sq m)": "38.5",
+      "Sellable Area (sq m)": "321.5",
+      "View": "Marina & sea",
+      "Price (AED)": "6076000"
+    }
+  },
+  "J1-502": {
+    "hotspotId": "J1-502",
+    "zone": "Juman 1",
+    "plotLabel": "502",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "190",
+      "Balcony Area (sq m)": "25.5",
+      "Sellable Area (sq m)": "215.5",
+      "View": "Marina",
+      "Price (AED)": "4186000"
+    }
+  },
+  "J1-503": {
+    "hotspotId": "J1-503",
+    "zone": "Juman 1",
+    "plotLabel": "503",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "138",
+      "Balcony Area (sq m)": "19.5",
+      "Sellable Area (sq m)": "157.5",
+      "View": "Marina",
+      "Price (AED)": "3142000"
+    }
+  },
+  "J1-504": {
+    "hotspotId": "J1-504",
+    "zone": "Juman 1",
+    "plotLabel": "504",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "5",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "68.5",
+      "Balcony Area (sq m)": "11",
+      "Sellable Area (sq m)": "79.5",
+      "View": "Marina",
+      "Price (AED)": "1711000"
+    }
+  },
+  "J1-505": {
+    "hotspotId": "J1-505",
+    "zone": "Juman 1",
+    "plotLabel": "505",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "5",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "110",
+      "Balcony Area (sq m)": "14.5",
+      "Sellable Area (sq m)": "124.5",
+      "View": "Marina",
+      "Price (AED)": "2549000"
+    }
+  },
+  "J1-506": {
+    "hotspotId": "J1-506",
+    "zone": "Juman 1",
+    "plotLabel": "506",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "5",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "40.5",
+      "Balcony Area (sq m)": "8",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1095000"
+    }
+  },
+  "J1-507": {
+    "hotspotId": "J1-507",
+    "zone": "Juman 1",
+    "plotLabel": "507",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "5",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "43.5",
+      "Balcony Area (sq m)": "7",
+      "Sellable Area (sq m)": "50.5",
+      "View": "Marina",
+      "Price (AED)": "1140000"
+    }
+  },
+  "J1-508": {
+    "hotspotId": "J1-508",
+    "zone": "Juman 1",
+    "plotLabel": "508",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "5",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "110",
+      "Balcony Area (sq m)": "13.5",
+      "Sellable Area (sq m)": "123.5",
+      "View": "Marina",
+      "Price (AED)": "2529000"
+    }
+  },
+  "J1-509": {
+    "hotspotId": "J1-509",
+    "zone": "Juman 1",
+    "plotLabel": "509",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "5",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "68.5",
+      "Balcony Area (sq m)": "9.5",
+      "Sellable Area (sq m)": "78",
+      "View": "Marina",
+      "Price (AED)": "1679000"
+    }
+  },
+  "J1-510": {
+    "hotspotId": "J1-510",
+    "zone": "Juman 1",
+    "plotLabel": "510",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "136",
+      "Balcony Area (sq m)": "17.5",
+      "Sellable Area (sq m)": "153.5",
+      "View": "Marina",
+      "Price (AED)": "3062000"
+    }
+  },
+  "J1-511": {
+    "hotspotId": "J1-511",
+    "zone": "Juman 1",
+    "plotLabel": "511",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "189.5",
+      "Balcony Area (sq m)": "23",
+      "Sellable Area (sq m)": "212.5",
+      "View": "Marina",
+      "Price (AED)": "4128000"
+    }
+  },
+  "J1-512": {
+    "hotspotId": "J1-512",
+    "zone": "Juman 1",
+    "plotLabel": "512",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "5",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "278",
+      "Balcony Area (sq m)": "36",
+      "Sellable Area (sq m)": "314",
+      "View": "Marina & sea",
+      "Price (AED)": "5935000"
+    }
+  },
+  "J1-601": {
+    "hotspotId": "J1-601",
+    "zone": "Juman 1",
+    "plotLabel": "601",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "283",
+      "Balcony Area (sq m)": "37.5",
+      "Sellable Area (sq m)": "320.5",
+      "View": "Marina & sea",
+      "Price (AED)": "6115000"
+    }
+  },
+  "J1-602": {
+    "hotspotId": "J1-602",
+    "zone": "Juman 1",
+    "plotLabel": "602",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "183",
+      "Balcony Area (sq m)": "24.5",
+      "Sellable Area (sq m)": "207.5",
+      "View": "Marina",
+      "Price (AED)": "4069000"
+    }
+  },
+  "J1-603": {
+    "hotspotId": "J1-603",
+    "zone": "Juman 1",
+    "plotLabel": "603",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "136.5",
+      "Balcony Area (sq m)": "19.5",
+      "Sellable Area (sq m)": "156",
+      "View": "Marina",
+      "Price (AED)": "3142000"
+    }
+  },
+  "J1-604": {
+    "hotspotId": "J1-604",
+    "zone": "Juman 1",
+    "plotLabel": "604",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "6",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "69",
+      "Balcony Area (sq m)": "10.5",
+      "Sellable Area (sq m)": "79.5",
+      "View": "Marina",
+      "Price (AED)": "1728000"
+    }
+  },
+  "J1-605": {
+    "hotspotId": "J1-605",
+    "zone": "Juman 1",
+    "plotLabel": "605",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "6",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "108.5",
+      "Balcony Area (sq m)": "15.5",
+      "Sellable Area (sq m)": "124",
+      "View": "Marina",
+      "Price (AED)": "2563000"
+    }
+  },
+  "J1-606": {
+    "hotspotId": "J1-606",
+    "zone": "Juman 1",
+    "plotLabel": "606",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "6",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "6",
+      "Sellable Area (sq m)": "48",
+      "View": "Marina",
+      "Price (AED)": "1094000"
+    }
+  },
+  "J1-607": {
+    "hotspotId": "J1-607",
+    "zone": "Juman 1",
+    "plotLabel": "607",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "6",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "40.5",
+      "Balcony Area (sq m)": "6",
+      "Sellable Area (sq m)": "46.5",
+      "View": "Marina",
+      "Price (AED)": "1060000"
+    }
+  },
+  "J1-608": {
+    "hotspotId": "J1-608",
+    "zone": "Juman 1",
+    "plotLabel": "608",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "6",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "107",
+      "Balcony Area (sq m)": "13",
+      "Sellable Area (sq m)": "120",
+      "View": "Marina",
+      "Price (AED)": "2480000"
+    }
+  },
+  "J1-609": {
+    "hotspotId": "J1-609",
+    "zone": "Juman 1",
+    "plotLabel": "609",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "6",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "70",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "80",
+      "View": "Marina",
+      "Price (AED)": "1738000"
+    }
+  },
+  "J1-610": {
+    "hotspotId": "J1-610",
+    "zone": "Juman 1",
+    "plotLabel": "610",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "141.5",
+      "Balcony Area (sq m)": "19.5",
+      "Sellable Area (sq m)": "161",
+      "View": "Marina",
+      "Price (AED)": "3243000"
+    }
+  },
+  "J1-611": {
+    "hotspotId": "J1-611",
+    "zone": "Juman 1",
+    "plotLabel": "611",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "182.5",
+      "Balcony Area (sq m)": "25.5",
+      "Sellable Area (sq m)": "208",
+      "View": "Marina",
+      "Price (AED)": "4079000"
+    }
+  },
+  "J1-612": {
+    "hotspotId": "J1-612",
+    "zone": "Juman 1",
+    "plotLabel": "612",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "6",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "267",
+      "Balcony Area (sq m)": "34",
+      "Sellable Area (sq m)": "301",
+      "View": "Marina & sea",
+      "Price (AED)": "5743000"
+    }
+  },
+  "J1-701": {
+    "hotspotId": "J1-701",
+    "zone": "Juman 1",
+    "plotLabel": "701",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "266.5",
+      "Balcony Area (sq m)": "36.5",
+      "Sellable Area (sq m)": "303",
+      "View": "Marina & sea",
+      "Price (AED)": "5836000"
+    }
+  },
+  "J1-702": {
+    "hotspotId": "J1-702",
+    "zone": "Juman 1",
+    "plotLabel": "702",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "195",
+      "Balcony Area (sq m)": "24",
+      "Sellable Area (sq m)": "219",
+      "View": "Marina",
+      "Price (AED)": "4335000"
+    }
+  },
+  "J1-703": {
+    "hotspotId": "J1-703",
+    "zone": "Juman 1",
+    "plotLabel": "703",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "139",
+      "Balcony Area (sq m)": "18.5",
+      "Sellable Area (sq m)": "157.5",
+      "View": "Marina",
+      "Price (AED)": "3202000"
+    }
+  },
+  "J1-704": {
+    "hotspotId": "J1-704",
+    "zone": "Juman 1",
+    "plotLabel": "704",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "7",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "66",
+      "Balcony Area (sq m)": "9",
+      "Sellable Area (sq m)": "75",
+      "View": "Marina",
+      "Price (AED)": "1645000"
+    }
+  },
+  "J1-705": {
+    "hotspotId": "J1-705",
+    "zone": "Juman 1",
+    "plotLabel": "705",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "7",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "105",
+      "Balcony Area (sq m)": "13",
+      "Sellable Area (sq m)": "118",
+      "View": "Marina",
+      "Price (AED)": "2462000"
+    }
+  },
+  "J1-706": {
+    "hotspotId": "J1-706",
+    "zone": "Juman 1",
+    "plotLabel": "706",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "7",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "7.5",
+      "Sellable Area (sq m)": "49.5",
+      "View": "Marina",
+      "Price (AED)": "1139000"
+    }
+  },
+  "J1-707": {
+    "hotspotId": "J1-707",
+    "zone": "Juman 1",
+    "plotLabel": "707",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "7",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1116000"
+    }
+  },
+  "J1-708": {
+    "hotspotId": "J1-708",
+    "zone": "Juman 1",
+    "plotLabel": "708",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "7",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "109.5",
+      "Balcony Area (sq m)": "13.5",
+      "Sellable Area (sq m)": "123",
+      "View": "Marina",
+      "Price (AED)": "2566000"
+    }
+  },
+  "J1-709": {
+    "hotspotId": "J1-709",
+    "zone": "Juman 1",
+    "plotLabel": "709",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "7",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "68",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "78",
+      "View": "Marina",
+      "Price (AED)": "1711000"
+    }
+  },
+  "J1-710": {
+    "hotspotId": "J1-710",
+    "zone": "Juman 1",
+    "plotLabel": "710",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "138",
+      "Balcony Area (sq m)": "18",
+      "Sellable Area (sq m)": "156",
+      "View": "Marina",
+      "Price (AED)": "3171000"
+    }
+  },
+  "J1-711": {
+    "hotspotId": "J1-711",
+    "zone": "Juman 1",
+    "plotLabel": "711",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "191.5",
+      "Balcony Area (sq m)": "22",
+      "Sellable Area (sq m)": "213.5",
+      "View": "Marina",
+      "Price (AED)": "4226000"
+    }
+  },
+  "J1-712": {
+    "hotspotId": "J1-712",
+    "zone": "Juman 1",
+    "plotLabel": "712",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "7",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "279",
+      "Balcony Area (sq m)": "35.5",
+      "Sellable Area (sq m)": "314.5",
+      "View": "Marina & sea",
+      "Price (AED)": "6057000"
+    }
+  },
+  "J1-801": {
+    "hotspotId": "J1-801",
+    "zone": "Juman 1",
+    "plotLabel": "801",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "268",
+      "Balcony Area (sq m)": "35",
+      "Sellable Area (sq m)": "303",
+      "View": "Marina & sea",
+      "Price (AED)": "5890000"
+    }
+  },
+  "J1-802": {
+    "hotspotId": "J1-802",
+    "zone": "Juman 1",
+    "plotLabel": "802",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "186.5",
+      "Balcony Area (sq m)": "23.5",
+      "Sellable Area (sq m)": "210",
+      "View": "Marina",
+      "Price (AED)": "4196000"
+    }
+  },
+  "J1-803": {
+    "hotspotId": "J1-803",
+    "zone": "Juman 1",
+    "plotLabel": "803",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "142",
+      "Balcony Area (sq m)": "19.5",
+      "Sellable Area (sq m)": "161.5",
+      "View": "Marina",
+      "Price (AED)": "3314000"
+    }
+  },
+  "J1-804": {
+    "hotspotId": "J1-804",
+    "zone": "Juman 1",
+    "plotLabel": "804",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "8",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "67",
+      "Balcony Area (sq m)": "11",
+      "Sellable Area (sq m)": "78",
+      "View": "Marina",
+      "Price (AED)": "1727000"
+    }
+  },
+  "J1-805": {
+    "hotspotId": "J1-805",
+    "zone": "Juman 1",
+    "plotLabel": "805",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "8",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "106.5",
+      "Balcony Area (sq m)": "13",
+      "Sellable Area (sq m)": "119.5",
+      "View": "Marina",
+      "Price (AED)": "2517000"
+    }
+  },
+  "J1-806": {
+    "hotspotId": "J1-806",
+    "zone": "Juman 1",
+    "plotLabel": "806",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "8",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "43",
+      "Balcony Area (sq m)": "7",
+      "Sellable Area (sq m)": "50",
+      "View": "Marina",
+      "Price (AED)": "1161000"
+    }
+  },
+  "J1-807": {
+    "hotspotId": "J1-807",
+    "zone": "Juman 1",
+    "plotLabel": "807",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "8",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "6.5",
+      "Sellable Area (sq m)": "48.5",
+      "View": "Marina",
+      "Price (AED)": "1126000"
+    }
+  },
+  "J1-808": {
+    "hotspotId": "J1-808",
+    "zone": "Juman 1",
+    "plotLabel": "808",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "8",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "104.5",
+      "Balcony Area (sq m)": "13",
+      "Sellable Area (sq m)": "117.5",
+      "View": "Marina",
+      "Price (AED)": "2475000"
+    }
+  },
+  "J1-809": {
+    "hotspotId": "J1-809",
+    "zone": "Juman 1",
+    "plotLabel": "809",
+    "status": "Sold",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "8",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "69.5",
+      "Balcony Area (sq m)": "9",
+      "Sellable Area (sq m)": "78.5",
+      "View": "Marina",
+      "Price (AED)": "1738000"
+    }
+  },
+  "J1-810": {
+    "hotspotId": "J1-810",
+    "zone": "Juman 1",
+    "plotLabel": "810",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "140.5",
+      "Balcony Area (sq m)": "18",
+      "Sellable Area (sq m)": "158.5",
+      "View": "Marina",
+      "Price (AED)": "3252000"
+    }
+  },
+  "J1-811": {
+    "hotspotId": "J1-811",
+    "zone": "Juman 1",
+    "plotLabel": "811",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "186",
+      "Balcony Area (sq m)": "25",
+      "Sellable Area (sq m)": "211",
+      "View": "Marina",
+      "Price (AED)": "4216000"
+    }
+  },
+  "J1-812": {
+    "hotspotId": "J1-812",
+    "zone": "Juman 1",
+    "plotLabel": "812",
+    "status": "Available",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "8",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "269.5",
+      "Balcony Area (sq m)": "35.5",
+      "Sellable Area (sq m)": "305",
+      "View": "Marina & sea",
+      "Price (AED)": "5929000"
+    }
+  },
+  "J1-901": {
+    "hotspotId": "J1-901",
+    "zone": "Juman 1",
+    "plotLabel": "901",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "300",
+      "Balcony Area (sq m)": "48",
+      "Sellable Area (sq m)": "348",
+      "View": "Marina & sea",
+      "Price (AED)": "6828000"
+    }
+  },
+  "J1-902": {
+    "hotspotId": "J1-902",
+    "zone": "Juman 1",
+    "plotLabel": "902",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "190",
+      "Balcony Area (sq m)": "22",
+      "Sellable Area (sq m)": "212",
+      "View": "Marina",
+      "Price (AED)": "4275000"
+    }
+  },
+  "J1-903": {
+    "hotspotId": "J1-903",
+    "zone": "Juman 1",
+    "plotLabel": "903",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "141",
+      "Balcony Area (sq m)": "18",
+      "Sellable Area (sq m)": "159",
+      "View": "Marina",
+      "Price (AED)": "3293000"
+    }
+  },
+  "J1-904": {
+    "hotspotId": "J1-904",
+    "zone": "Juman 1",
+    "plotLabel": "904",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "9",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "64.5",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "74.5",
+      "View": "Marina",
+      "Price (AED)": "1665000"
+    }
+  },
+  "J1-905": {
+    "hotspotId": "J1-905",
+    "zone": "Juman 1",
+    "plotLabel": "905",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "9",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "110.5",
+      "Balcony Area (sq m)": "15.5",
+      "Sellable Area (sq m)": "126",
+      "View": "Marina",
+      "Price (AED)": "2678000"
+    }
+  },
+  "J1-906": {
+    "hotspotId": "J1-906",
+    "zone": "Juman 1",
+    "plotLabel": "906",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "9",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "43",
+      "Balcony Area (sq m)": "8",
+      "Sellable Area (sq m)": "51",
+      "View": "Marina",
+      "Price (AED)": "1195000"
+    }
+  },
+  "J1-907": {
+    "hotspotId": "J1-907",
+    "zone": "Juman 1",
+    "plotLabel": "907",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "Studio",
+      "Floor": "9",
+      "Bedrooms": "0",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "42",
+      "Balcony Area (sq m)": "7.5",
+      "Sellable Area (sq m)": "49.5",
+      "View": "Marina",
+      "Price (AED)": "1160000"
+    }
+  },
+  "J1-908": {
+    "hotspotId": "J1-908",
+    "zone": "Juman 1",
+    "plotLabel": "908",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "2 Bedroom",
+      "Floor": "9",
+      "Bedrooms": "2",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "111",
+      "Balcony Area (sq m)": "14",
+      "Sellable Area (sq m)": "125",
+      "View": "Marina",
+      "Price (AED)": "2657000"
+    }
+  },
+  "J1-909": {
+    "hotspotId": "J1-909",
+    "zone": "Juman 1",
+    "plotLabel": "909",
+    "status": "Available",
+    "parking": 1,
+    "extra": {
+      "Unit Type": "1 Bedroom",
+      "Floor": "9",
+      "Bedrooms": "1",
+      "Maid's Room": "No",
+      "Internal Area (sq m)": "65.5",
+      "Balcony Area (sq m)": "10",
+      "Sellable Area (sq m)": "75.5",
+      "View": "Marina",
+      "Price (AED)": "1687000"
+    }
+  },
+  "J1-910": {
+    "hotspotId": "J1-910",
+    "zone": "Juman 1",
+    "plotLabel": "910",
+    "status": "Available",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "2 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "2",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "137.5",
+      "Balcony Area (sq m)": "17.5",
+      "Sellable Area (sq m)": "155",
+      "View": "Marina",
+      "Price (AED)": "3210000"
+    }
+  },
+  "J1-911": {
+    "hotspotId": "J1-911",
+    "zone": "Juman 1",
+    "plotLabel": "911",
+    "status": "Sold",
+    "parking": 2,
+    "extra": {
+      "Unit Type": "3 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "3",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "195.5",
+      "Balcony Area (sq m)": "24.5",
+      "Sellable Area (sq m)": "220",
+      "View": "Marina",
+      "Price (AED)": "4436000"
+    }
+  },
+  "J1-912": {
+    "hotspotId": "J1-912",
+    "zone": "Juman 1",
+    "plotLabel": "912",
+    "status": "Sold",
+    "parking": 3,
+    "extra": {
+      "Unit Type": "4 Bedroom + M",
+      "Floor": "9",
+      "Bedrooms": "4",
+      "Maid's Room": "Yes",
+      "Internal Area (sq m)": "300",
+      "Balcony Area (sq m)": "48",
+      "Sellable Area (sq m)": "348",
+      "View": "Marina & sea",
+      "Price (AED)": "6828000"
+    }
+  }
+}

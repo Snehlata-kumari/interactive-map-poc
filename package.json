@@ -12,15 +12,21 @@
     "lint": "eslint .",
     "pretype-check": "npm run ensure-project",
     "type-check": "tsc --noEmit",
-    "import-editor": "node scripts/import-editor.mjs"
+    "import-editor": "node scripts/import-editor.mjs",
+    "poc:seed": "node scripts/pocs/seed.mjs",
+    "poc:assets": "node scripts/pocs/assets.mjs"
   },
   "dependencies": {
+    "@google/model-viewer": "^4.4.0",
     "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

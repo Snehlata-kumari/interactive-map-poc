@@ -59,6 +59,11 @@ check, so a problem shows up at the step that caused it.
 > plots got data on each map. If every plot map got its data, **skip 2C and 2D**
 > and go to 2E.
 >
+> **Apartments:** the sheet needs a **Unit Type** column (Studio … 4 Bedroom + M)
+> and a **Sellable Area (sq m)** column, named exactly so; not "Type", which the
+> editor rejects. Those maps then get the type colours and the Type / Sellable
+> area filters. `data/samples/juman-1/juman-1-units.xlsx` is a filled-in example.
+>
 > **Excel not in the editor, or rows that didn't match:** the import brings in
 > only shapes and images, and those plots show **grey**. That's expected. The
 > data then comes from the Excel sheet in 2C and 2D.

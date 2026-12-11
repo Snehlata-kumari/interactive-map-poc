@@ -18,6 +18,8 @@ npm run build && npm start
 npm run lint         # eslint
 npm run type-check   # tsc
 npm run import-editor -- ~/Downloads/new-project.json   # shapes + images from the SVG editor
+npm run poc:seed     # demo data for Maserati Island and Verdes by Haven (/poc), skips existing files
+npm run poc:assets   # POC placeholders + stakeholder asset list and data sheet
 ```
 
 ## How it fits together
@@ -40,10 +42,8 @@ data/project.json ──┐                       ┌─ /api/project  (BFF: pro
   the route you came by, so the breadcrumb and Back return the way you came.
   `parent` is only the default route, for a scene opened directly.
 
-The shipped project ("New Project": World → India → Masterplan → Zone 1 →
-Building 1 → floors) is the SVG editor export of `new-project.json`, with
-statuses, prices and card details from its Excel sheet. Its images are in
-`public/projects/new-project/`.
+Right now the main `data/project.json` is empty and `/` opens the four POCs
+(`/poc`, see *POCs*). Import or write a project and `/` shows it again.
 
 ## `data/project.json`
 
@@ -63,14 +63,18 @@ Types with comments: `lib/schema.ts`. The shape:
     "id": "zone-1", "parent": "masterplan", "title": "Zone 1",
     "image": "/projects/new-project/zone-1.webp", "size": [3465, 2131],
     "fit": "contain",                        // "cover" (default) | "contain"
+    // "focus": [50, 25],                    // opens centred here (image %), default the centre
+    // "flip": true,                         // image/video shown mirrored (hotspots as shown)
     "hotspotStyle": "fill",                  // "fill" | "outline" | "hidden"
-    "colorBy": "status",                     // colour + legend
-    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },
+    // "hotspotColor": "#DB324D",           // tints "outline" zones (soft wash, deeper on hover)
+    "colorBy": "status",                     // colour + legend (only values used in the scene; hidden on desktop when the sidebar filters by that category, its checkboxes show the colours); changing another coloured category filter, or the legend switch, recolours by that category
+    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },  // all boxes ticked = no filter; every box of a category unticked = nothing shows; counts and slider ends follow the other filters
     "hotspots": [{
       "id": "A-002", "label": "Building 1",
       "points": [[14.55, 83.86], [15.47, 88.35], [20.1, 87.2], [19.3, 82.9]],
-      "categories": { "status": "available" }, "values": { "area": 900 },
+      "categories": { "status": "available" }, "values": { "area": 900 },  // a "floor" value also shows as "Floor 12" on hover
       "link": "building-1",                  // zoom into a scene, or "href": "https://…"
+      // "style": "outline",                 // this shape only: overrides the scene's hotspotStyle
       "info": { "title": "…", "image": "…", "description": "…",
                 "rows": [{ "label": "View", "value": "Park" }],
                 "cta": { "label": "Brochure", "href": "https://…" } }
@@ -81,9 +85,54 @@ Types with comments: `lib/schema.ts`. The shape:
 }
 ```
 
-**What a click does:** it opens the details card if the hotspot has `info`,
-categories or values. Otherwise it zooms into `link`, or opens `href`, or just
-zooms closer. The card's **Explore** button follows `link` or `href`.
+**Optional extras** (all generic, used by the POCs; types in `lib/schema.ts`):
+
+- Project: `about` (developer, location, tagline, description, `facts`, `brochure`,
+  `demo: true` for a "Demo data" badge), `contact` (`phone`, `whatsapp`, `email`),
+  `gallery` (media list), `markerCategories` (marker groups with colour and
+  `compact` pins → a show/hide bar), `amenities` (id → label), `nearby`
+  (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
+  A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
+- Scene: `views` (Day / Night images on the same geometry), `floor` (floor
+  picker across the floors of a building), `showLabels` (always show hotspot labels),
+  `video` (a looping MP4 drawn behind the hotspots, e.g. a building façade; `image`
+  is its poster, `size` the video's size; a video scene fills the screen and its
+  filters float over it as a card that folds away), `audio` (a looping MP3 of ambient sound; a
+  Sound button turns it on, off by default, and the choice carries to the next scene), `angles` (`[{ label, scene }]`: the same
+  place from other sides, shown as **Change View** links; list every side, this
+  scene included, on each of them; a floor opens from every side of its building),
+  `orbit` (`{ video, frames, tower }`: a video of the camera circling the
+  building, frame 0 being the scene's image; dragging sideways scrubs it so
+  the building turns, the arrow buttons move it by an eighth, and it stops at
+  the video's ends. `tower` describes the building as filmed: `floors`, floor
+  `spacing` and measured `keys`; for a round/oval tower its plan's `ratio` and
+  the camera's angle `turn: [start, per frame]` and optionally `bends` (how its
+  floors curve on screen, measured per frame), for a boxy one `shape:
+  "faces"` and per key the `corners` of its faces. A hotspot with a `slot`
+  (`{ floor, from, to }`: a floor between two angles round the building, or on
+  a "faces" tower between two places across its faces, 0–100 the first face,
+  100–200 the second, …) is drawn on the building in every frame and hidden
+  while it faces away; its `points` are just its outline on frame 0. Made by the Maserati Island build script;
+  `NEXT_PUBLIC_ORBIT_AUTOPLAY=1` in `.env.local` makes every orbit view turn by itself, back and forth,
+  pausing while the visitor drags, zooms in or has a unit open; unset or `0`, it only turns when dragged),
+  `explore` (label of a card button that zooms onto the clicked unit, e.g.
+  "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
+  keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
+- Marker: `category`. Card (`info`): `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
+  → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
+  360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",
+  "Enter VR · Bedroom"… share one *Enter VR* button and become rooms in the VR view, which
+  fills the screen under the map's breadcrumb (… › Floor › Unit › Room) with the card's first four
+  rows in a panel and the rooms as buttons along the bottom; `start: true` on one of them
+  picks the room it opens in, otherwise the first; a tour's `yaw` is the direction it opens facing and its
+  `links` (`[{ to: "<another item's label>", yaw, pitch? }]`, degrees from the photo's centre, right is +,
+  pitch default −20) are doorways drawn as rings: click one, or click toward it, to walk into that room),
+  `gallery` (photos) and `amenities`
+  (ids): with either, the card offers a full **View details** page.
+
+**What a click does:** it opens the details card if the hotspot has `info`, or
+categories / values and no `link`. Otherwise it zooms into `link` (a coloured
+façade unit goes straight to its floor), or opens `href`, or just zooms closer. The card's **Explore** button follows `link` or `href`.
 
 In dev, mistakes in the file (a bad parent, a link to a missing scene, a point
 outside 0–100) are listed in the browser console.
@@ -109,7 +158,19 @@ npm run import-editor -- ~/Downloads/<project>.json
   categories (status gets default colours), plot area / GFA / parking become
   numbers with range filters, and every other column becomes a line on the
   plot's card. Each map whose plots got data is coloured by status and gets
-  filters and search. The import prints how many rows matched on each map, and
+  filters and search.
+- **Apartments:** extra columns the editor keeps as they are. **Unit Type**
+  (Studio, 1 Bedroom, 2 Bedroom, 2 Bedroom + M, 3 Bedroom + M, 4 Bedroom + M)
+  becomes the type, in that order and with ICTReD's colours; **Sellable Area
+  (sq m)** and **Price (AED)** become numbers. A map of units is then coloured
+  by type and gets ICTReD's Juman 1 filters: Type and a Sellable area slider.
+  Don't name the type column "Type" or "Typology": the editor takes those for
+  its villa typology and rejects apartment types.
+- **Sample data:** `data/samples/juman-1/` holds made-up data for one building
+  on the pattern of ICTReD's Juman 1 (108 units, 9 floors): `juman-1-units.xlsx`
+  to load in the editor (Plot details; it reads the first sheet, *Units*) and
+  `details.json`, the same rows as the editor stores them. Name each unit's
+  shape `J1-101` or `101`. Rebuild both with `node scripts/samples/juman-1.mjs`. The import prints how many rows matched on each map, and
   lists rows that matched nothing. The editor's own colour labels aren't imported.
 
 **Re-importing keeps your data.** For every scene, hotspot and marker with the
@@ -138,7 +199,8 @@ Use this for plots traced in Figma, Illustrator or Inkscape, at any size or
 position. It works whatever coordinate system the SVG was drawn in.
 
 1. Turn on **Align SVG**, the switch at the bottom left (or press Alt+Shift+P).
-   It's there in `npm run dev`; a production build needs
+   It's there in `npm run dev` (hide it there with
+   `NEXT_PUBLIC_SVG_PLACEMENT=0`); a production build needs
    `NEXT_PUBLIC_SVG_PLACEMENT=1`.
 2. Open the scene, then use **Load SVG…** in the panel. Every path, polygon and
    rect becomes a yellow shape inside a box.
@@ -152,6 +214,86 @@ position. It works whatever coordinate system the SVG was drawn in.
 The box and the SVG are remembered per scene in your browser. Flatten element
 `transform`s before exporting ("Object to path"), and note that curves are
 reduced to their end points.
+
+## POCs (`/poc`)
+
+Four showcase projects run on the same viewer and data format, each with its
+own file. A switcher at the top right of every POC screen jumps between them.
+
+| POC | Modelled on | Data | Images |
+|---|---|---|---|
+| `/poc/al-metlaa` | Bloom Holding, almetlaa.bloomholding.com | `data/pocs/al-metlaa/project.json` | `public/projects/al-metlaa/` |
+| `/poc/lumen-ridge` | ICTReD, ictred.ae/project (how it works only) | `data/pocs/lumen-ridge/project.json` | `public/projects/lumen-ridge/` |
+| `/poc/maserati-island` | SAMANA Collecta, samana-collecta.com/experience | `data/pocs/maserati-island/project.json` | `public/projects/maserati-island/` |
+| `/poc/verdes-by-haven` | Aldar, Verdes by Haven property page | `data/pocs/verdes-by-haven/project.json` | `public/projects/verdes-by-haven/` |
+
+**Al Metlaa** is the platform's first project (the SVG-editor import that was
+`data/project.json`), kept as the reference for the Al Metlaa experience: map →
+region → city maps with plots by status → building → villa → floor plans.
+
+**Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
+(`npm run poc:seed -- maserati-island --force`). Each building opens on the
+team's drone video circling a tower ("rotating-building.mp4", ~150° round it):
+drag sideways (or use the arrows) and the building turns, with its units (40
+floors × 4, coloured by type) drawn on it in every frame. `node
+scripts/pocs/maserati-island/build.mjs [video.mp4]` re-encodes the video for
+dragging (1080×1920, a key frame every 3 frames; headless Chrome WebCodecs, no
+ffmpeg) to `videos/rotating-building.mp4` and saves its first frame as
+`buildings/tower.webp`. The tower's floors and outline were measured by hand on
+its frames (`scripts/pocs/maserati-island/tower.mjs`); how the floors curve on
+screen is measured from the frames by `node scripts/pocs/maserati-island/bends.mjs`
+(writes `tower-bends.json`, read by `tower.mjs`). A new video needs new
+measurements; then re-run `bends.mjs` and copy the tower into project.json. All six buildings use this one video. To compare, Mistral also
+has a second view, `mistral-2` (opened from its own tower on the first screen): the team's second drone orbit
+("rotating-building-2.mp4", a boxy office tower at dusk, its top 8 floors in
+shot, measured as faces in `tower-2.mjs`); `build.mjs 2` rebuilds just that
+one. The other images are placeholders.
+
+**Lumen Ridge** is a fictional project that works like ICTReD's experience but
+uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, which
+opens a map of the Gulf coast (the team's `assets/abu-dhabi.webp`, licence to confirm) shown whole (its sides filled with a blurred copy so it fills the screen),
+with a pin on "The Palm - Jumeirah" that opens an
+aerial city view (the team's photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
+licence to confirm before public use) with waterfront Towers A–C
+outlined like ICTReD's marina district and nearby places, plus a *Night View*
+(the team's night photo, `assets/city-night.webp`, all five Towers A–E traced again), a Day View 2 to compare (`assets/city-2.webp`, an Unsplash photo from higher up, Towers A–C traced again), a district photo with all five towers and
+Phase 2, two façade views per tower (*Change View*), each a
+clean, unedited video filmed from a fixed camera (so the units never
+move; Towers B and C use the team's own clips, `assets/tower-b.mp4` and
+`assets/tower-c.mp4` (committed with the other videos), each tower's Front View,
+with the other tower's clip, as filmed, as its Back View) with its units coloured by status and an ambient sound behind a mute button,
+an illustrative floor plan per tower (drawn by the build script), 823 made-up
+units (type, status, areas, price) and a sample 360° apartment (four rooms).
+The photos, films and 360° rooms are free stock (Pexels licence / CC0), listed
+with their sources in `docs/pocs/lumen-ridge/CREDITS.md`. It's built by
+`node scripts/pocs/lumen-ridge/build.mjs` (needs Google Chrome to grab each
+façade video's first frame as its still), which downloads any missing stock
+file into `.cache/lumen-ridge/` and replaces `public/projects/lumen-ridge/` and
+its `project.json` (change the towers, units or prices in that script, not in
+the JSON). The films and façade videos (`public/projects/*/videos/`, ~115 MB) are committed;
+the script's stock downloads (`.cache/`) are not, and are fetched again on a re-run. The sales contact is a
+placeholder.
+
+The other two are **demo**: the facts read from each reference (buildings, unit
+types, sizes, prices, payment plans) on fictional inventory and placeholder images.
+
+- `npm run poc:seed [-- <slug>] [--force]` writes a demo POC's `project.json` from
+  `scripts/pocs/specs/<slug>.mjs` (Lumen Ridge has no spec: it has its own build script). An existing file is skipped unless `--force`
+  (the old one is kept as `project.previous.json`). Don't re-seed a POC that has
+  been edited by hand or has real data.
+- `npm run poc:assets [-- <slug>]` draws a labelled placeholder for every
+  missing image (never over a real file), and writes the stakeholder pack in
+  `docs/pocs/<slug>/`: `ASSETS.md` and `assets.csv` (every file to supply,
+  where to save it, what it's used for) and `data-request.xlsx` (project,
+  buildings, units, amenities, nearby, payment plans, assets; prefilled with
+  the demo values). The Units sheet uses the SVG editor's `details` column
+  names (`hotspotId`, `plotLabel`, `status`, `mdTypology`, `mdPlotArea`).
+- Assets go in folders by kind: `location/`, `masterplan/`, `buildings/`,
+  `floors/`, `plans/`, `units/`, `amenities/`, `gallery/`, `tours/`,
+  `videos/`, `brochures/`. A real file saved at a placeholder's path replaces it.
+- A POC is added in `lib/pocs.ts`, `lib/poc-projects.ts` and `scripts/pocs/slugs.mjs`.
+- `npm run import-editor` still writes only `data/project.json`; importing
+  editor geometry into a POC is the next step for the editor and importer.
 
 ## Content from an API (`NEXT_PUBLIC_CONTENT_SOURCE=api`)
 

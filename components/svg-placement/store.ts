@@ -2,10 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 
-/** An authoring aid: in `next dev`, or a build with NEXT_PUBLIC_SVG_PLACEMENT=1
- *  (inlined, so other builds never load the tool). */
-export const PLACEMENT_AVAILABLE =
-  process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SVG_PLACEMENT === "1";
+/** An authoring aid. NEXT_PUBLIC_SVG_PLACEMENT decides when set ("1" on, anything
+ *  else off, even in `next dev`); unset, it is on only in `next dev`. Inlined, so
+ *  builds without it never load the tool. */
+const PLACEMENT_ENV = process.env.NEXT_PUBLIC_SVG_PLACEMENT;
+export const PLACEMENT_AVAILABLE = PLACEMENT_ENV
+  ? PLACEMENT_ENV === "1"
+  : process.env.NODE_ENV === "development";
 
 /** Where the SVG sits over the image, in percent of the image. */
 export interface PlacementBox { left: number; top: number; width: number; height: number }

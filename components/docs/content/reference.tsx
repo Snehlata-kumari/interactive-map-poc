@@ -28,7 +28,8 @@ export function Reference() {
             ["CONTENT_API_URL / _TOKEN", "mock", "Content API (server only)."],
             ["UNITS_API_URL / _TOKEN", "mock", "Live units API (server only)."],
             ["IMAGE_HOSTS", <Code key="d">images.ctfassets.net</Code>, "Comma-separated hosts allowed for remote images."],
-            ["NEXT_PUBLIC_SVG_PLACEMENT", "off", <><Code>1</Code> enables the Align SVG tool in production.</>],
+            ["NEXT_PUBLIC_ORBIT_AUTOPLAY", "off", <><Code>1</Code> turns 360° orbit views by themselves (pausing while dragged, zoomed or a unit is open); off = drag only.</>],
+            ["NEXT_PUBLIC_SVG_PLACEMENT", "on in dev, off in production", <><Code>1</Code> shows the Align SVG tool, <Code>0</Code> hides it (also in dev).</>],
           ]}
         />
         <p className="text-sm text-ink-muted"><Code>NEXT_PUBLIC_*</Code> values are fixed at build time. Rebuild after changing them.</p>

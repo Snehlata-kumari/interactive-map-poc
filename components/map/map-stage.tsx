@@ -14,10 +14,12 @@ import {
   type ReactNode, type Ref,
 } from "react";
 import type { Point } from "@/lib/schema";
+import { cx } from "../ui";
 
 const MAX_SCALE = 6;
 const ZOOM_MS = 450;
-/** Past this zoom the full-resolution image is layered on (progressive load). */
+/** Past this zoom the full-resolution image is layered on (progressive load):
+ *  the original file, unoptimized, since the optimizer caps widths at 3840 px. */
 const HIRES_AT = 1.5;
 
 interface View { scale: number; x: number; y: number }
@@ -39,11 +41,17 @@ export function useStage() {
   return ctx;
 }
 
-export function MapStage({ image, alt, size, fit = "cover", children, chrome, apiRef }: {
+export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, children, chrome, apiRef }: {
   image: string;
+  /** Looping video drawn over the image (its poster). */
+  video?: string;
   alt: string;
   size?: [number, number];
   fit?: "cover" | "contain";
+  /** Image point (percent) the stage opens centred on, and returns to on reset. */
+  focus?: Point;
+  /** Show the image and video mirrored left-right (children are not). */
+  flip?: boolean;
   children?: ReactNode;
   chrome?: ReactNode;
   /** The stage API for code outside the stage (e.g. zoom before navigating). */
@@ -52,12 +60,13 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
   const ref = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState({ w: 0, h: 0 });
   const [natural, setNatural] = useState<[number, number] | undefined>(size);
-  const [rawView, setView] = useState<View>({ scale: 1, x: 0, y: 0 });
+  // null until the first gesture: the view is then `home` (the focus point).
+  const [rawView, setRaw] = useState<View | null>(null);
   const [animating, setAnimating] = useState(false);
   const [ready, setReady] = useState(false);
   const [hiresLoaded, setHiresLoaded] = useState(false);
   const [hiresWanted, setHiresWanted] = useState(false);
-  if (!hiresWanted && rawView.scale > HIRES_AT) setHiresWanted(true);
+  if (!hiresWanted && !video && (rawView?.scale ?? 1) > HIRES_AT) setHiresWanted(true);
 
   useEffect(() => {
     const el = ref.current!;
@@ -78,8 +87,13 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
     const my = Math.max(0, (box.h * scale - frame.h) / 2);
     return { scale, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
   }, [box, frame]);
+  const home = useMemo<View>(() => focus
+    ? clamp({ scale: 1, x: -((focus[0] / 100) * box.w - box.w / 2), y: -((focus[1] / 100) * box.h - box.h / 2) })
+    : { scale: 1, x: 0, y: 0 }, [focus, box, clamp]);
+  const setView = useCallback((next: View | ((v: View) => View)) =>
+    setRaw((v) => (typeof next === "function" ? next(v ?? home) : next)), [home]);
   // Clamped on read, so a resize (frame/box change) never leaves a gap.
-  const view = useMemo(() => clamp(rawView), [clamp, rawView]);
+  const view = useMemo(() => clamp(rawView ?? home), [clamp, rawView, home]);
 
   /** Zoom by `factor` keeping the frame point (fx, fy) still. */
   const zoomAt = useCallback((factor: number, fx: number, fy: number) =>
@@ -88,14 +102,14 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
       const k = scale / v.scale;
       const cx = fx - frame.w / 2, cy = fy - frame.h / 2;
       return clamp({ scale, x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k });
-    }), [clamp, frame]);
+    }), [clamp, frame, setView]);
 
   const animate = useCallback((next: View) => new Promise<void>((done) => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setAnimating(!reduce);
     setView(clamp(next));
     setTimeout(() => { setAnimating(false); done(); }, reduce ? 0 : ZOOM_MS);
-  }), [clamp]);
+  }), [clamp, setView]);
 
   const api = useMemo<StageApi>(() => ({
     view, box, ready,
@@ -106,8 +120,8 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
     zoomTo: ([px, py], scale) =>
       animate({ scale, x: -((px / 100) * box.w - box.w / 2) * scale, y: -((py / 100) * box.h - box.h / 2) * scale }),
     zoomBy: (f) => zoomAt(f, frame.w / 2, frame.h / 2),
-    reset: () => void animate({ scale: 1, x: 0, y: 0 }),
-  }), [view, box, ready, frame, animate, zoomAt]);
+    reset: () => void animate(home),
+  }), [view, box, ready, frame, animate, zoomAt, home]);
 
   useImperativeHandle(apiRef, () => api, [api]);
 
@@ -129,6 +143,8 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
     const move = (e: PointerEvent) => {
       const prev = pointers.current.get(e.pointerId);
       if (!prev) return;
+      // A mouse moving with no button down: its release never reached us, so the drag is over.
+      if (e.pointerType === "mouse" && e.buttons === 0) { pointers.current.delete(e.pointerId); return; }
       const p = local(e);
       const others = [...pointers.current].filter(([id]) => id !== e.pointerId).map(([, q]) => q);
       pointers.current.set(e.pointerId, p);
@@ -156,7 +172,7 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
       const pan = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
       if (e.key === "+" || e.key === "=") zoomAt(1.4, frame.w / 2, frame.h / 2);
       else if (e.key === "-") zoomAt(1 / 1.4, frame.w / 2, frame.h / 2);
-      else if (e.key === "0") void animate({ scale: 1, x: 0, y: 0 });
+      else if (e.key === "0") void animate(home);
       else if (pan && !t.closest(".hotspot")) setView((v) => clamp({ ...v, x: v.x + pan[0], y: v.y + pan[1] }));
       else return;
       e.preventDefault();
@@ -179,7 +195,7 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
       el.removeEventListener("dblclick", dbl);
       window.removeEventListener("keydown", key);
     };
-  }, [clamp, zoomAt, animate, frame]);
+  }, [clamp, zoomAt, animate, frame, setView, home]);
 
   // `sizes` = the box's share of the viewport: the browser fetches just that width.
   const vw = typeof window === "undefined" || !box.w ? 100 : Math.ceil((box.w / window.innerWidth) * 100);
@@ -197,7 +213,7 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
         >
           {box.w > 0 && <Image
             src={image} alt={alt} fill priority sizes={`${vw}vw`} draggable={false}
-            className="pointer-events-none object-fill transition-opacity duration-300"
+            className={cx("pointer-events-none object-fill transition-opacity duration-300", flip && "-scale-x-100")}
             onLoad={(e) => {
               if (!size) setNatural([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight]);
               setReady(true);
@@ -205,10 +221,17 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
           />}
           {hiresWanted && (
             <Image
-              src={image} alt="" fill sizes={`${Math.min(400, vw * 3)}vw`} draggable={false}
-              className="pointer-events-none object-fill transition-opacity duration-500"
+              src={image} alt="" fill unoptimized sizes={`${Math.min(400, vw * 3)}vw`} draggable={false}
+              className={cx("pointer-events-none object-fill transition-opacity duration-500", flip && "-scale-x-100")}
               style={{ opacity: hiresLoaded ? 1 : 0 }}
               onLoad={() => setHiresLoaded(true)}
+            />
+          )}
+          {video && (
+            <video
+              key={video} src={video} poster={image} muted loop playsInline preload="auto" aria-hidden
+              ref={playUnlessReducedMotion}
+              className={cx("pointer-events-none absolute inset-0 size-full object-fill", flip && "-scale-x-100")}
             />
           )}
           {ready && children}
@@ -218,4 +241,9 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
       </div>
     </StageContext.Provider>
   );
+}
+
+/** Autoplay a background video, except for people who asked for less motion. */
+function playUnlessReducedMotion(v: HTMLVideoElement | null) {
+  if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => {});
 }
