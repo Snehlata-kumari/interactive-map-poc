@@ -219,15 +219,26 @@ reduced to their end points.
 
 ## POCs (`/poc`)
 
-Four showcase projects run on the same viewer and data format, each with its
-own file. A switcher at the top right of every POC screen jumps between them.
+Three showcase projects run on the same viewer and data format, each with its
+own file. A switcher at the top right of their screens jumps between them. The
+fourth, Verdes by Haven, is the Phase-1 property experience: its own pages, not
+a project.json (see below).
 
 | POC | Modelled on | Data | Images |
 |---|---|---|---|
 | `/poc/al-metlaa` | Bloom Holding, almetlaa.bloomholding.com | `data/pocs/al-metlaa/project.json` | `public/projects/al-metlaa/` |
 | `/poc/lumen-ridge` | ICTReD, ictred.ae/project (how it works only) | `data/pocs/lumen-ridge/project.json` | `public/projects/lumen-ridge/` |
 | `/poc/maserati-island` | SAMANA Collecta, samana-collecta.com/experience | `data/pocs/maserati-island/project.json` | `public/projects/maserati-island/` |
-| `/poc/verdes-by-haven` | Aldar, Verdes by Haven property page | `data/pocs/verdes-by-haven/project.json` | `public/projects/verdes-by-haven/` |
+| `/poc/verdes-by-haven` | Phase-1 property experience (no reference) | code in `components/dubai/` | `public/uae/`, `public/palm-jumeirah/`, `public/dubai-marina/` |
+
+**Verdes by Haven** shows the Phase-1 property experience (from the
+`feature/phase-1-property-experience` branch): UAE satellite map → Palm Jumeirah
+from above (wide view, drone tour, places) → Dubai Marina towers → a tower's
+floors → apartment floor plan, room gallery and 360° home tour. It is code, not
+data: pages in `app/poc/verdes-by-haven/`, components in `components/dubai/`
+(towers, floors and apartments in `marina/buildings.ts`, `building/floors.ts`,
+`apartment/plans.ts`; URLs in `routes.ts`). Its old seeded data in
+`data/pocs/verdes-by-haven/` is no longer shown.
 
 **Al Metlaa** is the platform's first project (the SVG-editor import that was
 `data/project.json`), kept as the reference for the Al Metlaa experience: map →

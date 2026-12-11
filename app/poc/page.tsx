@@ -44,9 +44,11 @@ export default function PocIndex() {
                   <Link href={`/poc/${p.slug}`} className="inline-flex h-9 items-center rounded-control bg-ink px-4 text-sm font-medium text-white hover:brightness-125">
                     Open POC
                   </Link>
-                  <a href={p.reference} target="_blank" rel="noopener noreferrer" className="text-xs text-ink-muted underline-offset-2 hover:underline">
-                    Reference experience ↗
-                  </a>
+                  {p.reference && (
+                    <a href={p.reference} target="_blank" rel="noopener noreferrer" className="text-xs text-ink-muted underline-offset-2 hover:underline">
+                      Reference experience ↗
+                    </a>
+                  )}
                 </div>
               </div>
             </li>

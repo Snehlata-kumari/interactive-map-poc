@@ -33,3 +33,18 @@ export const FileIcon = () => <Svg><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1
 export const SwitchIcon = () => <Svg><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" /></Svg>;
 export const PrevIcon = () => <Svg><path d="m15 18-6-6 6-6" /></Svg>;
 export const NextIcon = () => <Svg><path d="m9 18 6-6-6-6" /></Svg>;
+export const PauseIcon = () => <Svg><path d="M8 5v14M16 5v14" strokeWidth={3} /></Svg>;
+export const SkipBackIcon = () => <Svg><path d="M18 6v12l-9-6zM6 6v12" /></Svg>;
+export const SkipForwardIcon = () => <Svg><path d="M6 6v12l9-6zM18 6v12" /></Svg>;
+export const DroneIcon = () => (
+  <Svg>
+    <path d="M9 10h6v4H9zM9 10 6 7M15 10l3-3M9 14l-3 3M15 14l3 3" />
+    <circle cx="5" cy="6" r="2.5" /><circle cx="19" cy="6" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" />
+  </Svg>
+);
+/** Map category icons. The marker shell supplies the colour and Google Maps-like pin treatment. */
+export const CafeIcon = () => <Svg><path d="M4 8h11v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM15 10h1a3 3 0 0 1 0 6h-1M7 4v2M11 4v2" /></Svg>;
+export const MallIcon = () => <Svg><path d="M5 8h14l-1 12H6zM8 9V6a4 4 0 0 1 8 0v3M9 14h6" /></Svg>;
+export const BeachIcon = () => <Svg><path d="M4 12a8 8 0 0 1 16 0Z M12 12v8M8 20h8M3 17c2 .7 4 .7 6 0s4-.7 6 0 4 .7 6 0" /></Svg>;
+export const HotelIcon = () => <Svg><path d="M4 21V5h16v16M9 5V3h6v2M8 10h1M15 10h1M8 14h1M15 14h1M10 21v-3h4v3" /></Svg>;
+export const WorkspaceIcon = () => <Svg><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 7h16v12H4zM4 11h16M10 11v2h4v-2" /></Svg>;

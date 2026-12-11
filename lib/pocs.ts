@@ -6,8 +6,10 @@ export interface Poc {
   name: string;
   developer: string;
   location: string;
-  /** The live experience the POC is modelled on. */
-  reference: string;
+  /** The live experience the POC is modelled on (link on its card). */
+  reference?: string;
+  /** Built as its own pages under app/poc/<slug>/ (no project.json). */
+  pages?: boolean;
   summary: string;
   /** The levels a visitor walks through. */
   flow: string[];
@@ -49,11 +51,11 @@ export const POCS: Poc[] = [
     slug: "verdes-by-haven",
     name: "Verdes by Haven",
     developer: "Aldar",
-    location: "Haven, Dubai",
-    reference: "https://www.aldar.com/properties/en/uae/dubai/verdes-by-haven/a2DJ7000000Go9jMAC",
-    summary: "Masterplan → building → floor → unit details page: photos, price card, amenities, virtual tour, floor plans, nearby places, payment plan.",
-    flow: ["Dubai", "Masterplan", "Building", "Floor", "Unit details"],
-    cover: "/projects/verdes-by-haven/gallery/hero.webp",
+    location: "Dubai Marina, Dubai",
+    pages: true,
+    summary: "The Phase-1 property experience: satellite map of the UAE → Palm Jumeirah from above (wide view, drone tour) → Dubai Marina towers → a tower's floors → apartment floor plan, room gallery and 360° home tour.",
+    flow: ["UAE", "Palm Jumeirah", "Dubai Marina", "Tower", "Floor", "Apartment · VR"],
+    cover: "/palm-jumeirah/palm-jumeirah-view.jpg",
   },
 ];
 
