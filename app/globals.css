@@ -130,3 +130,8 @@ body {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* Drone tour (components/dubai/drone-tour): crossfade, caption rise, chapter progress. */
+@keyframes tour-fade-in { from { opacity: 0; } }
+@keyframes tour-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tour-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

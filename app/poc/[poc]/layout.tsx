@@ -7,7 +7,8 @@ import { loadPocProject } from "@/lib/poc-projects";
 import { POCS, getPoc } from "@/lib/pocs";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => POCS.map((p) => ({ poc: p.slug }));
+// POCs with their own pages (app/poc/<slug>/) are not project.json viewers.
+export const generateStaticParams = () => POCS.filter((p) => !p.pages).map((p) => ({ poc: p.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ poc: string }> }): Promise<Metadata> {
   const poc = getPoc((await params).poc);

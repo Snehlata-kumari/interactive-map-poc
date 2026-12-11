@@ -41,7 +41,7 @@ export function useStage() {
   return ctx;
 }
 
-export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, children, chrome, apiRef }: {
+export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, maxScale = MAX_SCALE, onReady, children, chrome, apiRef }: {
   image: string;
   /** Looping video drawn over the image (its poster). */
   video?: string;
@@ -52,6 +52,10 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
   focus?: Point;
   /** Show the image and video mirrored left-right (children are not). */
   flip?: boolean;
+  /** Zoom cap. Keep it at or below the image's native resolution so it never blurs. */
+  maxScale?: number;
+  /** Called once the base image has loaded. */
+  onReady?: () => void;
   children?: ReactNode;
   chrome?: ReactNode;
   /** The stage API for code outside the stage (e.g. zoom before navigating). */
@@ -82,11 +86,11 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
 
   /** Keeps the image covering the frame (or centred while smaller). */
   const clamp = useCallback((v: View): View => {
-    const scale = Math.min(MAX_SCALE, Math.max(1, v.scale));
+    const scale = Math.min(maxScale, Math.max(1, v.scale));
     const mx = Math.max(0, (box.w * scale - frame.w) / 2);
     const my = Math.max(0, (box.h * scale - frame.h) / 2);
     return { scale, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
-  }, [box, frame]);
+  }, [box, frame, maxScale]);
   const home = useMemo<View>(() => focus
     ? clamp({ scale: 1, x: -((focus[0] / 100) * box.w - box.w / 2), y: -((focus[1] / 100) * box.h - box.h / 2) })
     : { scale: 1, x: 0, y: 0 }, [focus, box, clamp]);
@@ -98,11 +102,11 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
   /** Zoom by `factor` keeping the frame point (fx, fy) still. */
   const zoomAt = useCallback((factor: number, fx: number, fy: number) =>
     setView((v) => {
-      const scale = Math.min(MAX_SCALE, Math.max(1, v.scale * factor));
+      const scale = Math.min(maxScale, Math.max(1, v.scale * factor));
       const k = scale / v.scale;
       const cx = fx - frame.w / 2, cy = fy - frame.h / 2;
       return clamp({ scale, x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k });
-    }), [clamp, frame, setView]);
+    }), [clamp, frame, setView, maxScale]);
 
   const animate = useCallback((next: View) => new Promise<void>((done) => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -219,6 +223,7 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
             onLoad={(e) => {
               if (!size) setNatural([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight]);
               setReady(true);
+              onReady?.();
             }}
           />}
           {hiresWanted && (

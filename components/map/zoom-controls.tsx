@@ -15,3 +15,12 @@ export function ZoomControls() {
     </>
   );
 }
+
+/** ZoomControls placed on their own in the stage's bottom-end corner (the Dubai explorer). */
+export function CornerZoomControls() {
+  return (
+    <div className="absolute end-4 bottom-4 flex flex-col gap-2">
+      <ZoomControls />
+    </div>
+  );
+}

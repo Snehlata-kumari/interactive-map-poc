@@ -12,13 +12,16 @@ export interface DrawnHotspot extends Hotspot {
 /** Clickable SVG polygons over the image (viewBox = image percentages, so
  *  they scale with the map). Each is a focusable button named by its label;
  *  hover/focus highlights it and reports it for the tooltip. */
-export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, reveal, activeId, selectedId, onActivate, onHover }: {
+export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, reveal, opacity, activeId, selectedId, onActivate, onHover }: {
   hotspots: DrawnHotspot[];
   style?: "fill" | "outline" | "hidden";
   /** Colour for "outline" zones (light fill, deeper when lit); default white outlines. */
   tint?: string;
   /** Shapes stay invisible (still hoverable) until lit: scene.hotspotRings. */
   reveal?: boolean;
+  /** Fill opacity at rest and when hovered/selected (default 0.45 / 0.7; outline rests at 0), and
+   *  the resting outline's opacity in "fill" style (default 0.9; lower it for dense shapes). */
+  opacity?: { rest: number; lit: number; stroke?: number };
   activeId?: string | null;
   selectedId?: string | null;
   onActivate: (id: string) => void;
@@ -45,8 +48,8 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, revea
         const zone = !!tint && style === "outline";
         const color = zone ? tint : h.color;
         // While a filter is on, the matches fill deeper so they stand out on a busy photo.
-        const rest = reveal ? 0 : style === "fill" ? (filtered ? 0.62 : 0.45) : zone ? 0.3 : 0;
-        const edge = reveal && !lit ? 0 : zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? 0.9 : 0;
+        const rest = reveal ? 0 : style === "fill" ? (opacity?.rest ?? (filtered ? 0.62 : 0.45)) : zone ? 0.3 : 0;
+        const edge = reveal && !lit ? 0 : zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? (opacity?.stroke ?? 0.9) : 0;
         return (
           <polygon
             key={h.id}
@@ -59,7 +62,7 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, revea
             className="hotspot cursor-pointer transition-[fill-opacity,stroke-opacity] duration-200"
             vectorEffect="non-scaling-stroke"
             fill={color}
-            fillOpacity={h.dimmed ? 0.08 : lit ? (zone ? 0.55 : 0.7) : rest}
+            fillOpacity={h.dimmed ? 0.08 : lit ? (zone ? 0.55 : (opacity?.lit ?? 0.7)) : rest}
             stroke={style === "fill" || zone ? color : "#fff"}
             strokeOpacity={h.dimmed ? 0.2 : edge}
             strokeWidth={zone ? (lit ? 1.5 : 1) : lit ? 2.5 : 1.25}
