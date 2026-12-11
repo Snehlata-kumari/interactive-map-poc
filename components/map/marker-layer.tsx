@@ -8,6 +8,11 @@ import { useStage } from "./map-stage";
 /** Length (px) of the line from a pin's label down to its point. */
 const STEM = 18;
 
+/** Pins drop in one after another, and their pulses are out of step, so the
+ *  map doesn't blink in unison. */
+export const dropIn = (i: number) => ({ animationDelay: `${Math.min(i, 12) * 60}ms` });
+export const pulseAt = (i: number) => ({ animationDelay: `${((i * 0.37) % 2.4).toFixed(2)}s` });
+
 /** Fixed-size pins (schools, malls…) placed with `toScreen`, so they stay
  *  readable at any zoom. Clicking one opens its card or zooms into `link`. */
 export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }: {
@@ -20,7 +25,7 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
   const { toScreen } = useStage();
   return (
     <>
-      {markers.map((m) => {
+      {markers.map((m, i) => {
         const { x, y } = toScreen(m.point);
         const cat = m.category ? categories[m.category] : undefined;
         if (cat?.compact)
@@ -33,9 +38,10 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               aria-pressed={m.id === selectedId}
               aria-label={`${m.label} (${cat.label})`}
               title={m.label}
-              className={cx("absolute grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-transform hover:scale-125", m.id === selectedId && "scale-125 ring-brand")}
-              style={{ left: x, top: y, background: cat.color ?? "var(--color-brand)" }}
+              className={cx("absolute isolate grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in", m.id === selectedId && "scale-125 ring-brand")}
+              style={{ left: x, top: y, background: cat.color ?? "var(--color-brand)", ...dropIn(i) }}
             >
+              <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
               {m.icon ? <Image src={m.icon} alt="" width={24} height={24} sizes="24px" className="size-6 rounded-full" /> : cat.label.charAt(0)}
             </button>
           );
@@ -46,8 +52,8 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
             data-id={m.id}
             onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
             aria-pressed={m.id === selectedId}
-            className={cx(PANEL, "absolute flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full py-1 ps-1 pe-3 text-xs font-semibold whitespace-nowrap hover:bg-surface-muted", m.id === selectedId && "ring-2 ring-brand")}
-            style={{ left: x, top: y - STEM }}
+            className={cx(PANEL, "absolute flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full py-1 ps-1 pe-3 text-xs font-semibold whitespace-nowrap transition-transform hover:-translate-y-[calc(100%+3px)] hover:bg-surface-muted motion-safe:animate-pin-in", m.id === selectedId && "ring-2 ring-brand")}
+            style={{ left: x, top: y - STEM, ...dropIn(i) }}
           >
             {/* Stem from the pill down to the exact point, with a dot on it. */}
             <span
@@ -55,7 +61,9 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               className="pointer-events-none absolute top-full left-1/2 w-0.5 -translate-x-1/2 bg-ink/80 ring-1 ring-surface/80"
               style={{ height: STEM }}
             >
-              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface" style={cat?.color ? { background: cat.color } : undefined} />
+              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface" style={cat?.color ? { background: cat.color } : undefined}>
+                <span className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse" style={pulseAt(i)} />
+              </span>
             </span>
             {m.icon ? (
               <Image src={m.icon} alt="" width={22} height={22} sizes="22px" className="size-[22px] rounded-full" />
@@ -71,14 +79,20 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
 }
 
 /** The hovered/focused hotspot's name (and a second line), above its centroid. */
-export function Tooltip({ text, sub, at }: { text: string; sub?: string; at: Point }) {
+export function Tooltip({ text, sub, at, lift = 8 }: {
+  text: string;
+  sub?: string;
+  at: Point;
+  /** Gap (px) between the point and the tooltip: more over a ring marker. */
+  lift?: number;
+}) {
   const { toScreen } = useStage();
   const { x, y } = toScreen(at);
   return (
     <div
       role="tooltip"
       className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-control bg-ink/90 px-2.5 py-1 text-center text-xs font-medium whitespace-nowrap text-white shadow-panel"
-      style={{ left: x, top: y - 8 }}
+      style={{ left: x, top: y - lift }}
     >
       {text}
       {sub && <span className="block text-[11px] font-normal text-white/75">{sub}</span>}

@@ -186,12 +186,12 @@ export function SceneView({ chain }: { chain: Scene[] }) {
             <SceneOverlays
               project={project} scene={scene} hotspots={drawn} hovered={hovered} selected={selected}
               colorBy={colorBy} colorChoices={scene.colorBy ? colorable : []} onColorBy={setColorBy}
-              floors={floors} angles={angles} view={view} onView={setView} onActivate={activate}
+              floors={floors} angles={angles} view={view} onView={setView} onActivate={activate} onHover={setHovered}
             />
           }
         >
           {scene.orbit && <OrbitLayer orbit={scene.orbit} poster={image} stage={stage} onFrame={setTurn} turner={turner} hold={!!selected} />}
-          {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
+          {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} reveal={scene.hotspotRings} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
         {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} turner={turner} />}

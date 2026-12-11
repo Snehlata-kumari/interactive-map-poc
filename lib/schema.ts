@@ -121,6 +121,11 @@ export interface Scene {
    *  faint edge, deeper on hover (ICTReD's towers, "#DB324D"). Without it
    *  outlines are white. */
   hotspotColor?: string;
+  /** Each zone gets a pulsing ring marker (with its name) at its centre, and
+   *  the zone's shape shows only while the ring or the area is hovered or
+   *  focused. For areas that open something (a city on a world map, plot
+   *  areas on an aerial). Rings are red; the zone shows in hotspotColor. */
+  hotspotRings?: boolean;
   /** Looping background video (a building façade); `image` is its poster
    *  and fallback, `size` the video's size. Hotspots are drawn over it. */
   video?: string;

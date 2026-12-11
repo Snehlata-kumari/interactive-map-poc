@@ -8,7 +8,6 @@ Lumen Ridge is fictional. Every photo, film and 360° room is free stock; the fl
 | district.jpg | Row of residential towers on a hillside (district view) | https://www.pexels.com/photo/26599716/ | Pexels licence |
 | city.jpg | Aerial city view (city scene, waterfront Towers A–E) | Supplied by the project team (Downloads/dubai-city.webp) | To confirm before any public use |
 | city-night.jpg | Aerial city view at night (Night View of the city scene) | Supplied by the project team (Downloads/dubai-city-night-view.webp) | To confirm before any public use |
-| abu-dhabi.jpg | Map of the Gulf coast: Doha, Abu Dhabi, The Palm - Jumeirah (region scene) | Supplied by the project team (Downloads/abu-dhabi.jpg) | To confirm before any public use |
 | city-2.jpg | Aerial city view from above (Day View 2 of the city scene) | Supplied by the project team (Downloads/thanzi-thanzeer-UCdK13ut424-unsplash.jpg: Thanzi Thanzeer on Unsplash) | Unsplash licence (to confirm) |
 | g-living-1.jpg | Living room | https://www.pexels.com/photo/6920439/ | Pexels licence |
 | g-living-2.jpg | Living and dining | https://www.pexels.com/photo/6585598/ | Pexels licence |

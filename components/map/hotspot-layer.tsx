@@ -12,11 +12,13 @@ export interface DrawnHotspot extends Hotspot {
 /** Clickable SVG polygons over the image (viewBox = image percentages, so
  *  they scale with the map). Each is a focusable button named by its label;
  *  hover/focus highlights it and reports it for the tooltip. */
-export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, activeId, selectedId, onActivate, onHover }: {
+export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, reveal, activeId, selectedId, onActivate, onHover }: {
   hotspots: DrawnHotspot[];
   style?: "fill" | "outline" | "hidden";
   /** Colour for "outline" zones (light fill, deeper when lit); default white outlines. */
   tint?: string;
+  /** Shapes stay invisible (still hoverable) until lit: scene.hotspotRings. */
+  reveal?: boolean;
   activeId?: string | null;
   selectedId?: string | null;
   onActivate: (id: string) => void;
@@ -43,8 +45,8 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, activ
         const zone = !!tint && style === "outline";
         const color = zone ? tint : h.color;
         // While a filter is on, the matches fill deeper so they stand out on a busy photo.
-        const rest = style === "fill" ? (filtered ? 0.62 : 0.45) : zone ? 0.3 : 0;
-        const edge = zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? 0.9 : 0;
+        const rest = reveal ? 0 : style === "fill" ? (filtered ? 0.62 : 0.45) : zone ? 0.3 : 0;
+        const edge = reveal && !lit ? 0 : zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? 0.9 : 0;
         return (
           <polygon
             key={h.id}
@@ -54,7 +56,7 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, activ
             tabIndex={h.dimmed ? -1 : 0}
             aria-label={h.label ?? h.id}
             aria-pressed={h.id === selectedId}
-            className="hotspot cursor-pointer transition-[fill-opacity,stroke-opacity] duration-150"
+            className="hotspot cursor-pointer transition-[fill-opacity,stroke-opacity] duration-200"
             vectorEffect="non-scaling-stroke"
             fill={color}
             fillOpacity={h.dimmed ? 0.08 : lit ? (zone ? 0.55 : 0.7) : rest}

@@ -3,8 +3,8 @@
 /**
  * Everything drawn unscaled over a scene's map (MapStage `chrome`): pins,
  * building labels, tooltip, the bottom bar (Day/Night, legend, marker
- * groups), the floor picker and the bottom-end toolbar (sound, project tools,
- * zoom).
+ * groups) and the bottom-end column: floor picker above the toolbar (sound,
+ * project tools, zoom).
  */
 import { useState } from "react";
 import { centroid } from "@/lib/project";
@@ -12,12 +12,13 @@ import type { Marker, Project, Scene } from "@/lib/schema";
 import type { DrawnHotspot } from "../map/hotspot-layer";
 import { HotspotLabels, MarkerLayer, Tooltip } from "../map/marker-layer";
 import { ZoomControls } from "../map/zoom-controls";
+import { ZoneRings } from "../map/zone-rings";
 import { Legend } from "./filter-panel";
 import { ProjectTools } from "./project-tools";
 import { AngleSwitch, FloorPicker, MarkerBar, ViewSwitch } from "./scene-controls";
 import { SceneSound } from "./scene-sound";
 
-export function SceneOverlays({ project, scene, hotspots, hovered, selected, colorBy, colorChoices, onColorBy, floors, angles, view, onView, onActivate }: {
+export function SceneOverlays({ project, scene, hotspots, hovered, selected, colorBy, colorChoices, onColorBy, floors, angles, view, onView, onActivate, onHover }: {
   project: Project;
   scene: Scene;
   hotspots: DrawnHotspot[];
@@ -32,26 +33,27 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   view: string;
   onView: (id: string) => void;
   onActivate: (id: string) => void;
+  onHover: (id: string | null) => void;
 }) {
   const [hidden, setHidden] = useState<string[]>([]);
   const markers: Marker[] = scene.markers ?? [];
   const categories = project.markerCategories ?? {};
   const visible = markers.filter((m) => !m.category || !hidden.includes(m.category));
   const tip = hovered ? hotspots.find((h) => h.id === hovered) : undefined;
-  const labels = scene.showLabels
+  // Over a ring the name is already shown: the tooltip only adds a summary (units).
+  const tipSub = tip ? (summary(project, tip.link) ?? floorOf(project, tip)) : undefined;
+  const rings = scene.hotspotRings ? hotspots.filter((h) => !h.dimmed).map((h) => ({ id: h.id, label: h.label ?? h.id, at: centroid(h.points) })) : [];
+  // Rings carry their names, so no separate labels on top of them.
+  const labels = scene.showLabels && !rings.length
     ? hotspots.filter((h) => !h.dimmed && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
     : [];
 
   return (
     <>
       <HotspotLabels labels={labels} />
+      <ZoneRings rings={rings} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
-      {tip && <Tooltip text={tip.label ?? tip.id} sub={summary(project, tip.link) ?? floorOf(project, tip)} at={centroid(tip.points)} />}
-      {floors.length > 1 && (
-        <div className="absolute start-4 top-1/2 -translate-y-1/2 transition-[inset-inline-start] md:group-data-[filters=open]/shell:start-72">
-          <FloorPicker floors={floors} current={scene.floor !== undefined ? scene.id : undefined} />
-        </div>
-      )}
+      {tip && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-16">
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
@@ -63,10 +65,15 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
         )}
         <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />
       </div>
-      <div className="absolute end-4 bottom-4 flex flex-col gap-2">
-        {scene.audio && <SceneSound src={scene.audio} />}
-        <ProjectTools project={project} />
-        <ZoomControls />
+      {/* Bottom-end column: the floor picker sits above the toolbar and scrolls
+          in whatever height is left under the top bar. */}
+      <div className="pointer-events-none absolute end-4 top-20 bottom-4 flex flex-col items-end justify-end gap-2">
+        <FloorPicker floors={floors} current={scene.floor !== undefined ? scene.id : undefined} />
+        <div className="pointer-events-auto flex shrink-0 flex-col gap-2">
+          {scene.audio && <SceneSound src={scene.audio} />}
+          <ProjectTools project={project} />
+          <ZoomControls />
+        </div>
       </div>
     </>
   );

@@ -121,19 +121,19 @@ export default function build() {
   const filters = { categories: ["type", "status"], ranges: ["floor", "bedrooms", "area", "price"], search: true };
   const scenes = [
     {
-      id: "dubai", title: "Dubai", image: img("location/palm-beach.webp"), size: [2240, 1260],
-      hotspotStyle: "outline", hotspotColor: "#14b8a6",
-      // The team's render of a palm island: two towers are plotted, each the
-      // closest match to one of the 360° drone videos, and each opens that view:
-      // the tall glass tower → Reference 1, the flat-topped block beside it → Reference 2.
+      id: "dubai", title: "Dubai", image: img("location/marina.webp"), size: [3840, 2560],
+      hotspotStyle: "outline", hotspotColor: "#F59E0B",
+      // The team's photo over Dubai Marina towards the Palm (marina.jpg, 6000×4000,
+      // saved at 3840×2560): two Emaar Beachfront towers are plotted, each opening
+      // one of the 360° drone views. Points are measured in the 6000×4000 original.
       hotspots: [
         {
           id: "tower-360", label: "Mistral · Reference 1 (360°)", link: "mistral",
-          points: [[1589, 444], [1599, 443], [1615, 446], [1612, 453], [1610, 568], [1597, 571], [1582, 568], [1586, 458]].map(([x, y]) => pt((x / 2240) * 100, (y / 1260) * 100)),
+          points: [[3399, 2106], [3408, 2098], [3530, 2098], [3533, 2106], [3533, 2468], [3399, 2468]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
         },
         {
           id: "tower-360-2", label: "Mistral · Reference 2 (360°)", link: "mistral-2",
-          points: [[1498, 459], [1520, 456], [1541, 471], [1541, 527], [1528, 530], [1498, 524]].map(([x, y]) => pt((x / 2240) * 100, (y / 1260) * 100)),
+          points: [[2833, 2232], [2840, 2222], [2937, 2222], [2940, 2232], [2939, 2565], [2834, 2565]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
         },
       ],
     },
