@@ -39,11 +39,15 @@ export function useStage() {
   return ctx;
 }
 
-export function MapStage({ image, alt, size, fit = "cover", children, chrome, apiRef }: {
+export function MapStage({ image, alt, size, fit = "cover", maxScale = MAX_SCALE, onReady, children, chrome, apiRef }: {
   image: string;
   alt: string;
   size?: [number, number];
   fit?: "cover" | "contain";
+  /** Zoom cap. Keep it at or below the image's native resolution so it never blurs. */
+  maxScale?: number;
+  /** Called once the base image has loaded. */
+  onReady?: () => void;
   children?: ReactNode;
   chrome?: ReactNode;
   /** The stage API for code outside the stage (e.g. zoom before navigating). */
@@ -73,22 +77,22 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
 
   /** Keeps the image covering the frame (or centred while smaller). */
   const clamp = useCallback((v: View): View => {
-    const scale = Math.min(MAX_SCALE, Math.max(1, v.scale));
+    const scale = Math.min(maxScale, Math.max(1, v.scale));
     const mx = Math.max(0, (box.w * scale - frame.w) / 2);
     const my = Math.max(0, (box.h * scale - frame.h) / 2);
     return { scale, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
-  }, [box, frame]);
+  }, [box, frame, maxScale]);
   // Clamped on read, so a resize (frame/box change) never leaves a gap.
   const view = useMemo(() => clamp(rawView), [clamp, rawView]);
 
   /** Zoom by `factor` keeping the frame point (fx, fy) still. */
   const zoomAt = useCallback((factor: number, fx: number, fy: number) =>
     setView((v) => {
-      const scale = Math.min(MAX_SCALE, Math.max(1, v.scale * factor));
+      const scale = Math.min(maxScale, Math.max(1, v.scale * factor));
       const k = scale / v.scale;
       const cx = fx - frame.w / 2, cy = fy - frame.h / 2;
       return clamp({ scale, x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k });
-    }), [clamp, frame]);
+    }), [clamp, frame, maxScale]);
 
   const animate = useCallback((next: View) => new Promise<void>((done) => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -201,6 +205,7 @@ export function MapStage({ image, alt, size, fit = "cover", children, chrome, ap
             onLoad={(e) => {
               if (!size) setNatural([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight]);
               setReady(true);
+              onReady?.();
             }}
           />}
           {hiresWanted && (
