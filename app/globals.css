@@ -58,6 +58,24 @@ body {
 }
 
 @layer base {
+  /* Tailwind 4 leaves buttons with the arrow cursor: everything clickable gets
+     the hand, disabled controls the "not allowed" sign. Panels and controls
+     over the map (data-no-pan, dialogs) keep the arrow instead of the map's grab. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  input:is([type="checkbox"], [type="radio"]):not(:disabled) {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  [data-no-pan],
+  [role="dialog"] {
+    cursor: auto;
+  }
   /* In the base layer, so utilities (outline-none…) can still override it. */
   :focus-visible {
     outline: 2px solid var(--color-focus);
