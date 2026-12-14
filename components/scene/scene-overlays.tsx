@@ -8,11 +8,12 @@
  */
 import { useState } from "react";
 import { centroid } from "@/lib/project";
-import type { Marker, Project, Scene } from "@/lib/schema";
+import type { Marker, Point, Project, Scene } from "@/lib/schema";
 import type { DrawnHotspot } from "../map/hotspot-layer";
 import { HotspotLabels, MarkerLayer, Tooltip } from "../map/marker-layer";
 import { ZoomControls } from "../map/zoom-controls";
 import { ZoneRings } from "../map/zone-rings";
+import { HotspotCallouts } from "../map/hotspot-callouts";
 import { Legend } from "./filter-panel";
 import { ProjectTools } from "./project-tools";
 import { AngleSwitch, FloorPicker, MarkerBar, ViewSwitch } from "./scene-controls";
@@ -47,8 +48,15 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   const rings = scene.hotspotRings ? hotspots.filter((h) => !h.dimmed && !unseen(h)).map((h) => ({ id: h.id, label: h.label ?? h.id, at: centroid(h.points) })) : [];
   // The zones' colour for their tags (white outlines would vanish on a white tag: brand instead).
   const ringColor = scene.hotspotColor && !/^#f{3}(f{3})?$/i.test(scene.hotspotColor) ? scene.hotspotColor : undefined;
+  // Callouts: names up in the sky on a leader line from each shape's top, with its summary.
+  const callouts = scene.showLabels && scene.labelStyle === "callout" && !rings.length
+    ? hotspots.filter((h) => !h.dimmed && !unseen(h)).map((h) => {
+      const sub = summary(project, h.link);
+      return { id: h.id, text: [h.label ?? h.id, sub].filter(Boolean).join(" · "), at: roofOf(h.points) };
+    })
+    : [];
   // Rings carry their names, so no separate labels on top of them.
-  const labels = scene.showLabels && !rings.length
+  const labels = scene.showLabels && !rings.length && !callouts.length
     ? hotspots.filter((h) => !h.dimmed && !unseen(h) && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
     : [];
 
@@ -56,8 +64,9 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
     <>
       <HotspotLabels labels={labels} />
       <ZoneRings rings={rings} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
+      <HotspotCallouts callouts={callouts} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
-      {tip && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
+      {tip && !callouts.length && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-16">
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
@@ -81,6 +90,12 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       </div>
     </>
   );
+}
+
+/** The top of a shape (its highest point, centred across the shape): where a callout's leader lands. */
+function roofOf(points: Point[]): Point {
+  const top = Math.min(...points.map((p) => p[1]));
+  return [centroid(points)[0], top];
 }
 
 /** "Floor 12" for a unit with a `floor` value (named as the project's values call it). */

@@ -177,6 +177,11 @@ export interface Scene {
   floor?: number;
   /** Always show the hotspots' labels on the map (buildings on a masterplan). */
   showLabels?: boolean;
+  /** How showLabels draws them: "tag" (default) a tag on each shape;
+   *  "callout" a card up above each shape on a thin line down to its top,
+   *  with what it opens ("120 units · 64 available"), so close towers on a
+   *  skyline photo stay clear. Clicking a callout opens its shape. */
+  labelStyle?: "tag" | "callout";
   /** `false`: no show/hide bar for the marker categories at the bottom
    *  (shown by default when the markers span two or more categories). */
   markerFilter?: boolean;

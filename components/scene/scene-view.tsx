@@ -209,7 +209,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} reveal={scene.hotspotRings} opacity={scene.hotspotOpacity} blink={scene.hotspotBlink} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
-        {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} turner={turner} />}
+        {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} frame={turn} turner={turner} />}
         <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
         {card && exploring && !placing && (

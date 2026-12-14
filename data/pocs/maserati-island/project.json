@@ -1,6 +1,6 @@
 {
  "name": "Maserati Island",
- "rootScene": "dubai",
+ "rootScene": "uae",
  "theme": {
   "brand": "#0f4c5c"
  },
@@ -72,6 +72,18 @@
   }
  ],
  "markerCategories": {
+  "project": {
+   "label": "Maserati Island",
+   "color": "#0f4c5c",
+   "landmark": true,
+   "icon": "/projects/maserati-island/icons/residence.svg"
+  },
+  "city": {
+   "label": "City",
+   "color": "#0f172a",
+   "landmark": true,
+   "icon": "/projects/maserati-island/icons/city.svg"
+  },
   "arrival": {
    "label": "Arrival",
    "color": "#0f4c5c"
@@ -204,7 +216,79 @@
  },
  "scenes": [
   {
+   "id": "uae",
+   "title": "United Arab Emirates",
+   "image": "/projects/maserati-island/location/uae.webp",
+   "size": [
+    1536,
+    1199
+   ],
+   "focus": [
+    50,
+    50
+   ],
+   "markerFilter": false,
+   "markers": [
+    {
+     "id": "maserati-island",
+     "label": "Maserati Island",
+     "category": "project",
+     "point": [
+      51.2,
+      37.9
+     ],
+     "icon": "/projects/maserati-island/icons/residence.svg",
+     "link": "dubai"
+    },
+    {
+     "id": "dubai-city",
+     "label": "Dubai",
+     "category": "city",
+     "point": [
+      57.1,
+      34.7
+     ],
+     "icon": "/projects/maserati-island/icons/city.svg",
+     "info": {
+      "title": "Dubai",
+      "subtitle": "City",
+      "description": "Maserati Island lies on The World Islands, about 4 km off the Jumeirah coast, reached by boat from Dubai.",
+      "tag": "Open",
+      "rows": [
+       {
+        "label": "Jumeirah coast",
+        "value": "4 km by boat"
+       }
+      ]
+     }
+    },
+    {
+     "id": "abu-dhabi",
+     "label": "Abu Dhabi",
+     "category": "city",
+     "point": [
+      31.19,
+      65.71
+     ],
+     "icon": "/projects/maserati-island/icons/city.svg",
+     "info": {
+      "title": "Abu Dhabi",
+      "subtitle": "City",
+      "description": "The capital, about 140 km along the E11.",
+      "tag": "Capital",
+      "rows": [
+       {
+        "label": "Drive",
+        "value": "1 h 30 min"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "dubai",
+   "parent": "uae",
    "title": "Dubai",
    "image": "/projects/maserati-island/location/marina.webp",
    "size": [

@@ -210,7 +210,7 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
   const vw = typeof window === "undefined" || !box.w ? 100 : Math.ceil((box.w / window.innerWidth) * 100);
   return (
     <StageContext.Provider value={api}>
-      <div ref={ref} className="relative h-full w-full touch-none overflow-hidden bg-stage select-none" style={{ cursor: "grab" }}>
+      <div ref={ref} className="relative h-full w-full cursor-grab touch-none overflow-hidden bg-stage select-none active:cursor-grabbing">
         <div
           className="absolute"
           style={{
