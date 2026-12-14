@@ -128,11 +128,22 @@ export interface Scene {
    *  faint edge, deeper on hover (ICTReD's towers, "#DB324D"). Without it
    *  outlines are white. */
   hotspotColor?: string;
-  /** Each zone gets a pulsing ring marker (with its name) at its centre, and
-   *  the zone's shape shows only while the ring or the area is hovered or
-   *  focused. For areas that open something (a city on a world map, plot
-   *  areas on an aerial). Rings are red; the zone shows in hotspotColor. */
+  /** Each zone gets a blinking marker in hotspotColor at its centre, its
+   *  name above it, and the zone's shape shows only while the marker or the
+   *  area is hovered or focused,
+   *  unless hotspotOpacity is set: then zones are always washed in
+   *  hotspotColor (`rest`), deeper when lit. For areas that open something
+   *  (a city on a world map, plot areas on an aerial). */
   hotspotRings?: boolean;
+  /** "fill" shapes' fill opacity at rest and when hovered / selected (0–1,
+   *  default 0.45 / 0.7): lighter keeps a render visible under floor bands.
+   *  Also tinted "outline" zones' wash (default 0.3 / 0.55, or hidden at rest
+   *  with hotspotRings). `stroke`: the resting edge's opacity (default 0.9
+   *  for "fill", 0.45 for zones). */
+  hotspotOpacity?: { rest: number; lit: number; stroke?: number };
+  /** The shapes gently blink (fade in and out together) to draw the eye,
+   *  held steady while hovered or selected; off under reduced motion. */
+  hotspotBlink?: boolean;
   /** This scene's own category colours (category → option value → colour),
    *  e.g. status colours that stand out on its photo; shapes, legend, filters
    *  and cards use them. Others keep the project's. */
@@ -166,6 +177,9 @@ export interface Scene {
   floor?: number;
   /** Always show the hotspots' labels on the map (buildings on a masterplan). */
   showLabels?: boolean;
+  /** `false`: no show/hide bar for the marker categories at the bottom
+   *  (shown by default when the markers span two or more categories). */
+  markerFilter?: boolean;
   /** Category id the hotspots are coloured by (and shown as a legend). */
   colorBy?: string;
   filters?: { categories?: string[]; ranges?: string[]; search?: boolean };
@@ -210,6 +224,8 @@ export interface Marker {
 }
 
 export interface VillaDetails {
+  /** "unit" for an apartment (labels say unit / floor plan, not plot / villa). */
+  kind?: "villa" | "unit";
   /** Plot / unit number, e.g. "MT07-V6-102". */
   title: string;
   /** Typology and façade, shown under the title ("Villa 6BR", "Type 3"). */
@@ -227,6 +243,11 @@ export interface VillaDetails {
   planScene?: string;
   /** Plot cutsheet PDF. */
   cutsheet?: string;
+  /** 360° rooms ("tour" media, with their doorway `links`): the Explore VR view. */
+  tour?: Media[];
+  /** The unit on its whole floor (Floor plan → On the Floor): the floor plan
+   *  and the unit's outline on it (image percent). */
+  onFloor?: { image: string; size: [number, number]; outline: Point[] };
   interior?: string[];
   gallery?: string[];
   /** Shows a "Sample data" note. */
@@ -238,6 +259,10 @@ export interface Info {
   subtitle?: string;
   /** Short status beside the title ("Open", "Planned", "Ready to move in"). */
   tag?: string;
+  /** A unit's full page (the same as a scene's `details`: overview, floor
+   *  plan, cutsheet, Explore VR, interior, gallery), opened from the card's
+   *  View details instead of the property page. */
+  details?: VillaDetails;
   image?: string;
   description?: string;
   rows?: { label: string; value: string }[];

@@ -2,27 +2,21 @@
 import type { Hotspot } from "./schema";
 
 export interface FilterState {
-  /** Category id → selected values (empty = all ticked, doesn't filter; [NONE] = all unticked, nothing matches). */
+  /** Category id → ticked values. None ticked = no filter (all show); ticking narrows to those. */
   categories: Record<string, string[]>;
   /** Value id → [min, max]. */
   ranges: Record<string, [number, number]>;
   query: string;
 }
 
-/** The selection with every option unticked: nothing matches, so no shapes show. */
-export const NONE = "\u0000none";
-
-/** A category's selection after ticking/unticking `option`, shown as all
- *  ticked while it is empty ("any"). All ticked again → back to any. */
-export function toggleOption(selected: string[], options: string[], option: string, on: boolean): string[] {
-  const base = selected.length ? selected.filter((v) => v !== NONE) : options;
-  const next = on ? [...new Set([...base, option])] : base.filter((v) => v !== option);
-  if (options.every((o) => next.includes(o))) return [];
-  return next.length ? next : [NONE];
+/** A category's selection after ticking/unticking `option` (shop-style:
+ *  ticking "Villa 6BR" shows the 6BR villas; untick all to show everything). */
+export function toggleOption(selected: string[], option: string, on: boolean): string[] {
+  return on ? [...new Set([...selected, option])] : selected.filter((v) => v !== option);
 }
 
-/** Whether an option shows ticked (an empty selection means all). */
-export const isTicked = (selected: string[] | undefined, option: string) => !selected?.length || selected.includes(option);
+/** Whether an option shows ticked. */
+export const isTicked = (selected: string[] | undefined, option: string) => !!selected?.includes(option);
 
 export const EMPTY_FILTERS: FilterState = { categories: {}, ranges: {}, query: "" };
 
@@ -31,7 +25,7 @@ export const isActive = (f: FilterState) =>
 
 export function matches(h: Hotspot, f: FilterState): boolean {
   for (const [cat, selected] of Object.entries(f.categories))
-    if (selected.length && (selected.includes(NONE) || !selected.includes(h.categories?.[cat] ?? ""))) return false;
+    if (selected.length && !selected.includes(h.categories?.[cat] ?? "")) return false;
   for (const [id, [min, max]] of Object.entries(f.ranges)) {
     const v = h.values?.[id];
     if (v === undefined || v < min || v > max) return false;

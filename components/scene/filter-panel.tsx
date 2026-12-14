@@ -1,7 +1,7 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import { bounds, counts, EMPTY_FILTERS, isActive, isTicked, matches, NONE, toggleOption, without, type FilterState } from "@/lib/filters";
+import { bounds, counts, EMPTY_FILTERS, isActive, isTicked, matches, toggleOption, without, type FilterState } from "@/lib/filters";
 import { formatValue } from "@/lib/project";
 import type { Hotspot, Project, Scene } from "@/lib/schema";
 import { Button, Checkbox, SectionTitle } from "../ui";
@@ -27,12 +27,9 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
   const config = scene.filters ?? {};
   const toggle = (e: ChangeEvent<HTMLInputElement>) => {
     const [cat, option] = e.currentTarget.name.split(":");
-    const options = present(project, hotspots, cat).map((o) => o.value);
-    const next = toggleOption(value.categories[cat] ?? [], options, option, e.currentTarget.checked);
+    const next = toggleOption(value.categories[cat] ?? [], option, e.currentTarget.checked);
     onChange({ ...value, categories: { ...value.categories, [cat]: next } });
   };
-  const checkable = (config.categories ?? []).filter((cat) => present(project, hotspots, cat).length);
-  const clearAll = () => onChange({ ...EMPTY_FILTERS, categories: Object.fromEntries(checkable.map((cat) => [cat, [NONE]])) });
   const setRange = (id: string, range: [number, number], full: [number, number]) => {
     const ranges = { ...value.ranges };
     if (range[0] <= full[0] && range[1] >= full[1]) delete ranges[id];
@@ -44,9 +41,7 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
     <div className="space-y-5 p-4">
       <div className="flex min-h-9 items-center justify-between">
         <p className="text-sm text-ink-muted" aria-live="polite">Showing {shown} of {hotspots.length}</p>
-        {isActive(value)
-          ? <Button variant="ghost" onClick={() => onChange(EMPTY_FILTERS)}>Reset</Button>
-          : checkable.length > 0 && <Button variant="ghost" onClick={clearAll}>Clear all</Button>}
+        {isActive(value) && <Button variant="ghost" onClick={() => onChange(EMPTY_FILTERS)}>Clear all</Button>}
       </div>
 
       {config.search !== false && (

@@ -2,22 +2,25 @@
 
 import Image from "next/image";
 import type { Project, VillaDetails } from "@/lib/schema";
-import { FileIcon, PlanIcon } from "../ui/icons";
+import { FileIcon, PlanIcon, TourIcon } from "../ui/icons";
 
 /** Small uppercase label above a heading or a block. */
 export const EYEBROW = "text-[11px] font-semibold tracking-[0.16em] text-ink-muted uppercase";
 
+const OUTLINE = "inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-[13px] font-medium hover:bg-surface-muted";
 const number = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 /** The details' Overview (Al Metlaa's villa page): the photo with its status,
  *  the plot and headline numbers, buttons to the plan and cutsheet, then
  *  specifications and location. */
-export function VillaOverview({ project, details, onPlan, onCutsheet }: {
+export function VillaOverview({ project, details, onPlan, onCutsheet, onVr }: {
   project: Project;
   details: VillaDetails;
   onPlan?: () => void;
   onCutsheet?: () => void;
+  onVr?: () => void;
 }) {
+  const unit = details.kind === "unit";
   const status = details.status ? project.categories?.status?.options.find((o) => o.value === details.status) : undefined;
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8 sm:px-10 sm:pt-10">
@@ -33,7 +36,7 @@ export function VillaOverview({ project, details, onPlan, onCutsheet }: {
         </figure>
 
         <div className="flex min-w-0 flex-col">
-          <p className={EYEBROW}>Plot details</p>
+          <p className={EYEBROW}>{unit ? "Unit details" : "Plot details"}</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{details.title}</h2>
           {!!details.subtitle?.length && <p className="mt-2 text-[15px] text-ink-muted">{details.subtitle.join("  ·  ")}</p>}
           {!!details.stats?.length && (
@@ -55,8 +58,17 @@ export function VillaOverview({ project, details, onPlan, onCutsheet }: {
                 <PlanIcon /> Floor Plan
               </button>
             )}
-            {onCutsheet && (
-              <button type="button" onClick={onCutsheet} className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-[13px] font-medium hover:bg-surface-muted">
+            {onVr && (
+              <button type="button" onClick={onVr} className={OUTLINE}>
+                <TourIcon /> Explore VR
+              </button>
+            )}
+            {unit && details.cutsheet ? (
+              <a href={details.cutsheet} target="_blank" rel="noopener noreferrer" className={OUTLINE}>
+                <FileIcon /> Download Cutsheet<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : onCutsheet && (
+              <button type="button" onClick={onCutsheet} className={OUTLINE}>
                 <FileIcon /> View cutsheet
               </button>
             )}

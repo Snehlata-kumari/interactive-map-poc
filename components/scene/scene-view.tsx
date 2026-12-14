@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
 import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnits, withPalette } from "@/lib/project";
-import type { Hotspot, Marker, Point, Scene } from "@/lib/schema";
+import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
 import { MediaViewer } from "../media/media-viewer";
@@ -49,9 +49,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [media, setMedia] = useState<number | null>(null);
   const [details, setDetails] = useState(false);
-  /** scene.details (a villa's page) is open. */
-  const [villa, setVilla] = useState(false);
-  const closeVilla = useCallback(() => setVilla(false), []);
+  /** The open villa / unit page: scene.details, or a unit card's info.details. */
+  const [page, setPage] = useState<VillaDetails | null>(null);
+  const closePage = useCallback(() => setPage(null), []);
   /** "Explore Plan": zoomed into the selected unit. */
   const [exploring, setExploring] = useState(false);
   const [view, setView] = useState(scene.views?.[0]?.id ?? "");
@@ -152,7 +152,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const unit = card ? card.info?.title ?? card.title : "";
   const tours = (picked?.info?.media ?? []).map((m, i) => ({ ...m, i })).filter((m) => m.type === "tour");
   const tourAt = (tours.find((m) => m.start) ?? tours[0])?.i ?? -1; // "Enter VR" in Explore Plan
-  const hasDetails = !!(picked?.info?.gallery?.length || picked?.info?.amenities?.length);
+  const hasDetails = !!(picked?.info?.details || picked?.info?.gallery?.length || picked?.info?.amenities?.length);
   const followPicked = () => {
     if (!picked) return;
     if (!picked.link && "points" in picked && !picked.href) {
@@ -206,7 +206,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           }
         >
           {scene.orbit && <OrbitLayer orbit={scene.orbit} poster={image} stage={stage} onFrame={setTurn} turner={turner} hold={!!selected} />}
-          {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} reveal={scene.hotspotRings} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
+          {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} reveal={scene.hotspotRings} opacity={scene.hotspotOpacity} blink={scene.hotspotBlink} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
         {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} turner={turner} />}
@@ -218,18 +218,18 @@ export function SceneView({ chain }: { chain: Scene[] }) {
             rows={cardRows(project, card)} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
           />
         )}
-        {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setVilla(true)} />}
+        {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setPage(scene.details!)} />}
         {card && !exploring && !placing && !details && (
           <InfoCard
             project={project} content={card} onClose={closeCard} onAction={followPicked}
-            onMedia={setMedia} onDetails={hasDetails ? () => setDetails(true) : undefined}
+            onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(picked.info.details) : setDetails(true)) : undefined}
           />
         )}
       </FilterShell>
-      {scene.details && villa && (
+      {page && (
         <VillaDetailsPage
-          project={project} details={scene.details} onClose={closeVilla}
-          onPlanScene={scene.details.planScene ? () => { setVilla(false); void follow({ link: scene.details!.planScene, at: [50, 50] }); } : undefined}
+          project={project} details={page} onClose={closePage}
+          onPlanScene={page.planScene ? () => { setPage(null); void follow({ link: page.planScene, at: [50, 50] }); } : undefined}
         />
       )}
       {card && details && <DetailsSheet project={project} content={card} similar={similar} onSelect={select} onClose={closeDetails} />}

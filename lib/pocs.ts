@@ -18,14 +18,24 @@ export interface Poc {
 
 export const POCS: Poc[] = [
   {
-    slug: "al-metlaa",
-    name: "Al Metlaa",
+    slug: "uae",
+    name: "UAE",
     developer: "Bloom Holding",
     location: "Al Ain, Abu Dhabi",
     reference: "https://almetlaa.bloomholding.com/",
     summary: "Bloom's villa community in Al Ain (2,268 plots, 12 clusters): UAE map → masterplan with districts and community amenities → Town Centre apartments, Lakeside (MT05) and Garden (MT07) clusters with plots by status and price → villa façade, details page (overview, plan, cutsheet, interior, gallery) and floor plans. Real plot data, sample prices.",
     flow: ["UAE", "Masterplan", "District", "Cluster", "Villa", "Details · Plan"],
-    cover: "/projects/al-metlaa/villa/villa-photo.webp",
+    cover: "/projects/uae/villa/villa-photo.webp",
+  },
+  {
+    slug: "coral-bay",
+    name: "Coral Bay Residences",
+    developer: "Fictional demo",
+    location: "Jumeirah, Dubai",
+    reference: "https://map-plot-dev.appskeeper.in/c3d9",
+    summary: "Floors first: UAE map → Jumeirah location with landmarks → two island residences where every floor is a band on the façade, a click opens its floor plan with each residence by type and status → residence card (plan, photos, VR tour) and full details page.",
+    flow: ["UAE", "Location", "Building", "Floor", "Residence", "Tour · Details"],
+    cover: "/projects/coral-bay/buildings/coral-one.webp",
   },
   {
     slug: "lumen-ridge",

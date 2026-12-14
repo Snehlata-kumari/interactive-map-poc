@@ -27,6 +27,7 @@ export const SoundOnIcon = () => <Svg><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M
 export const SoundOffIcon = () => <Svg><path d="M4 9v6h4l5 4V5L8 9z" /><path d="m17 9.5 5 5M22 9.5l-5 5" /></Svg>;
 export const PlayIcon = () => <Svg><path d="M7 4v16l13-8z" /></Svg>;
 export const TourIcon = () => <Svg><ellipse cx="12" cy="12" rx="9" ry="4" /><path d="M12 3a4 9 0 0 1 0 18M12 3a4 9 0 0 0 0 18" /></Svg>;
+export const SofaIcon = () => <Svg><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" /><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2" /></Svg>;
 export const PlanIcon = () => <Svg><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M3 12h8v9M11 3v5M15 12h6" /></Svg>;
 export const CubeIcon = () => <Svg><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></Svg>;
 export const FileIcon = () => <Svg><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5" /></Svg>;

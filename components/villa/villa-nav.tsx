@@ -5,7 +5,7 @@ import { useState, type ComponentType, type MouseEvent } from "react";
 import { cx } from "../ui";
 import { CloseIcon, NextIcon, PrevIcon } from "../ui/icons";
 
-export type VillaView = "overview" | "plan" | "cutsheet" | "interior" | "gallery";
+export type VillaView = "overview" | "plan" | "cutsheet" | "vr" | "interior" | "gallery";
 
 export interface VillaSection {
   key: VillaView;

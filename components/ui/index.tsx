@@ -7,14 +7,19 @@ const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ")
 /** The surface every panel, card and toolbar sits on. */
 export const PANEL = "bg-surface/95 backdrop-blur border border-line shadow-panel rounded-panel";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "chrome" };
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "ghost" | "chrome";
+  /** A square icon-only button: no side padding (a `px-0` class would lose to `px-3`). */
+  square?: boolean;
+};
 
-export function Button({ variant = "chrome", className, ...props }: ButtonProps) {
+export function Button({ variant = "chrome", square, className, ...props }: ButtonProps) {
   return (
     <button
       type="button"
       className={cx(
-        "inline-flex h-9 items-center justify-center gap-2 rounded-control px-3 text-sm font-medium transition-colors disabled:opacity-40",
+        "inline-flex h-9 items-center justify-center gap-2 rounded-control text-sm font-medium transition-colors disabled:opacity-40",
+        square ? "w-9 shrink-0 [&_svg]:size-5" : "px-3",
         variant === "primary" && "bg-brand text-white hover:brightness-110",
         variant === "ghost" && "text-ink-muted hover:bg-surface-muted hover:text-ink",
         variant === "chrome" && cx(PANEL, "rounded-control text-ink hover:bg-surface-muted"),
@@ -28,7 +33,7 @@ export function Button({ variant = "chrome", className, ...props }: ButtonProps)
 /** A square icon button; `label` is its accessible name. */
 export function IconButton({ label, children, ...props }: ButtonProps & { label: string; children: ReactNode }) {
   return (
-    <Button aria-label={label} title={label} className="w-9 px-0" {...props}>
+    <Button aria-label={label} title={label} square {...props}>
       {children}
     </Button>
   );

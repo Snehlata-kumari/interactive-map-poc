@@ -1,5 +1,5 @@
 {
- "name": "Al Metlaa",
+ "name": "UAE",
  "rootScene": "overview",
  "categories": {
   "status": {
@@ -145,7 +145,7 @@
   {
    "id": "overview",
    "title": "United Arab Emirates",
-   "image": "/projects/al-metlaa/uae-north.webp",
+   "image": "/projects/uae/uae-north.webp",
    "size": [
     1536,
     1199
@@ -154,6 +154,7 @@
     50,
     50
    ],
+   "markerFilter": false,
    "hotspots": [],
    "markers": [
     {
@@ -164,8 +165,8 @@
       51.2,
       40.8
      ],
-     "icon": "/projects/al-metlaa/icons/palm.svg",
-     "link": "india-physical-map"
+     "icon": "/projects/uae/icons/palm.svg",
+     "link": "masterplan"
     },
     {
      "id": "dubai",
@@ -175,7 +176,7 @@
       56.26,
       35.48
      ],
-     "icon": "/projects/al-metlaa/icons/city.svg"
+     "icon": "/projects/uae/icons/city.svg"
     },
     {
      "id": "abu-dhabi",
@@ -197,15 +198,15 @@
       "subtitle": "City",
       "tag": "Capital"
      },
-     "icon": "/projects/al-metlaa/icons/city.svg"
+     "icon": "/projects/uae/icons/city.svg"
     }
    ]
   },
   {
-   "id": "india-physical-map",
+   "id": "masterplan",
    "parent": "overview",
-   "title": "Al Metlaa Masterplan",
-   "image": "/projects/al-metlaa/palm-area.webp",
+   "title": "Masterplan",
+   "image": "/projects/uae/palm-area.webp",
    "size": [
     3840,
     2560
@@ -215,79 +216,119 @@
     {
      "id": "plot-area-1",
      "label": "Town Centre",
-     "link": "palm-city-1",
+     "link": "town-centre",
      "points": [
       [
-       0,
-       60.8
+       23.19,
+       66.95
       ],
       [
-       5,
-       61
+       23.22,
+       66.25
       ],
       [
-       10,
-       61.5
+       23.89,
+       66.4
       ],
       [
-       15,
-       62
+       23.99,
+       65.46
       ],
       [
-       20,
-       62.5
+       25.16,
+       64.91
       ],
       [
-       25,
-       63
+       26.12,
+       64.86
       ],
       [
-       30,
-       63.6
+       26.46,
+       65.56
       ],
       [
-       34,
-       64.6
+       26.82,
+       66.16
       ],
       [
-       36,
-       65.3
+       27.72,
+       65.26
       ],
       [
-       36,
-       68.3
+       27.76,
+       64.36
       ],
       [
-       32,
-       68
+       28.59,
+       64.36
       ],
       [
-       28,
-       67.1
+       29.59,
+       64.01
       ],
       [
-       24,
-       66.3
+       30.06,
+       64.51
       ],
       [
-       20,
-       65.8
+       30.32,
+       64.16
       ],
       [
-       15,
-       65.4
+       32.35,
+       64.31
       ],
       [
-       10,
-       65
+       32.82,
+       64.91
       ],
       [
-       5,
-       64.6
+       32.85,
+       65.71
       ],
       [
-       0,
-       64.3
+       33.39,
+       65.86
+      ],
+      [
+       33.89,
+       65.91
+      ],
+      [
+       33.89,
+       65.16
+      ],
+      [
+       35.32,
+       65.01
+      ],
+      [
+       36.15,
+       65.01
+      ],
+      [
+       36.95,
+       65.71
+      ],
+      [
+       36.89,
+       66.2
+      ],
+      [
+       36.02,
+       66.35
+      ],
+      [
+       36.65,
+       67.2
+      ],
+      [
+       36.15,
+       67.5
+      ],
+      [
+       36.15,
+       69.25
       ]
      ],
      "info": {
@@ -313,107 +354,75 @@
     {
      "id": "plot-area-2",
      "label": "Lakeside · MT05",
-     "link": "palm-city-2",
+     "link": "lakeside",
      "points": [
       [
-       57.5,
-       77
-      ],
-      [
-       60.5,
-       74.8
-      ],
-      [
-       63,
-       74.4
-      ],
-      [
-       66,
-       73.5
-      ],
-      [
-       70,
-       73.4
-      ],
-      [
-       74,
-       73.1
-      ],
-      [
-       78,
-       72.9
-      ],
-      [
-       82,
-       72.8
-      ],
-      [
-       84,
-       72.1
-      ],
-      [
-       88,
-       72
-      ],
-      [
-       92,
-       71.9
-      ],
-      [
-       96,
-       71.7
-      ],
-      [
-       100,
-       71.6
-      ],
-      [
-       100,
-       76.9
-      ],
-      [
-       94,
-       77.1
-      ],
-      [
-       90,
-       77.3
-      ],
-      [
-       86,
+       56.71,
        77.5
       ],
       [
-       82,
-       77.8
+       56.7,
+       79.2
       ],
       [
-       78,
-       78.3
+       57.55,
+       80.19
       ],
       [
-       76,
-       78.6
+       61.59,
+       79.6
       ],
       [
-       72,
-       78.9
+       61.57,
+       77.73
       ],
       [
-       68,
-       79
+       60.61,
+       77.22
       ],
       [
-       64,
-       79.3
+       60.59,
+       76.88
       ],
       [
-       60,
-       79.8
+       60.71,
+       76.83
       ],
       [
-       57.5,
-       79.8
+       60.21,
+       76.57
+      ],
+      [
+       59.82,
+       76.72
+      ],
+      [
+       59.85,
+       77.28
+      ],
+      [
+       58.4,
+       77.47
+      ],
+      [
+       58.39,
+       77.04
+      ],
+      [
+       58.04,
+       76.81
+      ],
+      [
+       57.64,
+       77.07
+      ],
+      [
+       57.64,
+       77.35
+      ],
+      [
+       57.2,
+       77.12
       ]
      ],
      "info": {
@@ -447,51 +456,115 @@
     {
      "id": "plot-area-3",
      "label": "Garden Villas · MT07",
-     "link": "palm-city-3",
+     "link": "garden-district",
      "points": [
       [
-       0,
-       82.1
+       6.08,
+       88.96
       ],
       [
-       6,
-       82
+       6.06,
+       88.57
       ],
       [
-       9,
-       82.4
+       6.68,
+       87.99
       ],
       [
-       16,
-       82.1
+       6.64,
+       86.43
       ],
       [
-       23,
-       82.1
+       7.61,
+       84.94
       ],
       [
-       26,
-       83.3
+       9.04,
+       84.84
       ],
       [
-       27.8,
-       84.5
+       8.95,
+       83.32
       ],
       [
-       27.5,
-       88.6
+       10.04,
+       82.18
       ],
       [
-       22,
-       89.2
+       10.53,
+       82.15
       ],
       [
-       10,
-       89.3
+       11.07,
+       81.7
       ],
       [
-       0,
-       89.3
+       11.66,
+       81.92
+      ],
+      [
+       12.03,
+       82.15
+      ],
+      [
+       12.22,
+       82.38
+      ],
+      [
+       12.26,
+       83.06
+      ],
+      [
+       13.02,
+       82.12
+      ],
+      [
+       23.25,
+       82.21
+      ],
+      [
+       23.29,
+       84.32
+      ],
+      [
+       22.97,
+       84.58
+      ],
+      [
+       24.29,
+       84.71
+      ],
+      [
+       24.31,
+       85.95
+      ],
+      [
+       23.88,
+       86.37
+      ],
+      [
+       23.9,
+       87.21
+      ],
+      [
+       23.62,
+       87.5
+      ],
+      [
+       23.64,
+       88.41
+      ],
+      [
+       23.42,
+       88.54
+      ],
+      [
+       23.38,
+       88.99
+      ],
+      [
+       6.06,
+       88.57
       ]
      ],
      "info": {
@@ -523,7 +596,7 @@
      }
     }
    ],
-   "hotspotColor": "#ffffff",
+   "hotspotColor": "#f59e0b",
    "showLabels": true,
    "focus": [
     50,
@@ -555,7 +628,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+     "icon": "/projects/uae/icons/clubhouse.svg"
     },
     {
      "id": "retail-centre",
@@ -577,7 +650,7 @@
       "subtitle": "Retail & dining",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/shopping.svg"
+     "icon": "/projects/uae/icons/shopping.svg"
     },
     {
      "id": "mosque",
@@ -599,7 +672,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/mosque.svg"
+     "icon": "/projects/uae/icons/mosque.svg"
     },
     {
      "id": "clinic",
@@ -621,7 +694,7 @@
       "subtitle": "Health",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clinic.svg"
+     "icon": "/projects/uae/icons/clinic.svg"
     },
     {
      "id": "school",
@@ -647,7 +720,7 @@
       "subtitle": "Education",
       "tag": "Planned"
      },
-     "icon": "/projects/al-metlaa/icons/school.svg"
+     "icon": "/projects/uae/icons/school.svg"
     },
     {
      "id": "lagoon-park",
@@ -669,7 +742,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/palm.svg"
+     "icon": "/projects/uae/icons/palm.svg"
     },
     {
      "id": "sports",
@@ -685,15 +758,15 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/sports.svg"
+     "icon": "/projects/uae/icons/sports.svg"
     }
    ]
   },
   {
-   "id": "palm-city-1",
-   "parent": "india-physical-map",
+   "id": "town-centre",
+   "parent": "masterplan",
    "title": "Town Centre",
-   "image": "/projects/al-metlaa/palm-area-city-1.webp",
+   "image": "/projects/uae/palm-area-city-1.webp",
    "size": [
     3840,
     2552
@@ -705,7 +778,7 @@
     {
      "id": "building-1",
      "label": "Al Metlaa Residences",
-     "link": "building-1",
+     "link": "residences",
      "points": [
       [
        78.1,
@@ -736,7 +809,7 @@
        50.5
       ],
       [
-       77.0,
+       77,
        50.5
       ]
      ],
@@ -782,7 +855,7 @@
       "subtitle": "Retail & dining",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/shopping.svg"
+     "icon": "/projects/uae/icons/shopping.svg"
     },
     {
      "id": "souq",
@@ -798,7 +871,7 @@
       "subtitle": "Retail & dining",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/shopping.svg"
+     "icon": "/projects/uae/icons/shopping.svg"
     },
     {
      "id": "medical",
@@ -820,7 +893,7 @@
       "subtitle": "Health",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clinic.svg"
+     "icon": "/projects/uae/icons/clinic.svg"
     },
     {
      "id": "town-mosque",
@@ -836,7 +909,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/mosque.svg"
+     "icon": "/projects/uae/icons/mosque.svg"
     },
     {
      "id": "transit",
@@ -858,15 +931,15 @@
       "subtitle": "Transport",
       "tag": "Phase 1"
      },
-     "icon": "/projects/al-metlaa/icons/bus.svg"
+     "icon": "/projects/uae/icons/bus.svg"
     }
    ]
   },
   {
-   "id": "palm-city-2",
-   "parent": "india-physical-map",
+   "id": "lakeside",
+   "parent": "masterplan",
    "title": "Lakeside District",
-   "image": "/projects/al-metlaa/palm-area-city-2.webp",
+   "image": "/projects/uae/palm-area-city-2.webp",
    "size": [
     3221,
     3840
@@ -878,7 +951,7 @@
     {
      "id": "zone-c",
      "label": "Cluster MT05",
-     "link": "city-3",
+     "link": "cluster-mt05",
      "points": [
       [
        1,
@@ -1004,7 +1077,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/palm.svg"
+     "icon": "/projects/uae/icons/palm.svg"
     },
     {
      "id": "lawn",
@@ -1020,7 +1093,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/park.svg"
+     "icon": "/projects/uae/icons/park.svg"
     },
     {
      "id": "lake-club",
@@ -1036,7 +1109,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+     "icon": "/projects/uae/icons/clubhouse.svg"
     },
     {
      "id": "swim",
@@ -1052,7 +1125,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/pool.svg"
+     "icon": "/projects/uae/icons/pool.svg"
     },
     {
      "id": "fountain",
@@ -1068,7 +1141,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/fountain.svg"
+     "icon": "/projects/uae/icons/fountain.svg"
     },
     {
      "id": "lake-mosque",
@@ -1084,15 +1157,15 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/mosque.svg"
+     "icon": "/projects/uae/icons/mosque.svg"
     }
    ]
   },
   {
-   "id": "palm-city-3",
-   "parent": "india-physical-map",
+   "id": "garden-district",
+   "parent": "masterplan",
    "title": "Garden District",
-   "image": "/projects/al-metlaa/palm-area-city-3.webp",
+   "image": "/projects/uae/palm-area-city-3.webp",
    "size": [
     3840,
     2550
@@ -1104,43 +1177,31 @@
     {
      "id": "zone-d",
      "label": "Cluster MT07",
-     "link": "city-4",
+     "link": "cluster-mt07",
      "points": [
       [
-       63,
-       73
+       73.57,
+       50.24
       ],
       [
-       70,
-       71
+       74.81,
+       54.56
       ],
       [
-       80,
-       73
+       81.94,
+       56.31
       ],
       [
-       90,
-       75.5
+       84.81,
+       56.43
       ],
       [
-       100,
-       77
+       83.57,
+       51.29
       ],
       [
-       100,
-       99
-      ],
-      [
-       66,
-       99
-      ],
-      [
-       64,
-       88
-      ],
-      [
-       62,
-       80
+       80.93,
+       49.78
       ]
      ],
      "info": {
@@ -1180,9 +1241,9 @@
   },
   {
    "id": "ncr",
-   "parent": "india-physical-map",
+   "parent": "masterplan",
    "title": "NCR",
-   "image": "/projects/al-metlaa/ncr.webp",
+   "image": "/projects/uae/ncr.webp",
    "size": [
     768,
     768
@@ -1446,7 +1507,7 @@
        35.48
       ]
      ],
-     "link": "city-3"
+     "link": "cluster-mt05"
     },
     {
      "id": "zone-02",
@@ -2517,7 +2578,7 @@
        33.92
       ]
      ],
-     "link": "city-4"
+     "link": "cluster-mt07"
     }
    ],
    "hotspotRings": true,
@@ -2527,7 +2588,7 @@
    "id": "city",
    "parent": "ncr",
    "title": "city",
-   "image": "/projects/al-metlaa/city.webp",
+   "image": "/projects/uae/city.webp",
    "size": [
     992,
     558
@@ -2587,51 +2648,56 @@
        54.63
       ]
      ],
-     "link": "building-1"
+     "link": "residences"
     }
    ],
    "hotspotRings": true,
    "hotspotColor": "#ffffff"
   },
   {
-   "id": "city-4",
+   "id": "cluster-mt07",
    "parent": "ncr",
    "title": "Cluster MT07 · Garden Villas",
-   "image": "/projects/al-metlaa/city-4-town.webp",
+   "image": "/projects/uae/city-4-town.webp",
    "size": [
     5280,
     3956
    ],
    "focus": [
-    66,
-    74
+    57,
+    64
    ],
    "hotspotStyle": "fill",
+   "hotspotBlink": true,
    "hotspots": [
     {
      "id": "MT07-V6-020",
      "label": "MT07-V6-020",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       65.8,
-       59.6
+       53.81,
+       78.96
       ],
       [
-       69.7,
-       59.1
+       54.07,
+       75.68
       ],
       [
-       70.2,
-       61.5
+       56.36,
+       74.21
       ],
       [
-       70.2,
-       63.3
+       58.56,
+       76.24
       ],
       [
-       65.9,
-       63.4
+       58.31,
+       79.86
+      ],
+      [
+       56.1,
+       78.17
       ]
      ],
      "categories": {
@@ -2669,23 +2735,31 @@
     {
      "id": "MT07-V6-021",
      "label": "MT07-V6-021",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       66.0,
-       66.3
+       55.14,
+       70.81
       ],
       [
-       69.6,
-       66.3
+       54.91,
+       73.68
       ],
       [
-       69.7,
-       70.6
+       56.83,
+       72.55
       ],
       [
-       66.0,
-       70.6
+       58.7,
+       74.21
+      ],
+      [
+       58.92,
+       70.66
+      ],
+      [
+       57.17,
+       69.38
       ]
      ],
      "categories": {
@@ -2723,27 +2797,51 @@
     {
      "id": "MT07-V6-102",
      "label": "MT07-V6-102",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       66.0,
-       71.2
+       51.76,
+       66.72
       ],
       [
-       67.9,
-       70.8
+       51.69,
+       68.48
       ],
       [
-       70.4,
-       72.4
+       51.99,
+       67.97
       ],
       [
-       70.5,
-       76.0
+       52.93,
+       68.93
       ],
       [
-       66.0,
-       76.0
+       55.49,
+       69.18
+      ],
+      [
+       57.3,
+       68.07
+      ],
+      [
+       58.96,
+       69.43
+      ],
+      [
+       59.22,
+       67.02
+      ],
+      [
+       57.87,
+       65.56
+      ],
+      [
+       55.53,
+       66.31
+      ],
+      [
+       55.42,
+       67.07
       ]
      ],
      "categories": {
@@ -2781,27 +2879,63 @@
     {
      "id": "MT07-V6-022",
      "label": "MT07-V6-022",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       66.0,
-       76.6
+       51.27,
+       63.85
       ],
       [
-       68.2,
-       76.2
+       51.43,
+       62.64
       ],
       [
-       70.0,
-       78.3
+       53.87,
+       62.85
       ],
       [
-       70.0,
-       82.0
+       53.95,
+       62.04
       ],
       [
-       66.0,
-       82.3
+       55.61,
+       62.29
+      ],
+      [
+       55.61,
+       61.09
+      ],
+      [
+       56.44,
+       60.68
+      ],
+      [
+       57.34,
+       61.44
+      ],
+      [
+       58.24,
+       61.14
+      ],
+      [
+       59.6,
+       62.39
+      ],
+      [
+       59.22,
+       65.11
+      ],
+      [
+       57.72,
+       63.8
+      ],
+      [
+       57.49,
+       64.3
+      ],
+      [
+       54.14,
+       63.9
       ]
      ],
      "categories": {
@@ -2839,31 +2973,39 @@
     {
      "id": "MT07-V6-023",
      "label": "MT07-V6-023",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       66.9,
-       86.8
+       56.85,
+       56.91
       ],
       [
-       68.0,
-       86.0
+       57,
+       55.81
       ],
       [
-       71.7,
-       94.6
+       57.6,
+       55.81
       ],
       [
-       71.9,
-       96.7
+       59.45,
+       54.45
       ],
       [
-       68.8,
-       96.8
+       60.62,
+       55.71
       ],
       [
-       67.0,
-       90.0
+       60.24,
+       57.32
+      ],
+      [
+       59.26,
+       56.06
+      ],
+      [
+       57.6,
+       57.21
       ]
      ],
      "categories": {
@@ -2901,27 +3043,31 @@
     {
      "id": "MT07-V6-026",
      "label": "MT07-V6-026",
-     "link": "villa-type3",
+     "link": "villa-6bed",
      "points": [
       [
-       75.8,
-       59.6
+       59.64,
+       48.77
       ],
       [
-       79.0,
-       59.6
+       59.41,
+       50.18
       ],
       [
-       79.4,
-       61.0
+       60.58,
+       49.17
       ],
       [
-       79.4,
-       62.9
+       61.52,
+       50.38
       ],
       [
-       75.8,
-       62.9
+       61.9,
+       48.92
+      ],
+      [
+       60.96,
+       47.81
       ]
      ],
      "categories": {
@@ -2955,187 +3101,14 @@
        }
       ]
      }
-    },
-    {
-     "id": "MT07-V6-027",
-     "label": "MT07-V6-027",
-     "link": "villa-type3",
-     "points": [
-      [
-       79.6,
-       57.3
-      ],
-      [
-       81.3,
-       56.4
-      ],
-      [
-       84.8,
-       58.4
-      ],
-      [
-       84.8,
-       62.2
-      ],
-      [
-       80.5,
-       62.4
-      ],
-      [
-       79.6,
-       60.0
-      ]
-     ],
-     "categories": {
-      "status": "booked",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1000,
-      "gfa": 685.4,
-      "price": 3720000
-     },
-     "info": {
-      "title": "MT07-V6-027",
-      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
-      "rows": [
-       {
-        "label": "Bedrooms",
-        "value": "6"
-       },
-       {
-        "label": "Parking",
-        "value": "2"
-       },
-       {
-        "label": "Allowed expansion",
-        "value": "70 m²"
-       },
-       {
-        "label": "Zone",
-        "value": "Al Nabbagh, Al Ain"
-       }
-      ]
-     }
-    },
-    {
-     "id": "MT07-V6-028",
-     "label": "MT07-V6-028",
-     "link": "villa-type3",
-     "points": [
-      [
-       85.8,
-       57.8
-      ],
-      [
-       88.4,
-       57.0
-      ],
-      [
-       91.0,
-       58.8
-      ],
-      [
-       91.0,
-       61.9
-      ],
-      [
-       86.4,
-       62.1
-      ],
-      [
-       85.8,
-       60.0
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1000,
-      "gfa": 685.4,
-      "price": 3745000
-     },
-     "info": {
-      "title": "MT07-V6-028",
-      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
-      "rows": [
-       {
-        "label": "Bedrooms",
-        "value": "6"
-       },
-       {
-        "label": "Parking",
-        "value": "2"
-       },
-       {
-        "label": "Allowed expansion",
-        "value": "70 m²"
-       },
-       {
-        "label": "Zone",
-        "value": "Al Nabbagh, Al Ain"
-       }
-      ]
-     }
-    },
-    {
-     "id": "MT07-V6-031",
-     "label": "MT07-V6-031",
-     "link": "villa-type3",
-     "points": [
-      [
-       91.2,
-       59.0
-      ],
-      [
-       94.8,
-       59.0
-      ],
-      [
-       94.8,
-       61.8
-      ],
-      [
-       91.4,
-       61.8
-      ]
-     ],
-     "categories": {
-      "status": "sold",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1000,
-      "gfa": 685.4,
-      "price": 3770000
-     },
-     "info": {
-      "title": "MT07-V6-031",
-      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
-      "rows": [
-       {
-        "label": "Bedrooms",
-        "value": "6"
-       },
-       {
-        "label": "Parking",
-        "value": "2"
-       },
-       {
-        "label": "Allowed expansion",
-        "value": "70 m²"
-       },
-       {
-        "label": "Zone",
-        "value": "Al Nabbagh, Al Ain"
-       }
-      ]
-     }
     }
    ],
    "colorBy": "status",
+   "palette": {
+    "status": {
+     "available": "#00e5a0"
+    }
+   },
    "filters": {
     "categories": [
      "status",
@@ -3161,7 +3134,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/sports.svg"
+     "icon": "/projects/uae/icons/sports.svg"
     },
     {
      "id": "mt07-school",
@@ -3183,7 +3156,7 @@
       "subtitle": "Education",
       "tag": "Planned"
      },
-     "icon": "/projects/al-metlaa/icons/school.svg"
+     "icon": "/projects/uae/icons/school.svg"
     },
     {
      "id": "central-park",
@@ -3199,7 +3172,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/park.svg"
+     "icon": "/projects/uae/icons/park.svg"
     },
     {
      "id": "n-mall",
@@ -3215,7 +3188,7 @@
       "subtitle": "Retail & dining",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/shopping.svg"
+     "icon": "/projects/uae/icons/shopping.svg"
     },
     {
      "id": "town-square",
@@ -3231,7 +3204,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/mosque.svg"
+     "icon": "/projects/uae/icons/mosque.svg"
     },
     {
      "id": "mt07-clinic",
@@ -3247,7 +3220,7 @@
       "subtitle": "Health",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clinic.svg"
+     "icon": "/projects/uae/icons/clinic.svg"
     },
     {
      "id": "lake-park",
@@ -3263,15 +3236,15 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/lake.svg"
+     "icon": "/projects/uae/icons/lake.svg"
     }
    ]
   },
   {
-   "id": "villa-type3",
-   "parent": "city-4",
+   "id": "villa-6bed",
+   "parent": "cluster-mt07",
    "title": "6-Bedroom Villa",
-   "image": "/projects/al-metlaa/villa/villa-photo.webp",
+   "image": "/projects/uae/villa/villa-photo.webp",
    "size": [
     1920,
     1080
@@ -3288,7 +3261,7 @@
      "Façade Type 3"
     ],
     "status": "booked",
-    "image": "/projects/al-metlaa/villa/villa-photo.webp",
+    "image": "/projects/uae/villa/villa-photo.webp",
     "stats": [
      {
       "label": "Bedrooms",
@@ -3366,25 +3339,25 @@
       "value": "MT07"
      }
     ],
-    "plan": "/projects/al-metlaa/plans/villa-layout-6bed.webp",
-    "planScene": "villa-type3-plan",
-    "cutsheet": "/projects/al-metlaa/villa/cutsheet-mt07-v6-102.pdf",
+    "plan": "/projects/uae/plans/villa-6bed-64f799fe.webp",
+    "planScene": "plan-villa-6bed",
+    "cutsheet": "/projects/uae/villa/cutsheet-mt07-v6-102.pdf",
     "interior": [
-     "/projects/al-metlaa/villa/interior/living-1.webp",
-     "/projects/al-metlaa/villa/interior/kitchen-1.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-1.webp",
-     "/projects/al-metlaa/villa/interior/living-2.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-2.webp",
-     "/projects/al-metlaa/villa/interior/kitchen-2.webp",
-     "/projects/al-metlaa/villa/interior/living-3.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-3.webp"
+     "/projects/uae/villa/interior/living-1.webp",
+     "/projects/uae/villa/interior/kitchen-1.webp",
+     "/projects/uae/villa/interior/bedroom-1.webp",
+     "/projects/uae/villa/interior/living-2.webp",
+     "/projects/uae/villa/interior/bedroom-2.webp",
+     "/projects/uae/villa/interior/kitchen-2.webp",
+     "/projects/uae/villa/interior/living-3.webp",
+     "/projects/uae/villa/interior/bedroom-3.webp"
     ],
     "gallery": [
-     "/projects/al-metlaa/villa/villa-photo.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type3.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type1.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type2.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+     "/projects/uae/villa/villa-photo.webp",
+     "/projects/uae/villa/gallery/facade-type3.webp",
+     "/projects/uae/villa/gallery/facade-type1.webp",
+     "/projects/uae/villa/gallery/facade-type2.webp",
+     "/projects/uae/villa/gallery/facade-type4.webp"
     ],
     "demo": true
    },
@@ -3392,7 +3365,7 @@
     {
      "id": "villa",
      "label": "View floor plan",
-     "link": "villa-type3-plan",
+     "link": "plan-villa-6bed",
      "points": [
       [
        7.6,
@@ -3447,10 +3420,10 @@
    ]
   },
   {
-   "id": "villa-type3-plan",
-   "parent": "villa-type3",
+   "id": "plan-villa-6bed",
+   "parent": "villa-6bed",
    "title": "Floor plan · 6-bedroom villa",
-   "image": "/projects/al-metlaa/plans/villa-layout-6bed.webp",
+   "image": "/projects/uae/plans/villa-6bed-64f799fe.webp",
    "size": [
     3780,
     2835
@@ -3467,20 +3440,20 @@
      "label": "Ground Floor",
      "points": [
       [
-       5.3,
-       15.6
+       10.53,
+       22.65
       ],
       [
-       48.2,
-       15.6
+       43.54,
+       22.65
       ],
       [
-       48.2,
-       74.2
+       43.54,
+       51.99
       ],
       [
-       5.3,
-       74.2
+       10.53,
+       51.99
       ]
      ],
      "info": {
@@ -3494,20 +3467,20 @@
      "label": "First Floor",
      "points": [
       [
-       50.4,
-       15.6
+       58.41,
+       22.65
       ],
       [
-       92.1,
-       15.6
+       91.43,
+       22.65
       ],
       [
-       92.1,
-       74.2
+       91.43,
+       51.99
       ],
       [
-       50.4,
-       74.2
+       58.41,
+       51.99
       ]
      ],
      "info": {
@@ -3520,10 +3493,10 @@
    "fit": "contain"
   },
   {
-   "id": "city-3",
+   "id": "cluster-mt05",
    "parent": "ncr",
    "title": "Cluster MT05 · Lakeside Villas",
-   "image": "/projects/al-metlaa/city-3-lake.webp",
+   "image": "/projects/uae/city-3-lake.webp",
    "size": [
     5272,
     3948
@@ -3555,7 +3528,7 @@
        70.4
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "sold",
       "typology": "villa-4br"
@@ -3609,7 +3582,7 @@
        71.9
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "booked",
       "typology": "villa-4br"
@@ -3648,7 +3621,7 @@
      "points": [
       [
        35.3,
-       69.0
+       69
       ],
       [
        37.6,
@@ -3664,10 +3637,10 @@
       ],
       [
        35.4,
-       73.0
+       73
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -3718,10 +3691,10 @@
       ],
       [
        42.6,
-       73.0
+       73
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "booked",
       "typology": "villa-4br"
@@ -3760,7 +3733,7 @@
      "points": [
       [
        45.2,
-       72.0
+       72
       ],
       [
        51.7,
@@ -3779,7 +3752,7 @@
        75.2
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -3817,11 +3790,11 @@
      "label": "MT05-V4-092",
      "points": [
       [
-       36.0,
+       36,
        73.3
       ],
       [
-       40.0,
+       40,
        72.9
       ],
       [
@@ -3833,7 +3806,7 @@
        76.6
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -3872,7 +3845,7 @@
      "points": [
       [
        31.5,
-       78.0
+       78
       ],
       [
        35.6,
@@ -3887,7 +3860,7 @@
        81.2
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -3942,14 +3915,14 @@
       ],
       [
        46.8,
-       83.0
+       83
       ],
       [
        44.4,
        77.6
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "booked",
       "typology": "villa-4br"
@@ -3991,16 +3964,16 @@
        75.4
       ],
       [
-       53.0,
+       53,
        75.1
       ],
       [
        54.8,
-       80.0
+       80
       ],
       [
        54.6,
-       82.0
+       82
       ],
       [
        51.5,
@@ -4011,7 +3984,7 @@
        78.6
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "booked",
       "typology": "villa-4br"
@@ -4050,7 +4023,7 @@
      "points": [
       [
        29.2,
-       83.0
+       83
       ],
       [
        34.6,
@@ -4058,7 +4031,7 @@
       ],
       [
        34.9,
-       86.0
+       86
       ],
       [
        31.5,
@@ -4069,7 +4042,7 @@
        86.4
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -4123,7 +4096,7 @@
        84.5
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "booked",
       "typology": "villa-4br"
@@ -4170,10 +4143,10 @@
       ],
       [
        44.8,
-       88.0
+       88
       ],
       [
-       44.0,
+       44,
        89.3
       ],
       [
@@ -4185,7 +4158,7 @@
        88.6
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -4239,15 +4212,15 @@
        97.6
       ],
       [
-       43.0,
-       98.0
+       43,
+       98
       ],
       [
-       42.0,
+       42,
        95.5
       ]
      ],
-     "link": "villa-1",
+     "link": "villa-4bed",
      "categories": {
       "status": "available",
       "typology": "villa-4br"
@@ -4307,7 +4280,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/lake.svg"
+     "icon": "/projects/uae/icons/lake.svg"
     },
     {
      "id": "island-park",
@@ -4323,7 +4296,7 @@
       "subtitle": "Parks & leisure",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/palm.svg"
+     "icon": "/projects/uae/icons/palm.svg"
     },
     {
      "id": "mt05-club",
@@ -4339,7 +4312,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+     "icon": "/projects/uae/icons/clubhouse.svg"
     },
     {
      "id": "grocery",
@@ -4355,7 +4328,7 @@
       "subtitle": "Retail & dining",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/shopping.svg"
+     "icon": "/projects/uae/icons/shopping.svg"
     },
     {
      "id": "nursery",
@@ -4377,7 +4350,7 @@
       "subtitle": "Education",
       "tag": "Planned"
      },
-     "icon": "/projects/al-metlaa/icons/nursery.svg"
+     "icon": "/projects/uae/icons/nursery.svg"
     },
     {
      "id": "mt05-mosque",
@@ -4393,7 +4366,7 @@
       "subtitle": "Community",
       "tag": "Opening Q4 2028"
      },
-     "icon": "/projects/al-metlaa/icons/mosque.svg"
+     "icon": "/projects/uae/icons/mosque.svg"
     }
    ]
   },
@@ -4401,7 +4374,7 @@
    "id": "city-2",
    "parent": "ncr",
    "title": "CITY2",
-   "image": "/projects/al-metlaa/city-2.webp",
+   "image": "/projects/uae/city-2.webp",
    "size": [
     3992,
     2992
@@ -4409,10 +4382,10 @@
    "fit": "contain"
   },
   {
-   "id": "building-1",
+   "id": "residences",
    "parent": "city",
    "title": "Al Metlaa Residences",
-   "image": "/projects/al-metlaa/building-1.webp",
+   "image": "/projects/uae/building-1.webp",
    "size": [
     6000,
     4000
@@ -5162,9 +5135,9 @@
   },
   {
    "id": "plan-apartment-studio",
-   "parent": "building-1",
+   "parent": "residences",
    "title": "Floor plan · Studio",
-   "image": "/projects/al-metlaa/plans/apartment-studio.webp",
+   "image": "/projects/uae/plans/apartment-studio.webp",
    "size": [
     2000,
     1318
@@ -5173,9 +5146,9 @@
   },
   {
    "id": "plan-apartment-1br",
-   "parent": "building-1",
+   "parent": "residences",
    "title": "Floor plan · 1-bedroom apartment",
-   "image": "/projects/al-metlaa/plans/apartment-1br.webp",
+   "image": "/projects/uae/plans/apartment-1br.webp",
    "size": [
     2000,
     1318
@@ -5184,9 +5157,9 @@
   },
   {
    "id": "plan-apartment-2br",
-   "parent": "building-1",
+   "parent": "residences",
    "title": "Floor plan · 2-bedroom apartment",
-   "image": "/projects/al-metlaa/plans/apartment-2br.webp",
+   "image": "/projects/uae/plans/apartment-2br.webp",
    "size": [
     2000,
     1408
@@ -5195,9 +5168,9 @@
   },
   {
    "id": "plan-apartment-3br",
-   "parent": "building-1",
+   "parent": "residences",
    "title": "Floor plan · 3-bedroom apartment",
-   "image": "/projects/al-metlaa/plans/apartment-3br.webp",
+   "image": "/projects/uae/plans/apartment-3br.webp",
    "size": [
     2000,
     961
@@ -5205,10 +5178,10 @@
    "fit": "contain"
   },
   {
-   "id": "villa-1",
-   "parent": "city-3",
+   "id": "villa-4bed",
+   "parent": "cluster-mt05",
    "title": "4-Bedroom Villa",
-   "image": "/projects/al-metlaa/villa-1.webp",
+   "image": "/projects/uae/villa-1.webp",
    "size": [
     3901,
     2926
@@ -5274,7 +5247,7 @@
      "Façade Type 2"
     ],
     "status": "available",
-    "image": "/projects/al-metlaa/villa-1.webp",
+    "image": "/projects/uae/villa-1.webp",
     "stats": [
      {
       "label": "Bedrooms",
@@ -5352,33 +5325,33 @@
       "value": "MT05"
      }
     ],
-    "plan": "/projects/al-metlaa/plans/villa-layout-4bed.webp",
+    "plan": "/projects/uae/plans/villa-layout-4bed.webp",
     "planScene": "plan-villa-4bed",
     "interior": [
-     "/projects/al-metlaa/villa/interior/living-2.webp",
-     "/projects/al-metlaa/villa/interior/kitchen-2.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-2.webp",
-     "/projects/al-metlaa/villa/interior/living-1.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-1.webp",
-     "/projects/al-metlaa/villa/interior/kitchen-1.webp",
-     "/projects/al-metlaa/villa/interior/living-3.webp",
-     "/projects/al-metlaa/villa/interior/bedroom-3.webp"
+     "/projects/uae/villa/interior/living-2.webp",
+     "/projects/uae/villa/interior/kitchen-2.webp",
+     "/projects/uae/villa/interior/bedroom-2.webp",
+     "/projects/uae/villa/interior/living-1.webp",
+     "/projects/uae/villa/interior/bedroom-1.webp",
+     "/projects/uae/villa/interior/kitchen-1.webp",
+     "/projects/uae/villa/interior/living-3.webp",
+     "/projects/uae/villa/interior/bedroom-3.webp"
     ],
     "gallery": [
-     "/projects/al-metlaa/villa-1.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type2.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type1.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type3.webp",
-     "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+     "/projects/uae/villa-1.webp",
+     "/projects/uae/villa/gallery/facade-type2.webp",
+     "/projects/uae/villa/gallery/facade-type1.webp",
+     "/projects/uae/villa/gallery/facade-type3.webp",
+     "/projects/uae/villa/gallery/facade-type4.webp"
     ],
     "demo": true
    }
   },
   {
    "id": "plan-villa-4bed",
-   "parent": "villa-1",
+   "parent": "villa-4bed",
    "title": "Floor plan · 4-bedroom villa",
-   "image": "/projects/al-metlaa/plans/villa-layout-4bed.webp",
+   "image": "/projects/uae/plans/villa-layout-4bed.webp",
    "size": [
     3780,
     2835
@@ -5449,10 +5422,10 @@
  },
  "about": {
   "demo": true,
-  "developer": "Bloom Holding",
+  "developer": "Appinventiv",
   "location": "Al Nabbagh & Al Tiwayya, Al Ain, Abu Dhabi",
   "tagline": "Curated community living in the Garden City",
-  "description": "A master-planned villa community in Al Ain by Bloom Holding: 2,268 villa plots in 12 clusters, with a town centre, lakeside and garden districts, schools, mosques, parks and retail within walking distance. Choose a district, then a cluster, to see every plot by status, filter by type, size and price, and open each villa's façade, floor plan and details.",
+  "description": "A master-planned villa community in Al Ain by Appinventiv: 2,268 villa plots in 12 clusters, with a town centre, lakeside and garden districts, schools, mosques, parks and retail within walking distance. Choose a district, then a cluster, to see every plot by status, filter by type, size and price, and open each villa's façade, floor plan and details.",
   "facts": [
    {
     "label": "Villa plots",
@@ -5497,47 +5470,47 @@
   {
    "type": "image",
    "label": "Villa with pool",
-   "src": "/projects/al-metlaa/villa/villa-photo.webp"
+   "src": "/projects/uae/villa/villa-photo.webp"
   },
   {
    "type": "image",
    "label": "Façade Type 1",
-   "src": "/projects/al-metlaa/villa/gallery/facade-type1.webp"
+   "src": "/projects/uae/villa/gallery/facade-type1.webp"
   },
   {
    "type": "image",
    "label": "Façade Type 2",
-   "src": "/projects/al-metlaa/villa/gallery/facade-type2.webp"
+   "src": "/projects/uae/villa/gallery/facade-type2.webp"
   },
   {
    "type": "image",
    "label": "Façade Type 3",
-   "src": "/projects/al-metlaa/villa/gallery/facade-type3.webp"
+   "src": "/projects/uae/villa/gallery/facade-type3.webp"
   },
   {
    "type": "image",
    "label": "Façade Type 4",
-   "src": "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+   "src": "/projects/uae/villa/gallery/facade-type4.webp"
   },
   {
    "type": "image",
    "label": "Living room",
-   "src": "/projects/al-metlaa/villa/interior/living-1.webp"
+   "src": "/projects/uae/villa/interior/living-1.webp"
   },
   {
    "type": "image",
    "label": "Kitchen",
-   "src": "/projects/al-metlaa/villa/interior/kitchen-1.webp"
+   "src": "/projects/uae/villa/interior/kitchen-1.webp"
   },
   {
    "type": "image",
    "label": "Master bedroom",
-   "src": "/projects/al-metlaa/villa/interior/bedroom-1.webp"
+   "src": "/projects/uae/villa/interior/bedroom-1.webp"
   },
   {
    "type": "image",
    "label": "6-bedroom villa layout",
-   "src": "/projects/al-metlaa/plans/villa-layout-6bed.webp"
+   "src": "/projects/uae/plans/villa-layout-6bed.webp"
   }
  ],
  "paymentPlans": [
@@ -5636,49 +5609,49 @@
    "label": "Cities",
    "color": "#0f172a",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/city.svg"
+   "icon": "/projects/uae/icons/city.svg"
   },
   "community": {
    "label": "Community",
    "color": "#8b5e34",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+   "icon": "/projects/uae/icons/clubhouse.svg"
   },
   "education": {
    "label": "Education",
    "color": "#2563eb",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/school.svg"
+   "icon": "/projects/uae/icons/school.svg"
   },
   "health": {
    "label": "Health",
    "color": "#e11d48",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/clinic.svg"
+   "icon": "/projects/uae/icons/clinic.svg"
   },
   "leisure": {
    "label": "Parks & leisure",
    "color": "#16a34a",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/park.svg"
+   "icon": "/projects/uae/icons/park.svg"
   },
   "retail": {
    "label": "Retail & dining",
    "color": "#d97706",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/shopping.svg"
+   "icon": "/projects/uae/icons/shopping.svg"
   },
   "transport": {
    "label": "Transport",
    "color": "#475569",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/bus.svg"
+   "icon": "/projects/uae/icons/bus.svg"
   },
   "project": {
-   "label": "Al Metlaa",
+   "label": "Masterplan",
    "color": "#f59e0b",
    "landmark": true,
-   "icon": "/projects/al-metlaa/icons/palm.svg"
+   "icon": "/projects/uae/icons/palm.svg"
   }
  }
 }
