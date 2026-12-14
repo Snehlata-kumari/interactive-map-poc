@@ -53,6 +53,11 @@ export interface MarkerCategory {
   color?: string;
   /** Small round pins without a label (the label shows on hover). */
   compact?: boolean;
+  /** Map-style landmarks (Bloom's maps): the white outline icon itself on the
+   *  map with the name in capitals under it, no pin. Needs an `icon`. */
+  landmark?: boolean;
+  /** Icon (SVG / image URL) for this group's markers; a marker's own `icon` wins. */
+  icon?: string;
 }
 
 export interface PaymentPlan {
@@ -109,8 +114,10 @@ export interface Scene {
   fit?: "cover" | "contain";
   /** Source image size in px; lets the map lay out before the image loads. */
   size?: [number, number];
-  /** "fill" coloured plots, "outline" zones, "hidden" until hovered. */
-  hotspotStyle?: "fill" | "outline" | "hidden";
+  /** "fill" coloured plots, "outline" zones, "hidden" until hovered,
+   *  "invisible" never drawn and no hover label (still clickable and
+   *  focusable: a photo you click into, e.g. a villa). */
+  hotspotStyle?: "fill" | "outline" | "hidden" | "invisible";
   /** Image point (percent) the scene opens centred on, e.g. a tall tower's
    *  upper floors when "cover" crops the top. Default: the centre. */
   focus?: Point;
@@ -126,6 +133,14 @@ export interface Scene {
    *  focused. For areas that open something (a city on a world map, plot
    *  areas on an aerial). Rings are red; the zone shows in hotspotColor. */
   hotspotRings?: boolean;
+  /** This scene's own category colours (category → option value → colour),
+   *  e.g. status colours that stand out on its photo; shapes, legend, filters
+   *  and cards use them. Others keep the project's. */
+  palette?: Record<string, Record<string, string>>;
+  /** A villa's details (Al Metlaa style): a bar at the bottom of the scene
+   *  ("MT07-V6-102 · Villa 6BR", View details) opens a full page with a side
+   *  menu: Overview, Floor plan, Cutsheet, Interior, Gallery. */
+  details?: VillaDetails;
   /** Looping background video (a building façade); `image` is its poster
    *  and fallback, `size` the video's size. Hotspots are drawn over it. */
   video?: string;
@@ -175,7 +190,7 @@ export interface Hotspot {
   href?: string;
   /** Overrides the scene's `hotspotStyle` for this shape, e.g. an "outline"
    *  region around coloured "fill" districts. */
-  style?: "fill" | "outline" | "hidden";
+  style?: "fill" | "outline" | "hidden" | "invisible";
   categories?: Record<string, string>;
   values?: Record<string, number>;
   /** A details card opened on click (its button then follows link/href). */
@@ -194,9 +209,35 @@ export interface Marker {
   info?: Info;
 }
 
+export interface VillaDetails {
+  /** Plot / unit number, e.g. "MT07-V6-102". */
+  title: string;
+  /** Typology and façade, shown under the title ("Villa 6BR", "Type 3"). */
+  subtitle?: string[];
+  /** A `status` option value of the project's categories (badge colour). */
+  status?: string;
+  /** Overview photo (and the Overview card's thumbnail). */
+  image: string;
+  /** Headline numbers: bedrooms, plot area, GFA, parking, price. */
+  stats?: { label: string; value: number; unit?: string }[];
+  specs?: { label: string; value: string }[];
+  location?: { label: string; value: string }[];
+  /** Floor plan image (both floors), and the scene with the clickable plan. */
+  plan?: string;
+  planScene?: string;
+  /** Plot cutsheet PDF. */
+  cutsheet?: string;
+  interior?: string[];
+  gallery?: string[];
+  /** Shows a "Sample data" note. */
+  demo?: boolean;
+}
+
 export interface Info {
   title?: string;
   subtitle?: string;
+  /** Short status beside the title ("Open", "Planned", "Ready to move in"). */
+  tag?: string;
   image?: string;
   description?: string;
   rows?: { label: string; value: string }[];

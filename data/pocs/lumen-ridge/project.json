@@ -238,7 +238,7 @@
     {
      "id": "uae",
      "label": "United Arab Emirates",
-     "link": "city",
+     "link": "city-2",
      "points": [
       [
        65.63,
@@ -539,7 +539,7 @@
       39.68
      ],
      "label": "Abu Dhabi",
-     "link": "city"
+     "link": "city-2"
     }
    ]
   },
@@ -558,11 +558,11 @@
    "angles": [
     {
      "label": "Day View",
-     "scene": "city"
+     "scene": "city-2"
     },
     {
      "label": "Day View 2",
-     "scene": "city-2"
+     "scene": "city"
     },
     {
      "label": "Night View",
@@ -794,11 +794,11 @@
    "angles": [
     {
      "label": "Day View",
-     "scene": "city"
+     "scene": "city-2"
     },
     {
      "label": "Day View 2",
-     "scene": "city-2"
+     "scene": "city"
     },
     {
      "label": "Night View",
@@ -992,11 +992,11 @@
    "angles": [
     {
      "label": "Day View",
-     "scene": "city"
+     "scene": "city-2"
     },
     {
      "label": "Day View 2",
-     "scene": "city-2"
+     "scene": "city"
     },
     {
      "label": "Night View",

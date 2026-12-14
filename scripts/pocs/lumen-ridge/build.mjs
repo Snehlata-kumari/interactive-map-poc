@@ -319,13 +319,14 @@ const worldPct = ([lon, lat]) => [r2(((lon + 180) / 360) * 100), r2(((WORLD.nort
 const cityPct = pctIn({ left: 0, top: 0, width: cityMeta.width, height: cityMeta.height }); // photo px → %
 const nightPct = pctIn({ left: 0, top: 0, width: nightMeta.width, height: nightMeta.height });
 const city2Pct = pctIn({ left: 0, top: 0, width: city2Meta.width, height: city2Meta.height });
-const DAY_NIGHT = [{ label: "Day View", scene: "city" }, { label: "Day View 2", scene: "city-2" }, { label: "Night View", scene: "city-night" }];
+// city-2 is the first Day View (reference 1, opened from the world map); "city" (with the places) is Day View 2.
+const DAY_NIGHT = [{ label: "Day View", scene: "city-2" }, { label: "Day View 2", scene: "city" }, { label: "Night View", scene: "city-night" }];
 const towerZones = (traced, pct) => BUILDINGS.filter((b) => traced[b.id]).map((b) => ({ id: b.id, label: b.name, link: b.id, points: traced[b.id].map(pct) }));
 const scenes = [
   {
     id: "world", title: "World", image: `${BASE}/location/world.webp`, size: worldSize, hotspotStyle: "outline",
-    hotspots: [{ id: "uae", label: "United Arab Emirates", link: "city", points: UAE.map(worldPct) }],
-    markers: [{ id: "abu-dhabi", point: worldPct(ABU_DHABI), label: "Abu Dhabi", link: "city" }],
+    hotspots: [{ id: "uae", label: "United Arab Emirates", link: "city-2", points: UAE.map(worldPct) }],
+    markers: [{ id: "abu-dhabi", point: worldPct(ABU_DHABI), label: "Abu Dhabi", link: "city-2" }],
   },
   {
     id: "city", parent: "world", title: "The Palm", image: `${BASE}/location/city-aerial.webp`, size: citySize,

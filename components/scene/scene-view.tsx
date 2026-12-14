@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnits } from "@/lib/project";
+import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnits, withPalette } from "@/lib/project";
 import type { Hotspot, Marker, Point, Scene } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
@@ -18,6 +18,8 @@ import { MediaViewer } from "../media/media-viewer";
 import { useProject, withBase } from "../project-provider";
 import { PLACEMENT_AVAILABLE, usePlacement } from "../svg-placement/store";
 import { DetailsSheet, type SimilarUnit } from "./details-sheet";
+import { VillaBar } from "../villa/villa-bar";
+import { VillaDetailsPage } from "../villa/villa-details";
 import { FilterShell } from "./filter-shell";
 import { cardChips, cardRows, InfoCard, type CardContent } from "./info-card";
 import { SceneOverlays } from "./scene-overlays";
@@ -37,7 +39,9 @@ const PlacementPanel = dynamic(() => import("../svg-placement/svg-placement").th
 /** `chain` = root → … → this scene, as the URL walked it. */
 export function SceneView({ chain }: { chain: Scene[] }) {
   const scene = chain.at(-1)!;
-  const { project, units, base, actions } = useProject();
+  const { project: loaded, units, base, actions } = useProject();
+  // The scene's own category colours (scene.palette), if any.
+  const project = useMemo(() => withPalette(loaded, scene.palette), [loaded, scene.palette]);
   const router = useRouter();
   const stage = useRef<StageApi | null>(null);
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
@@ -45,6 +49,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [media, setMedia] = useState<number | null>(null);
   const [details, setDetails] = useState(false);
+  /** scene.details (a villa's page) is open. */
+  const [villa, setVilla] = useState(false);
+  const closeVilla = useCallback(() => setVilla(false), []);
   /** "Explore Plan": zoomed into the selected unit. */
   const [exploring, setExploring] = useState(false);
   const [view, setView] = useState(scene.views?.[0]?.id ?? "");
@@ -125,6 +132,13 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const toFloor = useCallback(() => { setMedia(null); zoomOut(); }, [zoomOut]);
   const closeDetails = useCallback(() => setDetails(false), []);
   const picked = selected ? find(selected) : undefined;
+  /** A marker's icon and colour (its own or its category's), for its card's header. */
+  const markerLook = (m: NonNullable<ReturnType<typeof find>>) => {
+    if ("points" in m) return {};
+    const cat = m.category ? project.markerCategories?.[m.category] : undefined;
+    const icon = m.icon ?? cat?.icon;
+    return icon ? { icon, color: cat?.color } : {};
+  };
   const card: CardContent | null = picked
     ? {
         title: "label" in picked && picked.label ? picked.label : picked.id,
@@ -132,6 +146,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         categories: "categories" in picked ? picked.categories : undefined,
         values: "values" in picked ? picked.values : undefined,
         action: picked.link ? "Explore" : "href" in picked && picked.href ? "Open" : "points" in picked ? scene.explore : undefined,
+        ...markerLook(picked),
       }
     : null;
   const unit = card ? card.info?.title ?? card.title : "";
@@ -203,6 +218,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
             rows={cardRows(project, card)} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
           />
         )}
+        {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setVilla(true)} />}
         {card && !exploring && !placing && !details && (
           <InfoCard
             project={project} content={card} onClose={closeCard} onAction={followPicked}
@@ -210,6 +226,12 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           />
         )}
       </FilterShell>
+      {scene.details && villa && (
+        <VillaDetailsPage
+          project={project} details={scene.details} onClose={closeVilla}
+          onPlanScene={scene.details.planScene ? () => { setVilla(false); void follow({ link: scene.details!.planScene, at: [50, 50] }); } : undefined}
+        />
+      )}
       {card && details && <DetailsSheet project={project} content={card} similar={similar} onSelect={select} onClose={closeDetails} />}
       {media !== null && card && picked?.info?.media && (picked.info.media[media]?.type === "tour" ? (
         <TourView

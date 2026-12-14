@@ -8,7 +8,7 @@
     {
      "value": "available",
      "label": "Available",
-     "color": "#22c55e"
+     "color": "#84cc16"
     },
     {
      "value": "booked",
@@ -18,17 +18,17 @@
     {
      "value": "blocked",
      "label": "Blocked",
-     "color": "#94a3b8"
+     "color": "#475569"
     },
     {
      "value": "sold",
      "label": "Sold",
-     "color": "#ef4444"
+     "color": "#dc2626"
     },
     {
      "value": "unassigned",
      "label": "Unassigned",
-     "color": "#64748b"
+     "color": "#e2e8f0"
     }
    ]
   },
@@ -37,19 +37,23 @@
    "options": [
     {
      "value": "villa-3br",
-     "label": "Villa 3BR"
+     "label": "Villa 3BR",
+     "color": "#38bdf8"
     },
     {
      "value": "villa-4br",
-     "label": "Villa 4BR"
+     "label": "Villa 4BR",
+     "color": "#34d399"
     },
     {
      "value": "villa-5br",
-     "label": "Villa 5BR"
+     "label": "Villa 5BR",
+     "color": "#fbbf24"
     },
     {
      "value": "villa-6br",
-     "label": "Villa 6BR"
+     "label": "Villa 6BR",
+     "color": "#f472b6"
     }
    ]
   },
@@ -131,130 +135,76 @@
   "sellable": {
    "label": "Sellable area",
    "unit": "m²"
+  },
+  "price": {
+   "label": "Price",
+   "prefix": "AED"
   }
  },
  "scenes": [
   {
    "id": "overview",
-   "title": "Interactive map",
-   "image": "/projects/al-metlaa/overview.webp",
+   "title": "United Arab Emirates",
+   "image": "/projects/al-metlaa/uae-north.webp",
    "size": [
-    2312,
-    1536
+    1536,
+    1199
    ],
-   "hotspotStyle": "outline",
-   "hotspots": [
+   "focus": [
+    50,
+    50
+   ],
+   "hotspots": [],
+   "markers": [
+    {
+     "id": "palm-jumeirah",
+     "label": "Palm Jumeirah",
+     "category": "project",
+     "point": [
+      51.2,
+      40.8
+     ],
+     "icon": "/projects/al-metlaa/icons/palm.svg",
+     "link": "india-physical-map"
+    },
+    {
+     "id": "dubai",
+     "label": "Dubai",
+     "category": "city",
+     "point": [
+      56.26,
+      35.48
+     ],
+     "icon": "/projects/al-metlaa/icons/city.svg"
+    },
     {
      "id": "abu-dhabi",
      "label": "Abu Dhabi",
-     "link": "india-physical-map",
-     "points": [
-      [
-       62.67,
-       55.8
+     "category": "city",
+     "point": [
+      31.19,
+      65.71
+     ],
+     "info": {
+      "title": "Abu Dhabi",
+      "description": "The capital, about 140 km from Dubai on the E11.",
+      "rows": [
+       {
+        "label": "Drive from Dubai",
+        "value": "1 h 30 min"
+       }
       ],
-      [
-       62.62,
-       56.37
-      ],
-      [
-       62.47,
-       56.91
-      ],
-      [
-       62.24,
-       57.37
-      ],
-      [
-       61.94,
-       57.72
-      ],
-      [
-       61.58,
-       57.94
-      ],
-      [
-       61.2,
-       58.01
-      ],
-      [
-       60.82,
-       57.94
-      ],
-      [
-       60.46,
-       57.72
-      ],
-      [
-       60.16,
-       57.37
-      ],
-      [
-       59.93,
-       56.91
-      ],
-      [
-       59.78,
-       56.37
-      ],
-      [
-       59.73,
-       55.8
-      ],
-      [
-       59.78,
-       55.23
-      ],
-      [
-       59.93,
-       54.69
-      ],
-      [
-       60.16,
-       54.23
-      ],
-      [
-       60.46,
-       53.88
-      ],
-      [
-       60.82,
-       53.66
-      ],
-      [
-       61.2,
-       53.59
-      ],
-      [
-       61.58,
-       53.66
-      ],
-      [
-       61.94,
-       53.88
-      ],
-      [
-       62.24,
-       54.23
-      ],
-      [
-       62.47,
-       54.69
-      ],
-      [
-       62.62,
-       55.23
-      ]
-     ]
+      "subtitle": "City",
+      "tag": "Capital"
+     },
+     "icon": "/projects/al-metlaa/icons/city.svg"
     }
-   ],
-   "hotspotColor": "#e11d48",
-   "hotspotRings": true
+   ]
   },
   {
    "id": "india-physical-map",
    "parent": "overview",
-   "title": "Palm Area",
+   "title": "Al Metlaa Masterplan",
    "image": "/projects/al-metlaa/palm-area.webp",
    "size": [
     3840,
@@ -264,7 +214,7 @@
    "hotspots": [
     {
      "id": "plot-area-1",
-     "label": "Plot Area 1",
+     "label": "Town Centre",
      "link": "palm-city-1",
      "points": [
       [
@@ -339,11 +289,30 @@
        0,
        64.3
       ]
-     ]
+     ],
+     "info": {
+      "title": "Town Centre",
+      "subtitle": "Retail, dining, services & apartments",
+      "description": "The heart of the community: a mall and souq, a medical centre, the town mosque and Al Metlaa Residences above the shops.",
+      "rows": [
+       {
+        "label": "Residences",
+        "value": "Studio – 3 BR apartments"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 545,000"
+       },
+       {
+        "label": "Handover",
+        "value": "Q2 2028"
+       }
+      ]
+     }
     },
     {
      "id": "plot-area-2",
-     "label": "Plot Area 2",
+     "label": "Lakeside · MT05",
      "link": "palm-city-2",
      "points": [
       [
@@ -446,11 +415,38 @@
        57.5,
        79.8
       ]
-     ]
+     ],
+     "info": {
+      "title": "Lakeside District",
+      "subtitle": "Cluster MT05",
+      "description": "Villas around the lake and its promenade, with a clubhouse, swimming club and a nursery in the neighbourhood.",
+      "rows": [
+       {
+        "label": "Villa plots",
+        "value": "174"
+       },
+       {
+        "label": "Villa types",
+        "value": "4, 5 & 6 BR"
+       },
+       {
+        "label": "Plot sizes",
+        "value": "800 – 1,022 m²"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 2.45M"
+       },
+       {
+        "label": "Handover",
+        "value": "Q4 2028"
+       }
+      ]
+     }
     },
     {
      "id": "plot-area-3",
-     "label": "Plot Area 3",
+     "label": "Garden Villas · MT07",
      "link": "palm-city-3",
      "points": [
       [
@@ -497,7 +493,34 @@
        0,
        89.3
       ]
-     ]
+     ],
+     "info": {
+      "title": "Garden District",
+      "subtitle": "Cluster MT07",
+      "description": "Large-plot villas on quiet tree-lined streets, next to the central park, sports field and a primary school.",
+      "rows": [
+       {
+        "label": "Villa plots",
+        "value": "205"
+       },
+       {
+        "label": "Villa types",
+        "value": "3, 4, 5 & 6 BR"
+       },
+       {
+        "label": "Plot sizes",
+        "value": "800 – 1,000 m²"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 3.60M"
+       },
+       {
+        "label": "Handover",
+        "value": "Q4 2028"
+       }
+      ]
+     }
     }
    ],
    "hotspotColor": "#ffffff",
@@ -506,75 +529,343 @@
     50,
     62
    ],
-   "hotspotRings": true
+   "hotspotRings": true,
+   "markers": [
+    {
+     "id": "clubhouse",
+     "label": "The Clubhouse",
+     "category": "community",
+     "point": [
+      50,
+      44
+     ],
+     "info": {
+      "title": "The Clubhouse",
+      "description": "Residents' club with a lagoon pool, gym, function rooms and a café overlooking the water.",
+      "rows": [
+       {
+        "label": "Opening",
+        "value": "With phase 1"
+       },
+       {
+        "label": "Membership",
+        "value": "Included for owners"
+       }
+      ],
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+    },
+    {
+     "id": "retail-centre",
+     "label": "Community Retail Centre",
+     "category": "retail",
+     "point": [
+      46.5,
+      53.5
+     ],
+     "info": {
+      "title": "Community Retail Centre",
+      "description": "Supermarket, pharmacy, cafés and everyday services at the top of the central boulevard.",
+      "rows": [
+       {
+        "label": "Walk",
+        "value": "5 – 10 min from most villas"
+       }
+      ],
+      "subtitle": "Retail & dining",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/shopping.svg"
+    },
+    {
+     "id": "mosque",
+     "label": "Community Mosque",
+     "category": "community",
+     "point": [
+      19,
+      49
+     ],
+     "info": {
+      "title": "Community Mosque",
+      "description": "A mosque for 1,200 worshippers with a separate prayer hall for women and an Eid prayer ground.",
+      "rows": [
+       {
+        "label": "Capacity",
+        "value": "1,200"
+       }
+      ],
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/mosque.svg"
+    },
+    {
+     "id": "clinic",
+     "label": "Family Clinic",
+     "category": "health",
+     "point": [
+      57,
+      56.5
+     ],
+     "info": {
+      "title": "Family Clinic",
+      "description": "General practice, paediatrics, dental and a 24-hour pharmacy.",
+      "rows": [
+       {
+        "label": "Hours",
+        "value": "8 am – 10 pm"
+       }
+      ],
+      "subtitle": "Health",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clinic.svg"
+    },
+    {
+     "id": "school",
+     "label": "Primary School",
+     "category": "education",
+     "point": [
+      64,
+      69
+     ],
+     "info": {
+      "title": "Primary School",
+      "description": "A primary school planned inside the community, alongside Brighton College Al Ain 10 minutes away.",
+      "rows": [
+       {
+        "label": "Status",
+        "value": "Planned"
+       },
+       {
+        "label": "Grades",
+        "value": "KG – Grade 6"
+       }
+      ],
+      "subtitle": "Education",
+      "tag": "Planned"
+     },
+     "icon": "/projects/al-metlaa/icons/school.svg"
+    },
+    {
+     "id": "lagoon-park",
+     "label": "Lagoon Park & Jogging Track",
+     "category": "leisure",
+     "point": [
+      80,
+      53
+     ],
+     "info": {
+      "title": "Lagoon Park & Jogging Track",
+      "description": "Shaded lawns, play areas and a 3 km jogging and cycling loop along the water.",
+      "rows": [
+       {
+        "label": "Track",
+        "value": "3 km loop"
+       }
+      ],
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/palm.svg"
+    },
+    {
+     "id": "sports",
+     "label": "Sports Courts",
+     "category": "leisure",
+     "point": [
+      88,
+      90
+     ],
+     "info": {
+      "title": "Sports Courts",
+      "description": "Padel, tennis and basketball courts with a five-a-side football pitch.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/sports.svg"
+    }
+   ]
   },
   {
    "id": "palm-city-1",
    "parent": "india-physical-map",
-   "title": "Palm City 1",
+   "title": "Town Centre",
    "image": "/projects/al-metlaa/palm-area-city-1.webp",
    "size": [
     3840,
     2552
    ],
    "hotspotStyle": "outline",
-   "hotspotColor": "#ffffff",
+   "hotspotColor": "#fbbf24",
    "showLabels": true,
    "hotspots": [
     {
-     "id": "zone-a",
-     "label": "Zone A",
-     "link": "city",
+     "id": "building-1",
+     "label": "Al Metlaa Residences",
+     "link": "building-1",
      "points": [
       [
-       69,
-       65
+       78.1,
+       23.7
       ],
       [
-       73,
-       63.5
+       78.9,
+       23.2
       ],
       [
-       78,
-       64.5
+       78.9,
+       19.9
       ],
       [
-       86,
-       65
+       84.5,
+       19.8
       ],
       [
-       87,
-       72
+       84.6,
+       23.3
       ],
       [
-       86,
-       84
+       85.3,
+       23.8
       ],
       [
-       80,
-       85.5
+       85.1,
+       50.5
       ],
       [
-       74,
-       83
-      ],
-      [
-       67,
-       79
-      ],
-      [
-       66.5,
-       72
+       77.0,
+       50.5
       ]
-     ]
+     ],
+     "info": {
+      "title": "Al Metlaa Residences",
+      "subtitle": "Apartments above the Town Centre",
+      "description": "Studios to 3-bedroom apartments with community views, residents' pool and gym, and direct access to the mall.",
+      "rows": [
+       {
+        "label": "Unit types",
+        "value": "Studio, 1, 2 & 3 BR"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 545,000"
+       },
+       {
+        "label": "Handover",
+        "value": "Q2 2028"
+       }
+      ]
+     }
     }
    ],
-   "hotspotRings": true
+   "markers": [
+    {
+     "id": "mall",
+     "label": "Town Centre Mall",
+     "category": "retail",
+     "point": [
+      62,
+      69
+     ],
+     "info": {
+      "title": "Town Centre Mall",
+      "description": "Anchor supermarket, fashion, a family entertainment centre and a cinema.",
+      "rows": [
+       {
+        "label": "Shops",
+        "value": "120+"
+       }
+      ],
+      "subtitle": "Retail & dining",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/shopping.svg"
+    },
+    {
+     "id": "souq",
+     "label": "Souq & Dining Quarter",
+     "category": "retail",
+     "point": [
+      75,
+      73
+     ],
+     "info": {
+      "title": "Souq & Dining Quarter",
+      "description": "Courtyard restaurants and cafés around a traditional souq.",
+      "subtitle": "Retail & dining",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/shopping.svg"
+    },
+    {
+     "id": "medical",
+     "label": "Al Metlaa Medical Centre",
+     "category": "health",
+     "point": [
+      52,
+      56
+     ],
+     "info": {
+      "title": "Al Metlaa Medical Centre",
+      "description": "Specialist outpatient clinics, diagnostics and urgent care.",
+      "rows": [
+       {
+        "label": "Hours",
+        "value": "24 / 7 urgent care"
+       }
+      ],
+      "subtitle": "Health",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clinic.svg"
+    },
+    {
+     "id": "town-mosque",
+     "label": "Town Mosque",
+     "category": "community",
+     "point": [
+      30,
+      51
+     ],
+     "info": {
+      "title": "Town Mosque",
+      "description": "The main Friday mosque of the community.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/mosque.svg"
+    },
+    {
+     "id": "transit",
+     "label": "Bus Interchange",
+     "category": "transport",
+     "point": [
+      36,
+      70
+     ],
+     "info": {
+      "title": "Bus Interchange",
+      "description": "Public bus links to Al Ain city centre, UAE University and the airport.",
+      "rows": [
+       {
+        "label": "To city centre",
+        "value": "15 min"
+       }
+      ],
+      "subtitle": "Transport",
+      "tag": "Phase 1"
+     },
+     "icon": "/projects/al-metlaa/icons/bus.svg"
+    }
+   ]
   },
   {
    "id": "palm-city-2",
    "parent": "india-physical-map",
-   "title": "Palm City 2",
+   "title": "Lakeside District",
    "image": "/projects/al-metlaa/palm-area-city-2.webp",
    "size": [
     3221,
@@ -586,7 +877,7 @@
    "hotspots": [
     {
      "id": "zone-c",
-     "label": "Zone C",
+     "label": "Cluster MT05",
      "link": "city-3",
      "points": [
       [
@@ -657,19 +948,150 @@
        0.8,
        81
       ]
-     ]
+     ],
+     "info": {
+      "title": "Cluster MT05 · Lakeside Villas",
+      "subtitle": "Cluster MT05",
+      "description": "Villas around the lake and its promenade, with a clubhouse, swimming club and a nursery in the neighbourhood.",
+      "rows": [
+       {
+        "label": "Villa plots",
+        "value": "174"
+       },
+       {
+        "label": "Villa types",
+        "value": "4, 5 & 6 BR"
+       },
+       {
+        "label": "Plot sizes",
+        "value": "800 – 1,022 m²"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 2.45M"
+       },
+       {
+        "label": "Handover",
+        "value": "Q4 2028"
+       }
+      ]
+     }
     }
    ],
    "focus": [
     40,
     72
    ],
-   "hotspotRings": true
+   "hotspotRings": true,
+   "markers": [
+    {
+     "id": "promenade",
+     "label": "Lakeside Promenade",
+     "category": "leisure",
+     "point": [
+      62,
+      66
+     ],
+     "info": {
+      "title": "Lakeside Promenade",
+      "description": "A shaded waterfront walk with cafés, seating and evening lighting.",
+      "rows": [
+       {
+        "label": "Length",
+        "value": "1.8 km"
+       }
+      ],
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/palm.svg"
+    },
+    {
+     "id": "lawn",
+     "label": "Central Lawn",
+     "category": "leisure",
+     "point": [
+      80,
+      80
+     ],
+     "info": {
+      "title": "Central Lawn",
+      "description": "Open lawns for picnics, community events and Eid gatherings.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/park.svg"
+    },
+    {
+     "id": "lake-club",
+     "label": "Lakeside Clubhouse",
+     "category": "community",
+     "point": [
+      46,
+      58
+     ],
+     "info": {
+      "title": "Lakeside Clubhouse",
+      "description": "Residents' clubhouse with a gym, majlis and kids' club.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+    },
+    {
+     "id": "swim",
+     "label": "Swimming Club",
+     "category": "leisure",
+     "point": [
+      29,
+      56
+     ],
+     "info": {
+      "title": "Swimming Club",
+      "description": "Family and lap pools with a separate ladies' pool.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/pool.svg"
+    },
+    {
+     "id": "fountain",
+     "label": "Fountain Plaza",
+     "category": "leisure",
+     "point": [
+      52,
+      90
+     ],
+     "info": {
+      "title": "Fountain Plaza",
+      "description": "An evening meeting point with a musical fountain.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/fountain.svg"
+    },
+    {
+     "id": "lake-mosque",
+     "label": "Neighbourhood Mosque",
+     "category": "community",
+     "point": [
+      38,
+      25
+     ],
+     "info": {
+      "title": "Neighbourhood Mosque",
+      "description": "Daily prayers within a 5-minute walk.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/mosque.svg"
+    }
+   ]
   },
   {
    "id": "palm-city-3",
    "parent": "india-physical-map",
-   "title": "Palm City 3",
+   "title": "Garden District",
    "image": "/projects/al-metlaa/palm-area-city-3.webp",
    "size": [
     3840,
@@ -681,7 +1103,7 @@
    "hotspots": [
     {
      "id": "zone-d",
-     "label": "Zone D",
+     "label": "Cluster MT07",
      "link": "city-4",
      "points": [
       [
@@ -720,7 +1142,34 @@
        62,
        80
       ]
-     ]
+     ],
+     "info": {
+      "title": "Cluster MT07 · Garden Villas",
+      "subtitle": "Cluster MT07",
+      "description": "Large-plot villas on quiet tree-lined streets, next to the central park, sports field and a primary school.",
+      "rows": [
+       {
+        "label": "Villa plots",
+        "value": "205"
+       },
+       {
+        "label": "Villa types",
+        "value": "3, 4, 5 & 6 BR"
+       },
+       {
+        "label": "Plot sizes",
+        "value": "800 – 1,000 m²"
+       },
+       {
+        "label": "Starting price",
+        "value": "AED 3.60M"
+       },
+       {
+        "label": "Handover",
+        "value": "Q4 2028"
+       }
+      ]
+     }
     }
    ],
    "focus": [
@@ -2147,1053 +2596,274 @@
   {
    "id": "city-4",
    "parent": "ncr",
-   "title": "CITY4",
-   "image": "/projects/al-metlaa/city-4.webp",
+   "title": "Cluster MT07 · Garden Villas",
+   "image": "/projects/al-metlaa/city-4-town.webp",
    "size": [
-    4000,
-    3000
+    5280,
+    3956
+   ],
+   "focus": [
+    66,
+    74
    ],
    "hotspotStyle": "fill",
    "hotspots": [
     {
-     "id": "c2-A-001",
-     "label": "A-001",
+     "id": "MT07-V6-020",
+     "label": "MT07-V6-020",
+     "link": "villa-type3",
      "points": [
       [
-       31.95,
-       57.57
+       65.8,
+       59.6
       ],
       [
-       32.79,
-       60.3
+       69.7,
+       59.1
       ],
       [
-       34.74,
-       58.93
+       70.2,
+       61.5
       ],
       [
-       34,
-       56.33
-      ]
-     ],
-     "categories": {
-      "status": "booked",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 920,
-      "gfa": 610.4
-     }
-    },
-    {
-     "id": "c2-A-002",
-     "label": "c2-A-002",
-     "points": [
-      [
-       32.79,
-       60.3
+       70.2,
+       63.3
       ],
       [
-       33.81,
-       64.27
-      ],
-      [
-       36.23,
-       62.41
-      ],
-      [
-       34.74,
-       58.93
-      ]
-     ],
-     "categories": {
-      "status": "blocked",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1040,
-      "gfa": 721.7
-     }
-    },
-    {
-     "id": "c2-A-003",
-     "label": "c2-A-003",
-     "points": [
-      [
-       33.81,
-       64.27
-      ],
-      [
-       35.11,
-       66.63
-      ],
-      [
-       37.16,
-       65.26
-      ],
-      [
-       36.23,
-       62.41
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 870,
-      "gfa": 552.5
-     }
-    },
-    {
-     "id": "c2-A-004",
-     "label": "c2-A-004",
-     "points": [
-      [
-       35.11,
-       66.63
-      ],
-      [
-       36.23,
-       70.72
-      ],
-      [
-       38.65,
-       68.98
-      ],
-      [
-       37.16,
-       65.26
+       65.9,
+       63.4
       ]
      ],
      "categories": {
       "status": "available",
       "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1280,
-      "gfa": 782.2
-     }
-    },
-    {
-     "id": "c2-A-005",
-     "label": "c2-A-005",
-     "points": [
-      [
-       36.23,
-       70.72
-      ],
-      [
-       37.16,
-       74.19
-      ],
-      [
-       39.95,
-       72.08
-      ],
-      [
-       38.65,
-       68.98
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 780,
-      "gfa": 474.1
-     }
-    },
-    {
-     "id": "c2-A-006",
-     "label": "c2-A-006",
-     "points": [
-      [
-       34,
-       56.33
-      ],
-      [
-       36.51,
-       54.59
-      ],
-      [
-       37.62,
-       57.57
-      ],
-      [
-       34.74,
-       58.93
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 930,
-      "gfa": 600.5
-     }
-    },
-    {
-     "id": "c2-A-007",
-     "label": "c2-A-007",
-     "points": [
-      [
-       34.74,
-       58.93
-      ],
-      [
-       36.23,
-       62.41
-      ],
-      [
-       38.65,
-       61.04
-      ],
-      [
-       37.62,
-       57.57
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1280,
-      "gfa": 882
-     }
-    },
-    {
-     "id": "c2-A-008",
-     "label": "c2-A-008",
-     "points": [
-      [
-       36.23,
-       62.41
-      ],
-      [
-       37.16,
-       65.26
-      ],
-      [
-       40.04,
-       63.9
-      ],
-      [
-       38.65,
-       61.04
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1160,
-      "gfa": 697.2
-     }
-    },
-    {
-     "id": "c2-A-009",
-     "label": "c2-A-009",
-     "points": [
-      [
-       37.16,
-       65.26
-      ],
-      [
-       38.65,
-       68.98
-      ],
-      [
-       41.25,
-       67.25
-      ],
-      [
-       40.04,
-       63.9
-      ]
-     ],
-     "categories": {
-      "status": "booked",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 720,
-      "gfa": 448.7
-     }
-    },
-    {
-     "id": "c2-A-010",
-     "label": "c2-A-010",
-     "points": [
-      [
-       38.65,
-       68.98
-      ],
-      [
-       39.95,
-       72.08
-      ],
-      [
-       42,
-       70.35
-      ],
-      [
-       41.25,
-       67.25
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 950,
-      "gfa": 653.8
-     }
-    },
-    {
-     "id": "c2-A-011",
-     "label": "c2-A-011",
-     "points": [
-      [
-       38.28,
-       55.46
-      ],
-      [
-       39.39,
-       59.31
-      ],
-      [
-       42.65,
-       57.82
-      ],
-      [
-       41.07,
-       53.6
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1120,
-      "gfa": 726.8
-     }
-    },
-    {
-     "id": "c2-A-012",
-     "label": "c2-A-012",
-     "points": [
-      [
-       39.39,
-       59.31
-      ],
-      [
-       41.25,
-       64.52
-      ],
-      [
-       43.95,
-       62.53
-      ],
-      [
-       42.65,
-       57.82
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1080,
-      "gfa": 650.3
-     }
-    },
-    {
-     "id": "c2-A-013",
-     "label": "c2-A-013",
-     "points": [
-      [
-       41.25,
-       64.52
-      ],
-      [
-       43.02,
-       69.11
-      ],
-      [
-       45.53,
-       67.25
-      ],
-      [
-       43.95,
-       62.53
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1210,
-      "gfa": 808.2
-     }
-    },
-    {
-     "id": "c2-A-014",
-     "label": "c2-A-014",
-     "points": [
-      [
-       42.65,
-       57.82
-      ],
-      [
-       44.7,
-       56.45
-      ],
-      [
-       46,
-       59.8
-      ],
-      [
-       43.67,
-       61.04
-      ]
-     ],
-     "categories": {
-      "status": "blocked",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 710,
-      "gfa": 429.7
-     }
-    },
-    {
-     "id": "c2-A-015",
-     "label": "c2-A-015",
-     "points": [
-      [
-       44.51,
-       63.77
-      ],
-      [
-       46.65,
-       62.53
-      ],
-      [
-       47.86,
-       65.76
-      ],
-      [
-       45.53,
-       67.25
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-5br"
      },
      "values": {
       "area": 1000,
-      "gfa": 603.3
-     }
-    },
-    {
-     "id": "c2-A-016",
-     "label": "c2-A-016",
-     "points": [
-      [
-       44.7,
-       52.23
-      ],
-      [
-       45.35,
-       54.84
-      ],
-      [
-       48.14,
-       53.6
-      ],
-      [
-       46.93,
-       50.62
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-3br"
+      "gfa": 685.4,
+      "price": 3720000
      },
-     "values": {
-      "area": 740,
-      "gfa": 510.1
-     }
-    },
-    {
-     "id": "c2-A-017",
-     "label": "c2-A-017",
-     "points": [
-      [
-       45.35,
-       54.84
-      ],
-      [
-       46.65,
-       58.68
-      ],
-      [
-       49.16,
-       57.2
-      ],
-      [
-       48.14,
-       53.6
+     "info": {
+      "title": "MT07-V6-020",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
       ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1300,
-      "gfa": 904.1
      }
     },
     {
-     "id": "c2-A-018",
-     "label": "c2-A-018",
+     "id": "MT07-V6-021",
+     "label": "MT07-V6-021",
+     "link": "villa-type3",
      "points": [
       [
-       46.65,
-       58.68
+       66.0,
+       66.3
       ],
       [
-       47.49,
-       61.91
+       69.6,
+       66.3
       ],
       [
-       50.28,
-       60.55
+       69.7,
+       70.6
       ],
       [
-       49.16,
-       57.2
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 750,
-      "gfa": 516.2
-     }
-    },
-    {
-     "id": "c2-A-019",
-     "label": "c2-A-019",
-     "points": [
-      [
-       47.49,
-       61.91
-      ],
-      [
-       48.88,
-       65.76
-      ],
-      [
-       51.67,
-       64.02
-      ],
-      [
-       50.28,
-       60.55
-      ]
-     ],
-     "categories": {
-      "status": "blocked",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 930,
-      "gfa": 610
-     }
-    },
-    {
-     "id": "c2-A-020",
-     "label": "c2-A-020",
-     "points": [
-      [
-       55.96,
-       29.28
-      ],
-      [
-       55.49,
-       32.13
-      ],
-      [
-       58.37,
-       32.51
-      ],
-      [
-       58.75,
-       29.9
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 970,
-      "gfa": 652.3
-     }
-    },
-    {
-     "id": "c2-A-021",
-     "label": "c2-A-021",
-     "points": [
-      [
-       55.49,
-       32.13
-      ],
-      [
-       54.93,
-       35.98
-      ],
-      [
-       58.1,
-       36.35
-      ],
-      [
-       58.37,
-       32.51
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 950,
-      "gfa": 664.4
-     }
-    },
-    {
-     "id": "c2-A-022",
-     "label": "c2-A-022",
-     "points": [
-      [
-       54.93,
-       35.98
-      ],
-      [
-       54.47,
-       39.83
-      ],
-      [
-       57.82,
-       40.32
-      ],
-      [
-       58.1,
-       36.35
-      ]
-     ],
-     "categories": {
-      "status": "booked",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1140,
-      "gfa": 757.6
-     }
-    },
-    {
-     "id": "c2-A-023",
-     "label": "c2-A-023",
-     "points": [
-      [
-       58.75,
-       29.9
-      ],
-      [
-       58.37,
-       32.51
-      ],
-      [
-       61.07,
-       33.25
-      ],
-      [
-       61.54,
-       30.4
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1050,
-      "gfa": 729.3
-     }
-    },
-    {
-     "id": "c2-A-024",
-     "label": "c2-A-024",
-     "points": [
-      [
-       58.37,
-       32.51
-      ],
-      [
-       58.1,
-       36.35
-      ],
-      [
-       60.61,
-       36.85
-      ],
-      [
-       61.07,
-       33.25
-      ]
-     ],
-     "categories": {
-      "status": "booked",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 780,
-      "gfa": 519.7
-     }
-    },
-    {
-     "id": "c2-A-025",
-     "label": "c2-A-025",
-     "points": [
-      [
-       58.1,
-       36.35
-      ],
-      [
-       57.82,
-       40.32
-      ],
-      [
-       61.17,
-       40.82
-      ],
-      [
-       60.61,
-       36.85
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1050,
-      "gfa": 668.1
-     }
-    },
-    {
-     "id": "c2-A-026",
-     "label": "c2-A-026",
-     "points": [
-      [
-       54.47,
-       39.83
-      ],
-      [
-       50.84,
-       40.45
-      ],
-      [
-       51.12,
-       44.54
-      ],
-      [
-       55.3,
-       44.42
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 860,
-      "gfa": 533.4
-     }
-    },
-    {
-     "id": "c2-A-027",
-     "label": "c2-A-027",
-     "points": [
-      [
-       57.82,
-       40.32
-      ],
-      [
-       57.63,
-       44.04
-      ],
-      [
-       61.35,
-       44.17
-      ],
-      [
-       61.17,
-       40.82
+       66.0,
+       70.6
       ]
      ],
      "categories": {
       "status": "sold",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 730,
-      "gfa": 469.3
-     }
-    },
-    {
-     "id": "c2-A-028",
-     "label": "c2-A-028",
-     "points": [
-      [
-       64.52,
-       22.83
-      ],
-      [
-       63.68,
-       25.56
-      ],
-      [
-       66.94,
-       27.05
-      ],
-      [
-       67.68,
-       24.69
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
       "typology": "villa-6br"
      },
      "values": {
-      "area": 1280,
-      "gfa": 884.5
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3745000
+     },
+     "info": {
+      "title": "MT07-V6-021",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c2-A-029",
-     "label": "c2-A-029",
+     "id": "MT07-V6-102",
+     "label": "MT07-V6-102",
+     "link": "villa-type3",
      "points": [
       [
-       63.68,
-       25.56
+       66.0,
+       71.2
       ],
       [
-       62.56,
-       28.29
+       67.9,
+       70.8
       ],
       [
-       66.1,
-       29.53
+       70.4,
+       72.4
       ],
       [
-       66.94,
-       27.05
+       70.5,
+       76.0
+      ],
+      [
+       66.0,
+       76.0
       ]
      ],
      "categories": {
-      "status": "unassigned",
-      "typology": "villa-3br"
+      "status": "booked",
+      "typology": "villa-6br"
      },
      "values": {
-      "area": 750,
-      "gfa": 495.1
-     }
-    },
-    {
-     "id": "c2-A-030",
-     "label": "c2-A-030",
-     "points": [
-      [
-       62.56,
-       28.29
-      ],
-      [
-       61.54,
-       30.4
-      ],
-      [
-       65.54,
-       31.64
-      ],
-      [
-       66.1,
-       29.53
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3770000
+     },
+     "info": {
+      "title": "MT07-V6-102",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
       ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 630,
-      "gfa": 383.1
      }
     },
     {
-     "id": "c2-A-031",
-     "label": "c2-A-031",
+     "id": "MT07-V6-022",
+     "label": "MT07-V6-022",
+     "link": "villa-type3",
      "points": [
       [
-       65.73,
-       62.53
+       66.0,
+       76.6
       ],
       [
-       68.89,
-       66
+       68.2,
+       76.2
       ],
       [
-       70.01,
-       64.14
+       70.0,
+       78.3
       ],
       [
-       67.4,
-       60.67
-      ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 720,
-      "gfa": 500.1
-     }
-    },
-    {
-     "id": "c2-A-032",
-     "label": "c2-A-032",
-     "points": [
-      [
-       68.89,
-       66
+       70.0,
+       82.0
       ],
       [
-       70.56,
-       67.87
-      ],
-      [
-       71.87,
-       66.25
-      ],
-      [
-       70.01,
-       64.14
-      ]
-     ],
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 730,
-      "gfa": 455.8
-     }
-    },
-    {
-     "id": "c2-A-033",
-     "label": "c2-A-033",
-     "points": [
-      [
-       64.33,
-       65.26
-      ],
-      [
-       65.54,
-       66.63
-      ],
-      [
-       66.75,
-       65.01
-      ],
-      [
-       65.73,
-       62.53
+       66.0,
+       82.3
       ]
      ],
      "categories": {
       "status": "available",
-      "typology": "villa-4br"
+      "typology": "villa-6br"
      },
      "values": {
-      "area": 880,
-      "gfa": 596.1
-     }
-    },
-    {
-     "id": "c2-A-034",
-     "label": "c2-A-034",
-     "points": [
-      [
-       65.54,
-       66.63
-      ],
-      [
-       66.75,
-       68.61
-      ],
-      [
-       68.89,
-       66
-      ],
-      [
-       66.75,
-       65.01
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3720000
+     },
+     "info": {
+      "title": "MT07-V6-022",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
       ]
-     ],
-     "categories": {
-      "status": "available",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 650,
-      "gfa": 442.5
      }
     },
     {
-     "id": "c2-A-035",
-     "label": "c2-A-035",
+     "id": "MT07-V6-023",
+     "label": "MT07-V6-023",
+     "link": "villa-type3",
      "points": [
       [
-       66.75,
-       68.61
+       66.9,
+       86.8
       ],
       [
-       68.42,
-       71.59
+       68.0,
+       86.0
       ],
       [
-       69.35,
-       69.6
+       71.7,
+       94.6
       ],
       [
-       67.49,
-       67.12
+       71.9,
+       96.7
+      ],
+      [
+       68.8,
+       96.8
+      ],
+      [
+       67.0,
+       90.0
       ]
      ],
      "categories": {
@@ -3201,8 +2871,267 @@
       "typology": "villa-6br"
      },
      "values": {
-      "area": 1200,
-      "gfa": 734.7
+      "area": 999.99,
+      "gfa": 685.4,
+      "price": 3745000
+     },
+     "info": {
+      "title": "MT07-V6-023",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT07-V6-026",
+     "label": "MT07-V6-026",
+     "link": "villa-type3",
+     "points": [
+      [
+       75.8,
+       59.6
+      ],
+      [
+       79.0,
+       59.6
+      ],
+      [
+       79.4,
+       61.0
+      ],
+      [
+       79.4,
+       62.9
+      ],
+      [
+       75.8,
+       62.9
+      ]
+     ],
+     "categories": {
+      "status": "available",
+      "typology": "villa-6br"
+     },
+     "values": {
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3770000
+     },
+     "info": {
+      "title": "MT07-V6-026",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT07-V6-027",
+     "label": "MT07-V6-027",
+     "link": "villa-type3",
+     "points": [
+      [
+       79.6,
+       57.3
+      ],
+      [
+       81.3,
+       56.4
+      ],
+      [
+       84.8,
+       58.4
+      ],
+      [
+       84.8,
+       62.2
+      ],
+      [
+       80.5,
+       62.4
+      ],
+      [
+       79.6,
+       60.0
+      ]
+     ],
+     "categories": {
+      "status": "booked",
+      "typology": "villa-6br"
+     },
+     "values": {
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3720000
+     },
+     "info": {
+      "title": "MT07-V6-027",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT07-V6-028",
+     "label": "MT07-V6-028",
+     "link": "villa-type3",
+     "points": [
+      [
+       85.8,
+       57.8
+      ],
+      [
+       88.4,
+       57.0
+      ],
+      [
+       91.0,
+       58.8
+      ],
+      [
+       91.0,
+       61.9
+      ],
+      [
+       86.4,
+       62.1
+      ],
+      [
+       85.8,
+       60.0
+      ]
+     ],
+     "categories": {
+      "status": "available",
+      "typology": "villa-6br"
+     },
+     "values": {
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3745000
+     },
+     "info": {
+      "title": "MT07-V6-028",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT07-V6-031",
+     "label": "MT07-V6-031",
+     "link": "villa-type3",
+     "points": [
+      [
+       91.2,
+       59.0
+      ],
+      [
+       94.8,
+       59.0
+      ],
+      [
+       94.8,
+       61.8
+      ],
+      [
+       91.4,
+       61.8
+      ]
+     ],
+     "categories": {
+      "status": "sold",
+      "typology": "villa-6br"
+     },
+     "values": {
+      "area": 1000,
+      "gfa": 685.4,
+      "price": 3770000
+     },
+     "info": {
+      "title": "MT07-V6-031",
+      "subtitle": "Villa 6BR · Façade Type 3 · Cluster MT07",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "6"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "70 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     }
    ],
@@ -3213,347 +3142,471 @@
      "typology"
     ],
     "ranges": [
-     "area",
-     "gfa"
+     "price"
     ],
     "search": true
-   }
+   },
+   "markers": [
+    {
+     "id": "sports-complex",
+     "label": "Sports Complex",
+     "category": "leisure",
+     "point": [
+      41,
+      28
+     ],
+     "info": {
+      "title": "Sports Complex",
+      "description": "Indoor sports hall, gym and swimming pool.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/sports.svg"
+    },
+    {
+     "id": "mt07-school",
+     "label": "Primary School",
+     "category": "education",
+     "point": [
+      69,
+      33
+     ],
+     "info": {
+      "title": "Primary School",
+      "description": "A primary school a short walk from every villa in the cluster.",
+      "rows": [
+       {
+        "label": "Grades",
+        "value": "KG – Grade 6"
+       }
+      ],
+      "subtitle": "Education",
+      "tag": "Planned"
+     },
+     "icon": "/projects/al-metlaa/icons/school.svg"
+    },
+    {
+     "id": "central-park",
+     "label": "Central Park & Sports Field",
+     "category": "leisure",
+     "point": [
+      87,
+      29
+     ],
+     "info": {
+      "title": "Central Park & Sports Field",
+      "description": "Football field, running track, playgrounds and shaded seating.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/park.svg"
+    },
+    {
+     "id": "n-mall",
+     "label": "Neighbourhood Mall",
+     "category": "retail",
+     "point": [
+      17,
+      44
+     ],
+     "info": {
+      "title": "Neighbourhood Mall",
+      "description": "Supermarket, pharmacy, bank and cafés.",
+      "subtitle": "Retail & dining",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/shopping.svg"
+    },
+    {
+     "id": "town-square",
+     "label": "Town Square & Mosque",
+     "category": "community",
+     "point": [
+      27,
+      52
+     ],
+     "info": {
+      "title": "Town Square & Mosque",
+      "description": "The neighbourhood square with a mosque and weekend market.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/mosque.svg"
+    },
+    {
+     "id": "mt07-clinic",
+     "label": "Family Clinic",
+     "category": "health",
+     "point": [
+      19,
+      57
+     ],
+     "info": {
+      "title": "Family Clinic",
+      "description": "General practice and paediatrics.",
+      "subtitle": "Health",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clinic.svg"
+    },
+    {
+     "id": "lake-park",
+     "label": "Lake Park",
+     "category": "leisure",
+     "point": [
+      42,
+      10
+     ],
+     "info": {
+      "title": "Lake Park",
+      "description": "Wetland park and birdwatching trail by the lake.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/lake.svg"
+    }
+   ]
+  },
+  {
+   "id": "villa-type3",
+   "parent": "city-4",
+   "title": "6-Bedroom Villa",
+   "image": "/projects/al-metlaa/villa/villa-photo.webp",
+   "size": [
+    1920,
+    1080
+   ],
+   "focus": [
+    50,
+    62
+   ],
+   "hotspotStyle": "invisible",
+   "details": {
+    "title": "MT07-V6-102",
+    "subtitle": [
+     "Villa 6BR",
+     "Façade Type 3"
+    ],
+    "status": "booked",
+    "image": "/projects/al-metlaa/villa/villa-photo.webp",
+    "stats": [
+     {
+      "label": "Bedrooms",
+      "value": 6
+     },
+     {
+      "label": "Plot area",
+      "value": 1000,
+      "unit": "m²"
+     },
+     {
+      "label": "GFA",
+      "value": 685.4,
+      "unit": "m²"
+     },
+     {
+      "label": "Parking",
+      "value": 2
+     },
+     {
+      "label": "Price",
+      "value": 3770000,
+      "unit": "AED"
+     }
+    ],
+    "specs": [
+     {
+      "label": "Unit",
+      "value": "Villa 102"
+     },
+     {
+      "label": "Plot ID",
+      "value": "MT07-V6-102"
+     },
+     {
+      "label": "Unit type",
+      "value": "Standalone villa"
+     },
+     {
+      "label": "Typology",
+      "value": "Villa 6BR"
+     },
+     {
+      "label": "Façade",
+      "value": "Type 3"
+     },
+     {
+      "label": "Status",
+      "value": "Booked"
+     },
+     {
+      "label": "Finish",
+      "value": "Fully finished"
+     },
+     {
+      "label": "Allowed expansion",
+      "value": "70 m²"
+     }
+    ],
+    "location": [
+     {
+      "label": "City",
+      "value": "Al Ain City"
+     },
+     {
+      "label": "Zone",
+      "value": "Al Nabbagh"
+     },
+     {
+      "label": "Sector",
+      "value": "Al Nabbagh2"
+     },
+     {
+      "label": "Cluster",
+      "value": "MT07"
+     }
+    ],
+    "plan": "/projects/al-metlaa/plans/villa-layout-6bed.webp",
+    "planScene": "villa-type3-plan",
+    "cutsheet": "/projects/al-metlaa/villa/cutsheet-mt07-v6-102.pdf",
+    "interior": [
+     "/projects/al-metlaa/villa/interior/living-1.webp",
+     "/projects/al-metlaa/villa/interior/kitchen-1.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-1.webp",
+     "/projects/al-metlaa/villa/interior/living-2.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-2.webp",
+     "/projects/al-metlaa/villa/interior/kitchen-2.webp",
+     "/projects/al-metlaa/villa/interior/living-3.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-3.webp"
+    ],
+    "gallery": [
+     "/projects/al-metlaa/villa/villa-photo.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type3.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type1.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type2.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+    ],
+    "demo": true
+   },
+   "hotspots": [
+    {
+     "id": "villa",
+     "label": "View floor plan",
+     "link": "villa-type3-plan",
+     "points": [
+      [
+       7.6,
+       51
+      ],
+      [
+       10.2,
+       47.8
+      ],
+      [
+       44.7,
+       51.2
+      ],
+      [
+       75.5,
+       44.8
+      ],
+      [
+       92.2,
+       49.7
+      ],
+      [
+       92.2,
+       71.8
+      ],
+      [
+       75.5,
+       79.8
+      ],
+      [
+       75.3,
+       76.5
+      ],
+      [
+       45,
+       73.5
+      ],
+      [
+       14.8,
+       75.6
+      ],
+      [
+       10.4,
+       76.7
+      ],
+      [
+       7.6,
+       74.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "villa-type3-plan",
+   "parent": "villa-type3",
+   "title": "Floor plan · 6-bedroom villa",
+   "image": "/projects/al-metlaa/plans/villa-layout-6bed.webp",
+   "size": [
+    3780,
+    2835
+   ],
+   "focus": [
+    49,
+    45
+   ],
+   "hotspotStyle": "outline",
+   "showLabels": true,
+   "hotspots": [
+    {
+     "id": "ground-floor",
+     "label": "Ground Floor",
+     "points": [
+      [
+       5.3,
+       15.6
+      ],
+      [
+       48.2,
+       15.6
+      ],
+      [
+       48.2,
+       74.2
+      ],
+      [
+       5.3,
+       74.2
+      ]
+     ],
+     "info": {
+      "title": "Ground Floor",
+      "subtitle": "Villa 6BR · Façade Type 3",
+      "description": "Guest bedroom with bathroom and dressing, female majlis, living and dining rooms, kitchen, pantry, laundry, maid's room, male majlis with its own entry, driver's room, water tank room, a two-car garage and the central courtyard garden."
+     }
+    },
+    {
+     "id": "first-floor",
+     "label": "First Floor",
+     "points": [
+      [
+       50.4,
+       15.6
+      ],
+      [
+       92.1,
+       15.6
+      ],
+      [
+       92.1,
+       74.2
+      ],
+      [
+       50.4,
+       74.2
+      ]
+     ],
+     "info": {
+      "title": "First Floor",
+      "subtitle": "Villa 6BR · Façade Type 3",
+      "description": "Master bedroom with bathroom, dressing and balcony, and bedrooms 2 to 5, each with its own bathroom and dressing; lift and stairs."
+     }
+    }
+   ],
+   "fit": "contain"
   },
   {
    "id": "city-3",
    "parent": "ncr",
-   "title": "CITY3",
-   "image": "/projects/al-metlaa/city-3.webp",
+   "title": "Cluster MT05 · Lakeside Villas",
+   "image": "/projects/al-metlaa/city-3-lake.webp",
    "size": [
-    3968,
-    2976
+    5272,
+    3948
+   ],
+   "focus": [
+    45,
+    82
    ],
    "hotspotStyle": "fill",
    "hotspots": [
     {
-     "id": "c3-A-001",
-     "label": "c3-A-001",
+     "id": "MT05-V4-067",
+     "label": "MT05-V4-067",
      "points": [
       [
-       4.5,
-       43.18
+       47.8,
+       67.9
       ],
       [
-       9.52,
-       33.13
+       51.3,
+       67.8
       ],
       [
-       19.01,
-       41.32
+       51.5,
+       70.1
       ],
       [
-       18.27,
-       43.05
-      ],
-      [
-       18.27,
-       43.05
-      ],
-      [
-       19.11,
-       43.67
-      ],
-      [
-       15.57,
-       50.99
-      ],
-      [
-       14.64,
-       50.25
-      ],
-      [
-       14.64,
-       50.25
-      ],
-      [
-       13.99,
-       51.24
+       48.4,
+       70.4
       ]
      ],
      "link": "villa-1",
      "categories": {
       "status": "sold",
-      "typology": "villa-3br"
-     },
-     "values": {
-      "area": 780,
-      "gfa": 490.6
-     }
-    },
-    {
-     "id": "c3-A-002",
-     "label": "c3-A-002",
-     "points": [
-      [
-       17.9,
-       51.24
-      ],
-      [
-       19.01,
-       47.39
-      ],
-      [
-       21.62,
-       43.8
-      ],
-      [
-       30.27,
-       51.49
-      ],
-      [
-       26.27,
-       59.31
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "booked",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 970,
-      "gfa": 654.9
-     }
-    },
-    {
-     "id": "c3-A-003",
-     "label": "c3-A-003",
-     "points": [
-      [
-       28.04,
-       62.53
-      ],
-      [
-       32.6,
-       52.85
-      ],
-      [
-       34.09,
-       54.09
-      ],
-      [
-       35.48,
-       55.09
-      ],
-      [
-       41.16,
-       60.3
-      ],
-      [
-       38.18,
-       66.75
-      ],
-      [
-       32.97,
-       77.17
-      ],
-      [
-       28.6,
-       74.69
-      ],
-      [
-       31.85,
-       67.74
-      ],
-      [
-       33.25,
-       64.52
-      ],
-      [
-       33.25,
-       64.52
-      ],
-      [
-       32.41,
-       63.52
-      ],
-      [
-       31.58,
-       65.76
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "available",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1030,
-      "gfa": 702.1
-     }
-    },
-    {
-     "id": "c3-A-004",
-     "label": "c3-A-004",
-     "points": [
-      [
-       39.95,
-       69.85
-      ],
-      [
-       44.23,
-       61.41
-      ],
-      [
-       52.51,
-       68.98
-      ],
-      [
-       48.51,
-       77.3
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "booked",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1040,
-      "gfa": 629.6
-     }
-    },
-    {
-     "id": "c3-A-005",
-     "label": "c3-A-005",
-     "points": [
-      [
-       51.21,
-       78.78
-      ],
-      [
-       54.47,
-       71.22
-      ],
-      [
-       63.59,
-       78.41
-      ],
-      [
-       59.96,
-       86.97
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-6br"
-     },
-     "values": {
-      "area": 1260,
-      "gfa": 771.5
-     }
-    },
-    {
-     "id": "c3-A-006",
-     "label": "c3-A-006",
-     "points": [
-      [
-       61.72,
-       88.83
-      ],
-      [
-       65.35,
-       80.65
-      ],
-      [
-       73.54,
-       87.72
-      ],
-      [
-       69.08,
-       99.5
-      ],
-      [
-       64.42,
-       96.03
-      ],
-      [
-       65.63,
-       92.43
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "unassigned",
-      "typology": "villa-5br"
-     },
-     "values": {
-      "area": 1030,
-      "gfa": 677.5
-     }
-    },
-    {
-     "id": "c3-A-007",
-     "label": "c3-A-007",
-     "points": [
-      [
-       29.25,
-       13.4
-      ],
-      [
-       31.39,
-       7.69
-      ],
-      [
-       35.2,
-       3.85
-      ],
-      [
-       42.74,
-       11.79
-      ],
-      [
-       39.67,
-       15.51
-      ],
-      [
-       36.88,
-       21.71
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "available",
       "typology": "villa-4br"
      },
      "values": {
-      "area": 820,
-      "gfa": 560.6
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2545000
+     },
+     "info": {
+      "title": "MT05-V4-067",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c3-A-008",
-     "label": "c3-A-008",
+     "id": "MT05-V4-076",
+     "label": "MT05-V4-076",
      "points": [
       [
-       40.6,
-       25.31
+       32.2,
+       68.6
       ],
       [
-       42.09,
-       20.97
+       35.3,
+       68.3
       ],
       [
-       43.86,
-       18.11
+       35.3,
+       71.4
       ],
       [
-       52.05,
-       24.44
-      ],
-      [
-       50.09,
-       27.79
-      ],
-      [
-       48.42,
-       32.01
+       32.4,
+       71.9
       ]
      ],
      "link": "villa-1",
@@ -3562,127 +3615,110 @@
       "typology": "villa-4br"
      },
      "values": {
-      "area": 840,
-      "gfa": 528.8
-     }
-    },
-    {
-     "id": "c3-A-009",
-     "label": "c3-A-009",
-     "points": [
-      [
-       51.4,
-       34
-      ],
-      [
-       53.35,
-       28.54
-      ],
-      [
-       54.65,
-       26.18
-      ],
-      [
-       56.61,
-       26.8
-      ],
-      [
-       57.26,
-       25.19
-      ],
-      [
-       62.38,
-       29.03
-      ],
-      [
-       61.72,
-       31.51
-      ],
-      [
-       63.4,
-       33.13
-      ],
-      [
-       61.26,
-       36.35
-      ],
-      [
-       59.68,
-       40.69
-      ]
-     ],
-     "link": "villa-1",
-     "categories": {
-      "status": "booked",
-      "typology": "villa-5br"
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2570000
      },
-     "values": {
-      "area": 1080,
-      "gfa": 654.3
+     "info": {
+      "title": "MT05-V4-076",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c3-A-010",
-     "label": "c3-A-010",
+     "id": "MT05-V4-085",
+     "label": "MT05-V4-085",
      "points": [
       [
-       61.63,
-       42.43
+       35.3,
+       69.0
       ],
       [
-       65.26,
-       34
+       37.6,
+       68.6
       ],
       [
-       73.73,
-       41.19
+       39.8,
+       70.4
       ],
       [
-       72.43,
-       45.16
+       39.8,
+       72.6
       ],
       [
-       70.1,
-       49.5
+       35.4,
+       73.0
       ]
      ],
      "link": "villa-1",
      "categories": {
       "status": "available",
-      "typology": "villa-5br"
+      "typology": "villa-4br"
      },
      "values": {
-      "area": 980,
-      "gfa": 606.9
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2595000
+     },
+     "info": {
+      "title": "MT05-V4-085",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c3-A-011",
-     "label": "c3-A-011",
+     "id": "MT05-V4-086",
+     "label": "MT05-V4-086",
      "points": [
       [
-       72.52,
-       51.36
+       42.4,
+       70.6
       ],
       [
-       74.75,
-       47.02
+       45.4,
+       70.4
       ],
       [
-       75.87,
-       43.42
+       45.5,
+       72.9
       ],
       [
-       83.87,
-       49.5
-      ],
-      [
-       82.29,
-       53.85
-      ],
-      [
-       80.15,
-       57.69
+       42.6,
+       73.0
       ]
      ],
      "link": "villa-1",
@@ -3691,82 +3727,557 @@
       "typology": "villa-4br"
      },
      "values": {
-      "area": 820,
-      "gfa": 546.5
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2545000
+     },
+     "info": {
+      "title": "MT05-V4-086",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c3-A-012",
-     "label": "c3-A-012",
+     "id": "MT05-V4-091",
+     "label": "MT05-V4-091",
      "points": [
       [
-       82.66,
-       59.43
+       45.2,
+       72.0
       ],
       [
-       84.89,
-       55.71
+       51.7,
+       71.4
       ],
       [
-       86.57,
-       50.74
+       52.9,
+       73.7
       ],
       [
-       94.29,
-       57.2
+       52.9,
+       74.9
       ],
       [
-       92.62,
-       61.66
-      ],
-      [
-       90.11,
-       66.25
+       45.6,
+       75.2
       ]
      ],
      "link": "villa-1",
      "categories": {
       "status": "available",
-      "typology": "villa-3br"
+      "typology": "villa-4br"
      },
      "values": {
-      "area": 680,
-      "gfa": 427.3
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2570000
+     },
+     "info": {
+      "title": "MT05-V4-091",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     },
     {
-     "id": "c3-A-013",
-     "label": "c3-A-013",
+     "id": "MT05-V4-092",
+     "label": "MT05-V4-092",
      "points": [
       [
-       92.71,
-       67.49
+       36.0,
+       73.3
       ],
       [
-       94.29,
-       64.52
+       40.0,
+       72.9
       ],
       [
-       95.22,
-       61.04
+       40.8,
+       76.1
       ],
       [
-       99.97,
-       64.76
-      ],
-      [
-       99.97,
-       73.82
+       36.3,
+       76.6
       ]
      ],
      "link": "villa-1",
      "categories": {
-      "status": "unassigned",
+      "status": "available",
       "typology": "villa-4br"
      },
      "values": {
-      "area": 860,
-      "gfa": 568.8
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2595000
+     },
+     "info": {
+      "title": "MT05-V4-092",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-098",
+     "label": "MT05-V4-098",
+     "points": [
+      [
+       31.5,
+       78.0
+      ],
+      [
+       35.6,
+       77.6
+      ],
+      [
+       35.6,
+       80.3
+      ],
+      [
+       31.2,
+       81.2
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "available",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2545000
+     },
+     "info": {
+      "title": "MT05-V4-098",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-113",
+     "label": "MT05-V4-113",
+     "points": [
+      [
+       43.9,
+       74.7
+      ],
+      [
+       46.1,
+       74.6
+      ],
+      [
+       49.6,
+       80.5
+      ],
+      [
+       49.6,
+       82.6
+      ],
+      [
+       46.8,
+       83.0
+      ],
+      [
+       44.4,
+       77.6
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "booked",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2570000
+     },
+     "info": {
+      "title": "MT05-V4-113",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-118",
+     "label": "MT05-V4-118",
+     "points": [
+      [
+       50.6,
+       75.4
+      ],
+      [
+       53.0,
+       75.1
+      ],
+      [
+       54.8,
+       80.0
+      ],
+      [
+       54.6,
+       82.0
+      ],
+      [
+       51.5,
+       82.6
+      ],
+      [
+       49.8,
+       78.6
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "booked",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2595000
+     },
+     "info": {
+      "title": "MT05-V4-118",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-119",
+     "label": "MT05-V4-119",
+     "points": [
+      [
+       29.2,
+       83.0
+      ],
+      [
+       34.6,
+       82.1
+      ],
+      [
+       34.9,
+       86.0
+      ],
+      [
+       31.5,
+       87.2
+      ],
+      [
+       29.3,
+       86.4
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "available",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2545000
+     },
+     "info": {
+      "title": "MT05-V4-119",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-124",
+     "label": "MT05-V4-124",
+     "points": [
+      [
+       37.8,
+       80.6
+      ],
+      [
+       41.5,
+       80.2
+      ],
+      [
+       42.6,
+       83.2
+      ],
+      [
+       38.6,
+       84.5
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "booked",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2570000
+     },
+     "info": {
+      "title": "MT05-V4-124",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-125",
+     "label": "MT05-V4-125",
+     "points": [
+      [
+       37.6,
+       86.1
+      ],
+      [
+       44.7,
+       85.8
+      ],
+      [
+       44.8,
+       88.0
+      ],
+      [
+       44.0,
+       89.3
+      ],
+      [
+       39.2,
+       89.5
+      ],
+      [
+       37.6,
+       88.6
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "available",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2595000
+     },
+     "info": {
+      "title": "MT05-V4-125",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
+     }
+    },
+    {
+     "id": "MT05-V4-135",
+     "label": "MT05-V4-135",
+     "points": [
+      [
+       42.4,
+       93.6
+      ],
+      [
+       45.8,
+       93.3
+      ],
+      [
+       46.8,
+       95.3
+      ],
+      [
+       46.8,
+       97.6
+      ],
+      [
+       43.0,
+       98.0
+      ],
+      [
+       42.0,
+       95.5
+      ]
+     ],
+     "link": "villa-1",
+     "categories": {
+      "status": "available",
+      "typology": "villa-4br"
+     },
+     "values": {
+      "area": 800,
+      "gfa": 532.9,
+      "price": 2545000
+     },
+     "info": {
+      "title": "MT05-V4-135",
+      "subtitle": "Villa 4BR · Façade Type 2 · Cluster MT05",
+      "rows": [
+       {
+        "label": "Bedrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "Allowed expansion",
+        "value": "105 m²"
+       },
+       {
+        "label": "Zone",
+        "value": "Al Nabbagh, Al Ain"
+       }
+      ]
      }
     }
    ],
@@ -3777,11 +4288,114 @@
      "typology"
     ],
     "ranges": [
-     "area",
-     "gfa"
+     "price"
     ],
     "search": true
-   }
+   },
+   "markers": [
+    {
+     "id": "lake-promenade",
+     "label": "Lakeside Promenade",
+     "category": "leisure",
+     "point": [
+      75,
+      52
+     ],
+     "info": {
+      "title": "Lakeside Promenade",
+      "description": "Boardwalk, kayak launch and a lakeside café.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/lake.svg"
+    },
+    {
+     "id": "island-park",
+     "label": "Island Park",
+     "category": "leisure",
+     "point": [
+      25,
+      38
+     ],
+     "info": {
+      "title": "Island Park",
+      "description": "A nature park on the island, reached by footbridge.",
+      "subtitle": "Parks & leisure",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/palm.svg"
+    },
+    {
+     "id": "mt05-club",
+     "label": "Community Clubhouse",
+     "category": "community",
+     "point": [
+      78,
+      90
+     ],
+     "info": {
+      "title": "Community Clubhouse",
+      "description": "A solar-powered clubhouse with a gym, pool and event hall.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+    },
+    {
+     "id": "grocery",
+     "label": "Grocery & Pharmacy",
+     "category": "retail",
+     "point": [
+      66,
+      63
+     ],
+     "info": {
+      "title": "Grocery & Pharmacy",
+      "description": "Everyday shopping within a 5-minute walk.",
+      "subtitle": "Retail & dining",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/shopping.svg"
+    },
+    {
+     "id": "nursery",
+     "label": "Nursery",
+     "category": "education",
+     "point": [
+      80,
+      74
+     ],
+     "info": {
+      "title": "Nursery",
+      "description": "Early-years nursery for ages 1 – 4.",
+      "rows": [
+       {
+        "label": "Ages",
+        "value": "1 – 4"
+       }
+      ],
+      "subtitle": "Education",
+      "tag": "Planned"
+     },
+     "icon": "/projects/al-metlaa/icons/nursery.svg"
+    },
+    {
+     "id": "mt05-mosque",
+     "label": "Neighbourhood Mosque",
+     "category": "community",
+     "point": [
+      44,
+      49
+     ],
+     "info": {
+      "title": "Neighbourhood Mosque",
+      "description": "Daily prayers within a short walk.",
+      "subtitle": "Community",
+      "tag": "Opening Q4 2028"
+     },
+     "icon": "/projects/al-metlaa/icons/mosque.svg"
+    }
+   ]
   },
   {
    "id": "city-2",
@@ -3797,7 +4411,7 @@
   {
    "id": "building-1",
    "parent": "city",
-   "title": "BUILDING1",
+   "title": "Al Metlaa Residences",
    "image": "/projects/al-metlaa/building-1.webp",
    "size": [
     6000,
@@ -3807,7 +4421,7 @@
    "hotspots": [
     {
      "id": "A-001",
-     "label": "A-001",
+     "label": "Apartment 1801",
      "points": [
       [
        28.99,
@@ -3838,18 +4452,37 @@
        47.27
       ]
      ],
-     "link": "floorplan-1",
+     "link": "plan-apartment-3br",
      "categories": {
       "status": "available",
       "apartment": "3br"
      },
      "values": {
-      "sellable": 172
+      "sellable": 172,
+      "price": 1925000
+     },
+     "info": {
+      "title": "Apartment 1801",
+      "subtitle": "3-bedroom apartment · Floor 18",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-002",
-     "label": "A-002",
+     "label": "Apartment 1701",
      "points": [
       [
        28.58,
@@ -3892,18 +4525,37 @@
        45.04
       ]
      ],
-     "link": "floorplan-1",
+     "link": "plan-apartment-3br",
      "categories": {
       "status": "booked",
       "apartment": "3br"
      },
      "values": {
-      "sellable": 165
+      "sellable": 165,
+      "price": 1850000
+     },
+     "info": {
+      "title": "Apartment 1701",
+      "subtitle": "3-bedroom apartment · Floor 17",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-003",
-     "label": "A-003",
+     "label": "Apartment 1601",
      "points": [
       [
        28.49,
@@ -3946,18 +4598,37 @@
        52.23
       ]
      ],
-     "link": "floorplan-2",
+     "link": "plan-apartment-2br",
      "categories": {
       "status": "available",
       "apartment": "2br"
      },
      "values": {
-      "sellable": 126
+      "sellable": 126,
+      "price": 1450000
+     },
+     "info": {
+      "title": "Apartment 1601",
+      "subtitle": "2-bedroom apartment · Floor 16",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-004",
-     "label": "A-004",
+     "label": "Apartment 1501",
      "points": [
       [
        28.41,
@@ -4000,18 +4671,37 @@
        56.82
       ]
      ],
-     "link": "floorplan-2",
+     "link": "plan-apartment-2br",
      "categories": {
       "status": "sold",
       "apartment": "2br"
      },
      "values": {
-      "sellable": 121
+      "sellable": 121,
+      "price": 1390000
+     },
+     "info": {
+      "title": "Apartment 1501",
+      "subtitle": "2-bedroom apartment · Floor 15",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-005",
-     "label": "A-005",
+     "label": "Apartment 1401",
      "points": [
       [
        28.33,
@@ -4054,18 +4744,37 @@
        61.66
       ]
      ],
-     "link": "floorplan-2",
+     "link": "plan-apartment-2br",
      "categories": {
       "status": "available",
       "apartment": "2br"
      },
      "values": {
-      "sellable": 118
+      "sellable": 118,
+      "price": 1355000
+     },
+     "info": {
+      "title": "Apartment 1401",
+      "subtitle": "2-bedroom apartment · Floor 14",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-006",
-     "label": "A-006",
+     "label": "Apartment 1301",
      "points": [
       [
        28.16,
@@ -4108,18 +4817,37 @@
        66.38
       ]
      ],
-     "link": "floorplan-2",
+     "link": "plan-apartment-2br",
      "categories": {
       "status": "blocked",
       "apartment": "2br"
      },
      "values": {
-      "sellable": 124
+      "sellable": 124,
+      "price": 1425000
+     },
+     "info": {
+      "title": "Apartment 1301",
+      "subtitle": "2-bedroom apartment · Floor 13",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-007",
-     "label": "A-007",
+     "label": "Apartment 1201",
      "points": [
       [
        28.08,
@@ -4162,18 +4890,37 @@
        71.22
       ]
      ],
-     "link": "floorplan-2",
+     "link": "plan-apartment-2br",
      "categories": {
       "status": "available",
       "apartment": "2br"
      },
      "values": {
-      "sellable": 119
+      "sellable": 119,
+      "price": 1370000
+     },
+     "info": {
+      "title": "Apartment 1201",
+      "subtitle": "2-bedroom apartment · Floor 12",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
      }
     },
     {
      "id": "A-008",
-     "label": "A-008",
+     "label": "Apartment 2202",
      "points": [
       [
        49.17,
@@ -4200,18 +4947,37 @@
        28.54
       ]
      ],
-     "link": "floorplan-3",
+     "link": "plan-apartment-1br",
      "categories": {
       "status": "sold",
       "apartment": "1br"
      },
      "values": {
-      "sellable": 82
+      "sellable": 82,
+      "price": 970000
+     },
+     "info": {
+      "title": "Apartment 2202",
+      "subtitle": "1-bedroom apartment · Floor 22",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
      }
     },
     {
      "id": "A-009",
-     "label": "A-009",
+     "label": "Apartment 2102",
      "points": [
       [
        49.26,
@@ -4238,18 +5004,37 @@
        34.86
       ]
      ],
-     "link": "floorplan-3",
+     "link": "plan-apartment-1br",
      "categories": {
       "status": "available",
       "apartment": "1br"
      },
      "values": {
-      "sellable": 78
+      "sellable": 78,
+      "price": 920000
+     },
+     "info": {
+      "title": "Apartment 2102",
+      "subtitle": "1-bedroom apartment · Floor 21",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
      }
     },
     {
      "id": "A-010",
-     "label": "A-010",
+     "label": "Apartment 2002",
      "points": [
       [
        49.26,
@@ -4276,18 +5061,37 @@
        46.4
       ]
      ],
-     "link": "floorplan-3",
+     "link": "plan-apartment-1br",
      "categories": {
       "status": "booked",
       "apartment": "1br"
      },
      "values": {
-      "sellable": 80
+      "sellable": 80,
+      "price": 945000
+     },
+     "info": {
+      "title": "Apartment 2002",
+      "subtitle": "1-bedroom apartment · Floor 20",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
      }
     },
     {
      "id": "A-011",
-     "label": "A-011",
+     "label": "Apartment 1902",
      "points": [
       [
        49.34,
@@ -4319,7 +5123,27 @@
       "apartment": "studio"
      },
      "values": {
-      "sellable": 46
+      "sellable": 46,
+      "price": 550000
+     },
+     "link": "plan-apartment-studio",
+     "info": {
+      "title": "Apartment 1902",
+      "subtitle": "Studio · Floor 19",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
      }
     }
    ],
@@ -4330,58 +5154,71 @@
      "apartment"
     ],
     "ranges": [
-     "sellable"
+     "sellable",
+     "price"
     ],
     "search": true
    }
   },
   {
-   "id": "floorplan-1",
-   "parent": "villa-1",
-   "title": "floorplan1",
-   "image": "/projects/al-metlaa/floorplan-1.webp",
-   "size": [
-    4104,
-    4104
-   ],
-   "fit": "contain"
-  },
-  {
-   "id": "floorplan-2",
-   "parent": "villa-1",
-   "title": "floorplan2",
-   "image": "/projects/al-metlaa/floorplan-2.webp",
-   "size": [
-    1000,
-    558
-   ],
-   "fit": "contain"
-  },
-  {
-   "id": "floorplan-3",
+   "id": "plan-apartment-studio",
    "parent": "building-1",
-   "title": "floorplan3",
-   "image": "/projects/al-metlaa/floorplan-3.webp",
+   "title": "Floor plan · Studio",
+   "image": "/projects/al-metlaa/plans/apartment-studio.webp",
    "size": [
-    1000,
-    558
+    2000,
+    1318
+   ],
+   "fit": "contain"
+  },
+  {
+   "id": "plan-apartment-1br",
+   "parent": "building-1",
+   "title": "Floor plan · 1-bedroom apartment",
+   "image": "/projects/al-metlaa/plans/apartment-1br.webp",
+   "size": [
+    2000,
+    1318
+   ],
+   "fit": "contain"
+  },
+  {
+   "id": "plan-apartment-2br",
+   "parent": "building-1",
+   "title": "Floor plan · 2-bedroom apartment",
+   "image": "/projects/al-metlaa/plans/apartment-2br.webp",
+   "size": [
+    2000,
+    1408
+   ],
+   "fit": "contain"
+  },
+  {
+   "id": "plan-apartment-3br",
+   "parent": "building-1",
+   "title": "Floor plan · 3-bedroom apartment",
+   "image": "/projects/al-metlaa/plans/apartment-3br.webp",
+   "size": [
+    2000,
+    961
    ],
    "fit": "contain"
   },
   {
    "id": "villa-1",
    "parent": "city-3",
-   "title": "villa1",
+   "title": "4-Bedroom Villa",
    "image": "/projects/al-metlaa/villa-1.webp",
    "size": [
     3901,
     2926
    ],
-   "hotspotStyle": "fill",
+   "hotspotStyle": "invisible",
    "hotspots": [
     {
-     "id": "F-001",
-     "label": "Ground floor",
+     "id": "villa",
+     "label": "View floor plan",
+     "link": "plan-villa-4bed",
      "points": [
       [
        2.82,
@@ -4427,86 +5264,421 @@
        4.87,
        70.47
       ]
-     ],
-     "link": "floorplan-1",
-     "categories": {
-      "status": "booked",
-      "typology": "villa-3br"
+     ]
+    }
+   ],
+   "details": {
+    "title": "MT05-V4-125",
+    "subtitle": [
+     "Villa 4BR",
+     "Façade Type 2"
+    ],
+    "status": "available",
+    "image": "/projects/al-metlaa/villa-1.webp",
+    "stats": [
+     {
+      "label": "Bedrooms",
+      "value": 4
      },
-     "values": {
-      "area": 620,
-      "gfa": 388.9
+     {
+      "label": "Plot area",
+      "value": 800,
+      "unit": "m²"
+     },
+     {
+      "label": "GFA",
+      "value": 532.9,
+      "unit": "m²"
+     },
+     {
+      "label": "Parking",
+      "value": 2
+     },
+     {
+      "label": "Price",
+      "value": 2595000,
+      "unit": "AED"
+     }
+    ],
+    "specs": [
+     {
+      "label": "Plot ID",
+      "value": "MT05-V4-125"
+     },
+     {
+      "label": "Unit type",
+      "value": "Standalone villa"
+     },
+     {
+      "label": "Typology",
+      "value": "Villa 4BR"
+     },
+     {
+      "label": "Façade",
+      "value": "Type 2"
+     },
+     {
+      "label": "Status",
+      "value": "Available"
+     },
+     {
+      "label": "Finish",
+      "value": "Fully finished"
+     },
+     {
+      "label": "Allowed expansion",
+      "value": "105 m²"
+     },
+     {
+      "label": "Handover",
+      "value": "Q4 2028"
+     }
+    ],
+    "location": [
+     {
+      "label": "City",
+      "value": "Al Ain City"
+     },
+     {
+      "label": "Zone",
+      "value": "Al Nabbagh"
+     },
+     {
+      "label": "Sector",
+      "value": "Al Nabbagh2"
+     },
+     {
+      "label": "Cluster",
+      "value": "MT05"
+     }
+    ],
+    "plan": "/projects/al-metlaa/plans/villa-layout-4bed.webp",
+    "planScene": "plan-villa-4bed",
+    "interior": [
+     "/projects/al-metlaa/villa/interior/living-2.webp",
+     "/projects/al-metlaa/villa/interior/kitchen-2.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-2.webp",
+     "/projects/al-metlaa/villa/interior/living-1.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-1.webp",
+     "/projects/al-metlaa/villa/interior/kitchen-1.webp",
+     "/projects/al-metlaa/villa/interior/living-3.webp",
+     "/projects/al-metlaa/villa/interior/bedroom-3.webp"
+    ],
+    "gallery": [
+     "/projects/al-metlaa/villa-1.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type2.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type1.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type3.webp",
+     "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+    ],
+    "demo": true
+   }
+  },
+  {
+   "id": "plan-villa-4bed",
+   "parent": "villa-1",
+   "title": "Floor plan · 4-bedroom villa",
+   "image": "/projects/al-metlaa/plans/villa-layout-4bed.webp",
+   "size": [
+    3780,
+    2835
+   ],
+   "hotspotStyle": "outline",
+   "showLabels": true,
+   "hotspots": [
+    {
+     "id": "ground-floor",
+     "label": "Ground Floor",
+     "points": [
+      [
+       7.5,
+       15
+      ],
+      [
+       44.5,
+       15
+      ],
+      [
+       44.5,
+       77
+      ],
+      [
+       7.5,
+       77
+      ]
+     ],
+     "info": {
+      "title": "Ground Floor",
+      "subtitle": "Villa 4BR",
+      "description": "Guest bedroom with en-suite, female majlis, living and dining rooms, kitchen, pantry, laundry, maid's room, male majlis with its own entry, driver's room and a two-car garage around a central courtyard garden."
      }
     },
     {
-     "id": "F-002",
-     "label": "A-002",
+     "id": "first-floor",
+     "label": "First Floor",
      "points": [
       [
-       25.15,
-       42.68
+       53.5,
+       15
       ],
       [
-       25.06,
-       35.11
+       89.5,
+       15
       ],
       [
-       31.29,
-       30.4
+       89.5,
+       77
       ],
       [
-       39.39,
-       31.76
-      ],
-      [
-       39.39,
-       31.76
-      ],
-      [
-       57.91,
-       19.23
-      ],
-      [
-       85.74,
-       27.67
-      ],
-      [
-       85.74,
-       43.05
-      ],
-      [
-       87.22,
-       43.3
-      ],
-      [
-       87.13,
-       49.01
-      ],
-      [
-       55.77,
-       46.28
-      ],
-      [
-       45.81,
-       47.89
-      ],
-      [
-       45.81,
-       45.78
+       53.5,
+       77
       ]
      ],
-     "link": "floorplan-2",
-     "categories": {
-      "status": "available",
-      "typology": "villa-4br"
-     },
-     "values": {
-      "area": 950,
-      "gfa": 577.1
+     "info": {
+      "title": "First Floor",
+      "subtitle": "Villa 4BR",
+      "description": "Master suite with dressing room and balcony, and bedrooms 2 and 3, each with its own bathroom and dressing; lift and stairs."
      }
     }
    ],
-   "colorBy": "status"
+   "fit": "contain"
   }
- ]
+ ],
+ "theme": {
+  "brand": "#8b5e34"
+ },
+ "about": {
+  "demo": true,
+  "developer": "Bloom Holding",
+  "location": "Al Nabbagh & Al Tiwayya, Al Ain, Abu Dhabi",
+  "tagline": "Curated community living in the Garden City",
+  "description": "A master-planned villa community in Al Ain by Bloom Holding: 2,268 villa plots in 12 clusters, with a town centre, lakeside and garden districts, schools, mosques, parks and retail within walking distance. Choose a district, then a cluster, to see every plot by status, filter by type, size and price, and open each villa's façade, floor plan and details.",
+  "facts": [
+   {
+    "label": "Villa plots",
+    "value": "2,268 in 12 clusters (MT01–MT12)"
+   },
+   {
+    "label": "Villa types",
+    "value": "3 BR (40), 4 BR (308), 5 BR (1,174), 6 BR (746)"
+   },
+   {
+    "label": "Plot sizes",
+    "value": "750 – 1,108 m²"
+   },
+   {
+    "label": "Built-up area (GFA)",
+    "value": "483 – 685 m²"
+   },
+   {
+    "label": "Façade options",
+    "value": "4 styles (Type 1 – 4)"
+   },
+   {
+    "label": "Starting price",
+    "value": "AED 2.15M (3 BR villa)"
+   },
+   {
+    "label": "Handover",
+    "value": "Q4 2028 (phase 1)"
+   },
+   {
+    "label": "Ownership",
+    "value": "Freehold for UAE & GCC nationals"
+   }
+  ]
+ },
+ "contact": {
+  "phone": "+971 0 000 0000",
+  "whatsapp": "+971 0 000 0000",
+  "email": "sales@example.com"
+ },
+ "gallery": [
+  {
+   "type": "image",
+   "label": "Villa with pool",
+   "src": "/projects/al-metlaa/villa/villa-photo.webp"
+  },
+  {
+   "type": "image",
+   "label": "Façade Type 1",
+   "src": "/projects/al-metlaa/villa/gallery/facade-type1.webp"
+  },
+  {
+   "type": "image",
+   "label": "Façade Type 2",
+   "src": "/projects/al-metlaa/villa/gallery/facade-type2.webp"
+  },
+  {
+   "type": "image",
+   "label": "Façade Type 3",
+   "src": "/projects/al-metlaa/villa/gallery/facade-type3.webp"
+  },
+  {
+   "type": "image",
+   "label": "Façade Type 4",
+   "src": "/projects/al-metlaa/villa/gallery/facade-type4.webp"
+  },
+  {
+   "type": "image",
+   "label": "Living room",
+   "src": "/projects/al-metlaa/villa/interior/living-1.webp"
+  },
+  {
+   "type": "image",
+   "label": "Kitchen",
+   "src": "/projects/al-metlaa/villa/interior/kitchen-1.webp"
+  },
+  {
+   "type": "image",
+   "label": "Master bedroom",
+   "src": "/projects/al-metlaa/villa/interior/bedroom-1.webp"
+  },
+  {
+   "type": "image",
+   "label": "6-bedroom villa layout",
+   "src": "/projects/al-metlaa/plans/villa-layout-6bed.webp"
+  }
+ ],
+ "paymentPlans": [
+  {
+   "name": "Standard",
+   "steps": [
+    {
+     "label": "Booking",
+     "value": "10%"
+    },
+    {
+     "label": "During construction",
+     "value": "50% (5 instalments of 10%)"
+    },
+    {
+     "label": "On handover",
+     "value": "40%"
+    },
+    {
+     "label": "Total",
+     "value": "100%"
+    }
+   ]
+  },
+  {
+   "name": "Post-handover",
+   "steps": [
+    {
+     "label": "Booking",
+     "value": "10%"
+    },
+    {
+     "label": "During construction",
+     "value": "30% (3 instalments of 10%)"
+    },
+    {
+     "label": "After handover",
+     "value": "60% over 36 months"
+    },
+    {
+     "label": "Total",
+     "value": "100%"
+    }
+   ]
+  }
+ ],
+ "nearby": [
+  {
+   "label": "Brighton College Al Ain",
+   "distance": "10 min",
+   "category": "School"
+  },
+  {
+   "label": "UAE University",
+   "distance": "15 min",
+   "category": "University"
+  },
+  {
+   "label": "Al Jimi Mall",
+   "distance": "15 min",
+   "category": "Shopping"
+  },
+  {
+   "label": "Al Ain Oasis (UNESCO)",
+   "distance": "18 min",
+   "category": "Heritage"
+  },
+  {
+   "label": "Al Ain Zoo",
+   "distance": "20 min",
+   "category": "Family"
+  },
+  {
+   "label": "Al Ain International Airport",
+   "distance": "25 min",
+   "category": "Transport"
+  },
+  {
+   "label": "Jebel Hafeet & Green Mubazzarah",
+   "distance": "35 min",
+   "category": "Nature"
+  },
+  {
+   "label": "Dubai",
+   "distance": "1 h 30 min",
+   "category": "City"
+  },
+  {
+   "label": "Abu Dhabi",
+   "distance": "1 h 40 min",
+   "category": "City"
+  }
+ ],
+ "markerCategories": {
+  "city": {
+   "label": "Cities",
+   "color": "#0f172a",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/city.svg"
+  },
+  "community": {
+   "label": "Community",
+   "color": "#8b5e34",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/clubhouse.svg"
+  },
+  "education": {
+   "label": "Education",
+   "color": "#2563eb",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/school.svg"
+  },
+  "health": {
+   "label": "Health",
+   "color": "#e11d48",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/clinic.svg"
+  },
+  "leisure": {
+   "label": "Parks & leisure",
+   "color": "#16a34a",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/park.svg"
+  },
+  "retail": {
+   "label": "Retail & dining",
+   "color": "#d97706",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/shopping.svg"
+  },
+  "transport": {
+   "label": "Transport",
+   "color": "#475569",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/bus.svg"
+  },
+  "project": {
+   "label": "Al Metlaa",
+   "color": "#f59e0b",
+   "landmark": true,
+   "icon": "/projects/al-metlaa/icons/palm.svg"
+  }
+ }
 }

@@ -90,13 +90,20 @@ Types with comments: `lib/schema.ts`. The shape:
 - Project: `about` (developer, location, tagline, description, `facts`, `brochure`,
   `demo: true` for a "Demo data" badge), `contact` (`phone`, `whatsapp`, `email`),
   `gallery` (media list), `markerCategories` (marker groups with colour and
-  `compact` pins → a show/hide bar), `amenities` (id → label), `nearby`
+  `compact` pins → a show/hide bar; `landmark: true` + `icon` draws each marker as a white outline icon with its name in capitals under it, Bloom-map style, and its card gets the icon on a band of the category colour when it has no photo), `amenities` (id → label), `nearby`
   (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
   picker across the floors of a building), `showLabels` (always show hotspot labels),
-  `hotspotRings` (`true`: a pulsing ring with the zone's name marks each zone's centre; the
+  `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
+  a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a pulsing ring with the zone's name marks each zone's centre; the
   shape shows on hover of the ring or the area, e.g. a city on a world map, plot areas on an aerial),
+  `palette` (`{ "status": { "available": "#84cc16", … } }`: this scene's own category colours,
+  for a photo where the project's colours blend in), `details` (a villa's page, Al Metlaa style: a bar at the bottom of the scene with the plot
+  and **View details**, opening a full page with a side menu: Overview (photo with status badge,
+  `stats` tiles, `specs` and `location` tables), Floor plan (`plan` image; `planScene` = the
+  clickable plan scene), Cutsheet (`cutsheet` PDF), Interior and Gallery (photo lists);
+  `demo: true` shows "Sample data"; see Al Metlaa's `villa-type3` scene),
   `video` (a looping MP4 drawn behind the hotspots, e.g. a building façade; `image`
   is its poster, `size` the video's size; a video scene fills the screen and its
   filters float over it as a card that folds away), `audio` (a looping MP3 of ambient sound; a
@@ -120,7 +127,7 @@ Types with comments: `lib/schema.ts`. The shape:
   `explore` (label of a card button that zooms onto the clicked unit, e.g.
   "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
   keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
-- Marker: `category`. Card (`info`): `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
+- Marker: `category`, `icon`. Card (`info`): `tag` (short status beside the category, e.g. "Opening Q4 2028"), `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
   → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
   360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",
   "Enter VR · Bedroom"… share one *Enter VR* button and become rooms in the VR view, which
@@ -241,8 +248,12 @@ data: pages in `app/poc/verdes-by-haven/`, components in `components/dubai/`
 `data/pocs/verdes-by-haven/` is no longer shown.
 
 **Al Metlaa** is the platform's first project (the SVG-editor import that was
-`data/project.json`), kept as the reference for the Al Metlaa experience: map →
-region → city maps with plots by status → building → villa → floor plans.
+`data/project.json`), now the stakeholder demo of Bloom Holding's villa community in
+Al Ain: UAE map → masterplan (Town Centre, Lakeside and Garden districts, community
+amenities on the map) → district → cluster (plots by status, price filter) or the Town
+Centre apartments → villa façade with its details page → floor plans. Plot numbers,
+areas, GFA, cluster sizes and the villa mix are the real project's; prices, statuses,
+handover and payment plans are samples (the About panel says "Demo data").
 
 **Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
 (`npm run poc:seed -- maserati-island --force`). Each building opens on the
@@ -264,11 +275,11 @@ one. The other images are placeholders.
 
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
 uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, which
-opens an
-aerial city view (the team's photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
-licence to confirm before public use) with waterfront Towers B and C
-outlined like ICTReD's marina district and nearby places, plus a *Night View*
-(the team's night photo, `assets/city-night.webp`, Towers B, C and E traced again and outlined in cyan), a Day View 2 to compare (`assets/city-2.webp`, an Unsplash photo from higher up, Towers B and C traced again), a district photo with all five towers and
+opens the *Day View* of the city (`assets/city-2.webp`, an Unsplash photo from high up,
+Towers B and C outlined like ICTReD's marina district), with a *Day View 2*
+(the team's aerial photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
+licence to confirm before public use; Towers B and C and nearby places) and a *Night View*
+(the team's night photo, `assets/city-night.webp`, Towers B, C and E traced again and outlined in cyan), a district photo with all five towers and
 Phase 2, two façade views per tower (*Change View*), each a
 clean, unedited video filmed from a fixed camera (so the units never
 move; Towers B and C use the team's own clips, `assets/tower-b.mp4` and
