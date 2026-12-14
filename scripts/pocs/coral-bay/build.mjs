@@ -271,7 +271,7 @@ for (const b of BUILDINGS) {
 const mk = (id, label, category, point, icon, info, link) => ({ id, label, category, point, icon: `${BASE}/icons/${icon}.svg`, ...(info ? { info } : {}), ...(link ? { link } : {}) });
 const place = (title, sub, description, rows, tag) => ({ title, subtitle: sub, description, tag, rows: rows?.map(([label, value]) => ({ label, value })) });
 const map = {
-  id: "uae", title: "United Arab Emirates", image: `${BASE}/location/uae.webp`, size: [1536, 1199], focus: [50, 50],
+  id: "uae", title: "United Arab Emirates", image: `${BASE}/location/uae.webp`, size: [1536, 1199], focus: [50, 50], markerFilter: false,
   markers: [
     mk("coral-bay", "Coral Bay", "project", [51.2, 40.8], "residence", null, "dubai"),
     mk("dubai-city", "Dubai", "city", [56.26, 35.48], "city", place("Dubai", "City", "Coral Bay sits on the Jumeirah coast, 15 minutes from Downtown Dubai.", [["Downtown", "15 min"]], "Open")),
