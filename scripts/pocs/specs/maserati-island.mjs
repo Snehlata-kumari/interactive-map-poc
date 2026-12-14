@@ -119,9 +119,22 @@ const zone = (id, label, category, x, y, description) => ({
 
 export default function build() {
   const filters = { categories: ["type", "status"], ranges: ["floor", "bedrooms", "area", "price"], search: true };
+  // The UAE map first, as on Coral Bay and Lumen Ridge: the same satellite map and
+  // landmark icons (copied from public/projects/uae/), Maserati Island pinned on
+  // The World Islands off Dubai, opening the marina view.
+  const landmark = (id, label, category, point, icon, rest) => ({ id, label, category, point, icon: img(`icons/${icon}.svg`), ...rest });
+  const city = (title, description, rows, tag) => ({ info: { title, subtitle: "City", description, tag, rows: rows.map(([label, value]) => ({ label, value })) } });
   const scenes = [
     {
-      id: "dubai", title: "Dubai", image: img("location/marina.webp"), size: [3840, 2560],
+      id: "uae", title: "United Arab Emirates", image: img("location/uae.webp"), size: [1536, 1199], focus: [50, 50], markerFilter: false,
+      markers: [
+        landmark("maserati-island", "Maserati Island", "project", [51.2, 37.9], "residence", { link: "dubai" }),
+        landmark("dubai-city", "Dubai", "city", [57.1, 34.7], "city", city("Dubai", "Maserati Island lies on The World Islands, about 4 km off the Jumeirah coast, reached by boat from Dubai.", [["Jumeirah coast", "4 km by boat"]], "Open")),
+        landmark("abu-dhabi", "Abu Dhabi", "city", [31.19, 65.71], "city", city("Abu Dhabi", "The capital, about 140 km along the E11.", [["Drive", "1 h 30 min"]], "Capital")),
+      ],
+    },
+    {
+      id: "dubai", parent: "uae", title: "Dubai", image: img("location/marina.webp"), size: [3840, 2560],
       hotspotStyle: "outline", hotspotColor: "#F59E0B",
       // The team's photo over Dubai Marina towards the Palm (marina.jpg, 6000×4000,
       // saved at 3840×2560): two Emaar Beachfront towers are plotted, each opening
@@ -176,7 +189,7 @@ export default function build() {
 
   return {
     name: "Maserati Island",
-    rootScene: "dubai",
+    rootScene: "uae",
     theme: { brand: "#0f4c5c" },
     about: {
       demo: true,
@@ -202,6 +215,8 @@ export default function build() {
       { type: "pdf", label: "Brochure", src: img("brochures/brochure.pdf") },
     ],
     markerCategories: {
+      project: { label: "Maserati Island", color: "#0f4c5c", landmark: true, icon: img("icons/residence.svg") },
+      city: { label: "City", color: "#0f172a", landmark: true, icon: img("icons/city.svg") },
       arrival: { label: "Arrival", color: "#0f4c5c" },
       leisure: { label: "Leisure", color: "#0891b2" },
       dining: { label: "Dining", color: "#c2410c" },

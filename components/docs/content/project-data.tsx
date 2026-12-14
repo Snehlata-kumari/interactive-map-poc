@@ -67,6 +67,7 @@ export function ProjectData() {
             ["hotspotRings", <><Code>true</Code>: a blinking marker in <Code>hotspotColor</Code> with the zone&apos;s name above it marks each zone&apos;s centre; the shape shows while the marker or the area is hovered (a city on a world map, plot areas on an aerial). With <Code>hotspotOpacity</Code> the zones stay washed in <Code>hotspotColor</Code>.</>],
             ["markerFilter", <><Code>false</Code>: no show/hide bar for the marker categories at the bottom (shown by default when the markers span two or more categories).</>],
             ["showLabels", "Always show the hotspots' labels (buildings on a masterplan, rooms on a plan)."],
+            ["labelStyle", "\"callout\": each label on a card above its shape, on a thin line down to its top, with what it opens (units, available). For towers on a skyline photo. Default \"tag\"."],
             ["video", "A looping MP4 behind the hotspots (a building façade). image is its poster, size the video's size. The scene fills the screen; its filters float over it."],
             ["audio", "A looping MP3 of ambient sound. A Sound button turns it on (off by default); the choice carries to the next scene."],
             ["angles", "[{ label, scene }]: the same place from other sides, shown as Change View links. List every side, this one included, on each."],

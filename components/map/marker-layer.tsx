@@ -143,10 +143,11 @@ export function Tooltip({ text, sub, at, lift = 8 }: {
  *  interactive: the polygon under each one is the button. */
 export function HotspotLabels({ labels }: { labels: { id: string; text: string; at: Point }[] }) {
   const { toScreen } = useStage();
+  const spots = spread(labels.map((l) => ({ ...toScreen(l.at), ...labelSize(l.text) })));
   return (
     <>
-      {labels.map((l) => {
-        const { x, y } = toScreen(l.at);
+      {labels.map((l, i) => {
+        const { x, y } = spots[i];
         // "Master Bedroom · 3.80 × 4.10 m": name, then the rest on a smaller line.
         const [name, ...rest] = l.text.split(" · ");
         return (
@@ -163,4 +164,33 @@ export function HotspotLabels({ labels }: { labels: { id: string; text: string; 
       })}
     </>
   );
+}
+
+/** A label's rough size in px (11px uppercase name, an optional second line). */
+export function labelSize(text: string) {
+  const [name, ...rest] = text.split(" · ");
+  return { w: Math.max(name.length * 7.2, rest.join(" · ").length * 5.6) + 22, h: rest.length ? 36 : 22 };
+}
+
+/** Labels that would overlap move up, clear of the one in the way (two close
+ *  towers keep both names readable). Lowest first, so names stay near their shapes. */
+export function spread(boxes: { x: number; y: number; w: number; h: number }[]) {
+  const order = boxes.map((_, i) => i).sort((a, b) => boxes[b].y - boxes[a].y);
+  const out = boxes.map((b) => ({ ...b }));
+  const placed: number[] = [];
+  for (const i of order) {
+    const me = out[i];
+    for (let moved = true, n = 0; moved && n < 20; n++) {
+      moved = false;
+      for (const j of placed) {
+        const o = out[j];
+        if (Math.abs(me.x - o.x) < (me.w + o.w) / 2 + 4 && Math.abs(me.y - o.y) < (me.h + o.h) / 2 + 4) {
+          me.y = o.y - (me.h + o.h) / 2 - 4;
+          moved = true;
+        }
+      }
+    }
+    placed.push(i);
+  }
+  return out;
 }

@@ -16,6 +16,7 @@
  *
  * Coordinates below are pixels of the 12000×9000 district photo, measured on it.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -97,14 +98,15 @@ const NIGHT_TOWERS = {
   "tower-c": [[723, 251], [747, 253], [762, 258], [762, 267], [753, 285], [745, 308], [734, 338], [727, 365], [712, 370], [697, 355], [695, 332], [702, 308], [712, 282], [721, 258]],
   "tower-e": [[772, 480], [790, 470], [800, 466], [800, 533], [793, 532], [783, 520], [773, 507], [768, 493]],
 };
-/** Day View 2 (its own scene, a sibling of "city", to compare with it): the
- *  team's second daytime photo of the same skyline (Unsplash, 2779×1853 after
- *  halving), straight down from higher up, so the towers are traced again in its px
- *  (A–C only, as on Day View). */
+/** The Day View (scene city-2, opened from the world map): the team's photo of
+ *  Dubai Marina towards the Palm (Downloads/marina.jpg, 6000×4000, shown at
+ *  3840×2560), towers B and C traced on the original in the team's editor
+ *  (its px; `city2Pct` scales them). */
 const CITY_2_TOWERS = {
-  "tower-b": [[2078, 1086], [2116, 1091], [2154, 1108], [2159, 1133], [2146, 1163], [2137, 1205], [2125, 1248], [2112, 1290], [2095, 1324], [2052, 1346], [2027, 1346], [2006, 1324], [2014, 1265], [2035, 1205], [2061, 1154], [2074, 1112]],
-  "tower-c": [[2214, 1222], [2256, 1218], [2303, 1244], [2307, 1269], [2290, 1316], [2273, 1367], [2248, 1418], [2222, 1443], [2188, 1448], [2154, 1443], [2125, 1422], [2142, 1367], [2171, 1307], [2197, 1256]],
+  "tower-b": [[2830.2, 2545.6], [2836.2, 2230.4], [2868.6, 2224.4], [2922, 2215.2], [2939.4, 2226.4], [2941.2, 2574], [2859, 2574]],
+  "tower-c": [[3038.4, 2566.4], [3038.4, 2499.6], [3000.6, 2469.2], [3004.2, 2228.4], [3006, 2127.2], [3097.8, 2127.2], [3115.2, 2150], [3115.2, 2216.8], [3138, 2218.8], [3139.8, 2478.4], [3170.4, 2472.8], [3195, 2495.6], [3190.8, 2563.2]],
 };
+const CITY_2_TRACED = [6000, 4000];
 /** Signs to cover: [x, y, w, h], each patched with the image just above it. */
 const CITY_SIGNS = [];
 const CITY_PINS = [
@@ -159,7 +161,9 @@ const nightSize = [nightMeta.width * CITY_SCALE, nightMeta.height * CITY_SCALE];
 await sharp(src("city-night")).resize(nightSize[0], nightSize[1], { kernel: "lanczos3" }).sharpen({ sigma: 0.8 }).webp({ quality: 90 }).toFile(out("location/city-night.webp"));
 const city2Meta = await sharp(src("city-2")).metadata(); // already large: shown as is
 const city2Size = [city2Meta.width, city2Meta.height];
-fs.copyFileSync(src("city-2"), out("location/city-2.webp"));
+// Named by content, so a browser never shows an old photo cached under the same name.
+const city2File = `location/marina-${crypto.createHash("sha1").update(fs.readFileSync(src("city-2"))).digest("hex").slice(0, 8)}.webp`;
+fs.copyFileSync(src("city-2"), out(city2File));
 
 // ── Scenes ──────────────────────────────────────────────────────────────────
 const distPct = pctIn(DIST);
@@ -302,31 +306,28 @@ function unitHotspot(u, floor) {
   };
 }
 
-// World map (first scene): NASA Blue Marble (equirectangular), cropped to 80°N–60°S.
-console.log("• world map");
-const WORLD = { north: 80, south: -60, width: 12000 };
-const ABU_DHABI = [54.37, 24.45];
-/** UAE border (lon, lat), simplified from Natural Earth: the clickable country. */
-const UAE = [[56.28,25.63],[56.34,25.6],[56.37,25.53],[56.38,24.98],[56.33,24.97],[56.31,24.9],[56.1,24.73],[55.96,24.85],[55.98,24.89],[56.03,24.86],[55.98,24.97],[55.9,24.97],[55.8,24.89],[55.82,24.64],[55.76,24.56],[55.81,24.39],[55.76,24.23],[55.93,24.22],[56,24.08],[55.81,24.01],[55.65,24.03],[55.46,23.96],[55.53,23.87],[55.54,23.77],[55.23,23.12],[55.19,22.7],[55.12,22.62],[52.56,22.94],[51.58,24.1],[51.59,24.38],[51.63,24.23],[51.67,24.28],[51.7,24.22],[51.76,24.29],[51.78,24.26],[51.81,24],[51.93,23.96],[52.34,24.01],[52.6,24.21],[52.68,24.14],[53.01,24.17],[53.15,24.12],[53.17,24.17],[53.25,24.1],[53.45,24.12],[53.59,24.05],[53.88,24.06],[54.43,24.29],[54.49,24.45],[54.57,24.45],[54.42,24.54],[54.49,24.57],[54.54,24.5],[54.58,24.51],[54.67,24.67],[54.64,24.75],[55.08,25.02],[55.28,25.26],[55.33,25.2],[55.3,25.28],[55.47,25.41],[55.55,25.58],[55.55,25.53],[55.63,25.54],[55.76,25.68],[55.96,25.82],[55.95,25.77],[56.08,26.06],[56.16,26.07],[56.18,26.01],[56.15,25.67],[56.21,25.62]];
-{
-  const m = await sharp(src("world"), { limitInputPixels: false }).metadata();
-  const top = Math.round(((90 - WORLD.north) / 180) * m.height), height = Math.round(((WORLD.north - WORLD.south) / 180) * m.height);
-  await sharp(src("world"), { limitInputPixels: false }).extract({ left: 0, top, width: m.width, height }).resize(WORLD.width).webp({ quality: 85 }).toFile(out("location/world.webp"));
-}
-const worldSize = [WORLD.width, Math.round((WORLD.width * (WORLD.north - WORLD.south)) / 360)];
-const worldPct = ([lon, lat]) => [r2(((lon + 180) / 360) * 100), r2(((WORLD.north - lat) / (WORLD.north - WORLD.south)) * 100)];
+// The UAE map (first scene), as on Coral Bay: the UAE POC's satellite map and
+// landmark icons (copied); Lumen Ridge's pin on Dubai Marina opens the Day View.
+console.log("• UAE map");
+for (const [from, to] of [["uae-north.webp", "location/uae.webp"], ["icons/residence.svg", "icons/residence.svg"], ["icons/city.svg", "icons/city.svg"]])
+  fs.copyFileSync(path.join(ROOT, "public/projects/uae", from), out(to));
+const landmark = (id, label, category, point, icon, rest) => ({ id, label, category, point, icon: `${BASE}/icons/${icon}.svg`, ...rest });
+const place = (title, description, rows, tag) => ({ info: { title, subtitle: "City", description, tag, rows: rows.map(([label, value]) => ({ label, value })) } });
 
 const cityPct = pctIn({ left: 0, top: 0, width: cityMeta.width, height: cityMeta.height }); // photo px → %
 const nightPct = pctIn({ left: 0, top: 0, width: nightMeta.width, height: nightMeta.height });
-const city2Pct = pctIn({ left: 0, top: 0, width: city2Meta.width, height: city2Meta.height });
-// city-2 is the first Day View (reference 1, opened from the world map); "city" (with the places) is Day View 2.
+const city2Pct = pctIn({ left: 0, top: 0, width: CITY_2_TRACED[0], height: CITY_2_TRACED[1] });
+// city-2 is the first Day View (reference 1, opened from the UAE map); "city" (with the places) is Day View 2.
 const DAY_NIGHT = [{ label: "Day View", scene: "city-2" }, { label: "Day View 2", scene: "city" }, { label: "Night View", scene: "city-night" }];
 const towerZones = (traced, pct) => BUILDINGS.filter((b) => traced[b.id]).map((b) => ({ id: b.id, label: b.name, link: b.id, points: traced[b.id].map(pct) }));
 const scenes = [
   {
-    id: "world", title: "World", image: `${BASE}/location/world.webp`, size: worldSize, hotspotStyle: "outline",
-    hotspots: [{ id: "uae", label: "United Arab Emirates", link: "city-2", points: UAE.map(worldPct) }],
-    markers: [{ id: "abu-dhabi", point: worldPct(ABU_DHABI), label: "Abu Dhabi", link: "city-2" }],
+    id: "world", title: "United Arab Emirates", image: `${BASE}/location/uae.webp`, size: [1536, 1199], focus: [50, 50], markerFilter: false,
+    markers: [
+      landmark("lumen-ridge", "Lumen Ridge", "project", [50.7, 43], "residence", { link: "city-2" }),
+      landmark("dubai", "Dubai", "city", [56.26, 35.48], "city", place("Dubai", "Lumen Ridge looks over Dubai Marina and the Palm, 25 minutes from Downtown Dubai.", [["Downtown", "25 min"]], "Open")),
+      landmark("abu-dhabi", "Abu Dhabi", "city", [31.19, 65.71], "city", place("Abu Dhabi", "The capital, about 130 km along the E11.", [["Drive", "1 h 20 min"]], "Capital")),
+    ],
   },
   {
     id: "city", parent: "world", title: "The Palm", image: `${BASE}/location/city-aerial.webp`, size: citySize,
@@ -342,8 +343,11 @@ const scenes = [
     hotspots: towerZones(NIGHT_TOWERS, nightPct),
   },
   {
-    id: "city-2", parent: "world", title: "The Palm", image: `${BASE}/location/city-2.webp`, size: city2Size,
-    hotspotStyle: "outline", hotspotColor: "#F59E0B", showLabels: true, angles: DAY_NIGHT,
+    id: "city-2", parent: "world", title: "The Palm", image: `${BASE}/${city2File}`, size: city2Size,
+    // Only the marina photo: no Day / Night switcher here (the other views stay as the towers' parent).
+    // Towers in a soft white wash that gently blinks; names on callouts up in the sky.
+    hotspotStyle: "outline", hotspotColor: "#FFFFFF", hotspotOpacity: { rest: 0.3, lit: 0.55, stroke: 1 }, hotspotBlink: true,
+    showLabels: true, labelStyle: "callout",
     hotspots: towerZones(CITY_2_TOWERS, city2Pct),
   },
   {
@@ -383,6 +387,8 @@ const project = {
     ...Object.keys(SOURCES).filter((k) => k.startsWith("g-")).map((k) => ({ type: "image", src: `${BASE}/gallery/${k.slice(2)}.webp`, label: SOURCES[k].what })),
   ],
   markerCategories: {
+    project: { label: "Lumen Ridge", color: "#1d6f6b", landmark: true, icon: `${BASE}/icons/residence.svg` },
+    city: { label: "City", color: "#0f172a", landmark: true, icon: `${BASE}/icons/city.svg` },
     shopping: { label: "Shopping", color: "#f4a261", compact: true },
     schools: { label: "Schools", color: "#5a67d8", compact: true },
     health: { label: "Health", color: "#e5484d", compact: true },

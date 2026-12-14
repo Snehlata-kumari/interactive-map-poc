@@ -14,11 +14,10 @@ const NYPL = "Public domain (NYPL Digital Collections)";
 const commons = ([file, hash]) => { const f = encodeURIComponent(file.replaceAll(" ", "_")); return { url: `https://upload.wikimedia.org/wikipedia/commons/${hash}/${f}`, page: `https://commons.wikimedia.org/wiki/File:${f}` }; };
 
 export const SOURCES = {
-  world: { url: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Whole_world_-_land_and_oceans_12000.jpg", page: "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg", what: "NASA Blue Marble: the whole world (world map)", licence: PD },
   district: { url: px(26599716), page: "https://www.pexels.com/photo/26599716/", what: "Row of residential towers on a hillside (district view)", licence: PEXELS },
   city: { local: "assets/city.webp", page: "Supplied by the project team (Downloads/dubai-city.webp)", what: "Aerial city view (city scene, waterfront Towers A–E)", licence: "To confirm before any public use" },
   "city-night": { local: "assets/city-night.webp", page: "Supplied by the project team (Downloads/dubai-city-night-view.webp)", what: "Aerial city view at night (Night View of the city scene)", licence: "To confirm before any public use" },
-  "city-2": { local: "assets/city-2.webp", page: "Supplied by the project team (Downloads/thanzi-thanzeer-UCdK13ut424-unsplash.jpg: Thanzi Thanzeer on Unsplash)", what: "Aerial city view from above (Day View 2 of the city scene)", licence: "Unsplash licence (to confirm)" },
+  "city-2": { local: "assets/marina.webp", page: "Supplied by the project team (Downloads/marina.jpg)", what: "Dubai Marina towards the Palm, from high up (the Day View, opened from the world map)", licence: "To confirm" },
   "g-living-1": { url: px(6920439, 2400), page: "https://www.pexels.com/photo/6920439/", what: "Living room", licence: PEXELS },
   "g-living-2": { url: px(6585598, 2400), page: "https://www.pexels.com/photo/6585598/", what: "Living and dining", licence: PEXELS },
   "g-living-3": { url: px(19239905, 2400), page: "https://www.pexels.com/photo/19239905/", what: "Living room", licence: PEXELS },

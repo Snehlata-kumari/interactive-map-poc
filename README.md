@@ -94,7 +94,8 @@ Types with comments: `lib/schema.ts`. The shape:
   (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
-  picker across the floors of a building), `showLabels` (always show hotspot labels),
+  picker across the floors of a building), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
+  its shape, on a thin line down to its top, with what it opens, e.g. "96 units · 57 available": for towers on a skyline photo),
   `markerFilter: false` (no show/hide bar for the marker categories at the bottom),
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
   a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a blinking marker in `hotspotColor` with the zone's name above it marks each zone's centre; the
@@ -276,7 +277,9 @@ areas, GFA, cluster sizes and the villa mix are the real project's; prices, stat
 handover and payment plans are samples (the About panel says "Demo data").
 
 **Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
-(`npm run poc:seed -- maserati-island --force`). Each building opens on the
+(`npm run poc:seed -- maserati-island --force`). It opens on the same UAE map as
+Coral Bay and Lumen Ridge (Maserati Island pinned on The World Islands, Dubai and Abu Dhabi
+with cards), whose pin leads to the Dubai Marina photo. Each building opens on the
 team's drone video circling a tower ("rotating-building.mp4", ~150° round it):
 drag sideways (or use the arrows) and the building turns, with its units (40
 floors × 4, coloured by type) drawn on it in every frame. `node
@@ -294,9 +297,9 @@ shot, measured as faces in `tower-2.mjs`); `build.mjs 2` rebuilds just that
 one. The other images are placeholders.
 
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
-uses none of its files: a world map (NASA Blue Marble, public domain) with Abu Dhabi marked, which
-opens the *Day View* of the city (`assets/city-2.webp`, an Unsplash photo from high up,
-Towers B and C outlined like ICTReD's marina district), with a *Day View 2*
+uses none of its files: the UAE map (the same satellite map and landmark icons as Coral Bay;
+Lumen Ridge pinned on Dubai Marina, Dubai and Abu Dhabi with cards), whose Lumen Ridge pin opens the *Day View* of the city (`assets/marina.webp`, the team's photo of Dubai Marina
+towards the Palm, Towers B and C outlined from paths drawn on the 6000 × 4000 original), with a *Day View 2*
 (the team's aerial photo, `scripts/pocs/lumen-ridge/assets/city.webp`;
 licence to confirm before public use; Towers B and C and nearby places) and a *Night View*
 (the team's night photo, `assets/city-night.webp`, Towers B, C and E traced again and outlined in cyan), a district photo with all five towers and
