@@ -98,12 +98,18 @@ Types with comments: `lib/schema.ts`. The shape:
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
   a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a pulsing ring with the zone's name marks each zone's centre; the
   shape shows on hover of the ring or the area, e.g. a city on a world map, plot areas on an aerial),
-  `palette` (`{ "status": { "available": "#84cc16", … } }`: this scene's own category colours,
+  `hotspotOpacity` (`{ rest, lit }`, 0–1: "fill" shapes' strength at rest / hovered, e.g. light
+  floor bands over a building render), `palette` (`{ "status": { "available": "#84cc16", … } }`: this scene's own category colours,
   for a photo where the project's colours blend in), `details` (a villa's page, Al Metlaa style: a bar at the bottom of the scene with the plot
   and **View details**, opening a full page with a side menu: Overview (photo with status badge,
   `stats` tiles, `specs` and `location` tables), Floor plan (`plan` image; `planScene` = the
-  clickable plan scene), Cutsheet (`cutsheet` PDF), Interior and Gallery (photo lists);
-  `demo: true` shows "Sample data"; see Al Metlaa's `villa-type3` scene),
+  clickable plan scene), Cutsheet (`cutsheet` PDF), Explore VR (`tour`: 360° "tour" media with
+  their doorway `links`, walked in the page), Interior and Gallery (photo lists);
+  `demo: true` shows "Sample data"; see Al Metlaa's `villa-type3` scene; the same object as a unit
+  card's `info.details` makes that card's **View details** open this page for the unit:
+  `kind: "unit"` words it for an apartment, and `onFloor` (`{ image, size, outline }`: the whole
+  floor plan and the unit's outline on it, image percent) adds Floor plan's **Unit Layout / On the
+  Floor** switch; see Coral Bay's floor plans),
   `video` (a looping MP4 drawn behind the hotspots, e.g. a building façade; `image`
   is its poster, `size` the video's size; a video scene fills the screen and its
   filters float over it as a card that folds away), `audio` (a looping MP3 of ambient sound; a
@@ -127,7 +133,7 @@ Types with comments: `lib/schema.ts`. The shape:
   `explore` (label of a card button that zooms onto the clicked unit, e.g.
   "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
   keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
-- Marker: `category`, `icon`. Card (`info`): `tag` (short status beside the category, e.g. "Opening Q4 2028"), `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
+- Marker: `category`, `icon`. Card (`info`): `tag` (short status beside the category, e.g. "Opening Q4 2028"), `details` (the unit's full page, as a scene's `details`; replaces the property sheet), `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
   → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
   360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",
   "Enter VR · Bedroom"… share one *Enter VR* button and become rooms in the VR view, which
@@ -236,6 +242,7 @@ a project.json (see below).
 | `/poc/al-metlaa` | Bloom Holding, almetlaa.bloomholding.com | `data/pocs/al-metlaa/project.json` | `public/projects/al-metlaa/` |
 | `/poc/lumen-ridge` | ICTReD, ictred.ae/project (how it works only) | `data/pocs/lumen-ridge/project.json` | `public/projects/lumen-ridge/` |
 | `/poc/maserati-island` | SAMANA Collecta, samana-collecta.com/experience | `data/pocs/maserati-island/project.json` | `public/projects/maserati-island/` |
+| `/poc/coral-bay` | Bloom map-plot demo (map-plot-dev.appskeeper.in/c3d9): floors first | `data/pocs/coral-bay/project.json` (built by `scripts/pocs/coral-bay/build.mjs`) | `public/projects/coral-bay/` |
 | `/poc/verdes-by-haven` | Phase-1 property experience (no reference) | code in `components/dubai/` | `public/uae/`, `public/palm-jumeirah/`, `public/dubai-marina/` |
 
 **Verdes by Haven** shows the Phase-1 property experience (from the
@@ -246,6 +253,14 @@ data: pages in `app/poc/verdes-by-haven/`, components in `components/dubai/`
 (towers, floors and apartments in `marina/buildings.ts`, `building/floors.ts`,
 `apartment/plans.ts`; URLs in `routes.ts`). Its old seeded data in
 `data/pocs/verdes-by-haven/` is no longer shown.
+
+**Coral Bay Residences** (fictional) focuses on a building's floors: UAE map → Jumeirah
+location with landmark icons → two island residences (the team's renders) where each floor
+is a light band on the façade (`hotspotOpacity`); a click on a floor opens its floor
+plan straight away, with every residence by type and status (floor picker) → residence card (unit plan,
+photos, 360° tour, full details page). `node scripts/pocs/coral-bay/build.mjs` rebuilds it:
+`plan.mjs` draws each floor from the same geometry the unit outlines and areas come from;
+statuses and prices are sample data. Credits: `docs/pocs/coral-bay/CREDITS.md`.
 
 **Al Metlaa** is the platform's first project (the SVG-editor import that was
 `data/project.json`), now the stakeholder demo of Bloom Holding's villa community in

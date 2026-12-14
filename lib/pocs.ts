@@ -28,6 +28,16 @@ export const POCS: Poc[] = [
     cover: "/projects/al-metlaa/villa/villa-photo.webp",
   },
   {
+    slug: "coral-bay",
+    name: "Coral Bay Residences",
+    developer: "Fictional demo",
+    location: "Jumeirah, Dubai",
+    reference: "https://map-plot-dev.appskeeper.in/c3d9",
+    summary: "Floors first: UAE map → Jumeirah location with landmarks → two island residences where every floor is a band on the façade, a click opens its floor plan with each residence by type and status → residence card (plan, photos, VR tour) and full details page.",
+    flow: ["UAE", "Location", "Building", "Floor", "Residence", "Tour · Details"],
+    cover: "/projects/coral-bay/buildings/coral-one.webp",
+  },
+  {
     slug: "lumen-ridge",
     name: "Lumen Ridge",
     developer: "Fictional demo",

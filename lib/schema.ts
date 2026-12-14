@@ -133,6 +133,9 @@ export interface Scene {
    *  focused. For areas that open something (a city on a world map, plot
    *  areas on an aerial). Rings are red; the zone shows in hotspotColor. */
   hotspotRings?: boolean;
+  /** "fill" shapes' fill opacity at rest and when hovered / selected (0–1,
+   *  default 0.45 / 0.7): lighter keeps a render visible under floor bands. */
+  hotspotOpacity?: { rest: number; lit: number };
   /** This scene's own category colours (category → option value → colour),
    *  e.g. status colours that stand out on its photo; shapes, legend, filters
    *  and cards use them. Others keep the project's. */
@@ -210,6 +213,8 @@ export interface Marker {
 }
 
 export interface VillaDetails {
+  /** "unit" for an apartment (labels say unit / floor plan, not plot / villa). */
+  kind?: "villa" | "unit";
   /** Plot / unit number, e.g. "MT07-V6-102". */
   title: string;
   /** Typology and façade, shown under the title ("Villa 6BR", "Type 3"). */
@@ -227,6 +232,11 @@ export interface VillaDetails {
   planScene?: string;
   /** Plot cutsheet PDF. */
   cutsheet?: string;
+  /** 360° rooms ("tour" media, with their doorway `links`): the Explore VR view. */
+  tour?: Media[];
+  /** The unit on its whole floor (Floor plan → On the Floor): the floor plan
+   *  and the unit's outline on it (image percent). */
+  onFloor?: { image: string; size: [number, number]; outline: Point[] };
   interior?: string[];
   gallery?: string[];
   /** Shows a "Sample data" note. */
@@ -238,6 +248,10 @@ export interface Info {
   subtitle?: string;
   /** Short status beside the title ("Open", "Planned", "Ready to move in"). */
   tag?: string;
+  /** A unit's full page (the same as a scene's `details`: overview, floor
+   *  plan, cutsheet, Explore VR, interior, gallery), opened from the card's
+   *  View details instead of the property page. */
+  details?: VillaDetails;
   image?: string;
   description?: string;
   rows?: { label: string; value: string }[];

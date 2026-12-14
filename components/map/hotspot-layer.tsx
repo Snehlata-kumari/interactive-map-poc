@@ -46,7 +46,8 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, revea
         // A tinted zone (ICTReD's towers): a soft wash over the building, a faint
         // thin edge, deeper when lit. Otherwise coloured plots or white outlines.
         const zone = !!tint && style === "outline";
-        const color = zone ? tint : h.color;
+        // A tint also colours "hidden" shapes (e.g. white floors shown on hover).
+        const color = zone || (tint && style === "hidden") ? tint : h.color;
         // While a filter is on, the matches fill deeper so they stand out on a busy photo.
         const rest = reveal ? 0 : style === "fill" ? (opacity?.rest ?? (filtered ? 0.62 : 0.45)) : zone ? 0.3 : 0;
         const edge = reveal && !lit ? 0 : zone ? (lit ? 0.9 : 0.45) : lit || style === "outline" ? 1 : style === "fill" ? (opacity?.stroke ?? 0.9) : 0;

@@ -153,6 +153,7 @@ export function checkProject(p: Project): string[] {
     if (s.angles?.length && !s.angles.some((a) => a.scene === s.id)) problems.push(`scene "${s.id}": angles should list this scene too`);
     for (const [c, colors] of Object.entries(s.palette ?? {}))
       for (const v of Object.keys(colors)) if (!p.categories?.[c]?.options.some((o) => o.value === v)) problems.push(`scene "${s.id}": palette ${c}.${v} is not a category option`);
+    if (s.hotspotOpacity && ![s.hotspotOpacity.rest, s.hotspotOpacity.lit].every((n) => n >= 0 && n <= 1)) problems.push(`scene "${s.id}": hotspotOpacity values must be 0–1`);
     if (s.details?.planScene && !ids.has(s.details.planScene)) problems.push(`scene "${s.id}": details.planScene "${s.details.planScene}" not a scene`);
     if (s.details?.status && !p.categories?.status?.options.some((o) => o.value === s.details!.status)) problems.push(`scene "${s.id}": details.status "${s.details.status}" not a status option`);
     for (const h of s.hotspots ?? []) {
