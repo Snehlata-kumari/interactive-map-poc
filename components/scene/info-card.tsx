@@ -16,6 +16,9 @@ export interface CardContent {
   values?: Record<string, number>;
   /** Label of the button that zooms into the scene / opens the URL (onAction). */
   action?: string;
+  /** A marker's icon and colour: the card's header when it has no `info.image`. */
+  icon?: string;
+  color?: string;
 }
 
 /** The card's category chips (type, status…) with their colours. */
@@ -82,23 +85,38 @@ export function InfoCard({ project, content, onClose, onAction, onMedia, onDetai
       tabIndex={-1}
       className={cx(PANEL, "absolute inset-x-2 bottom-2 z-20 max-h-[70dvh] overflow-y-auto outline-none sm:inset-x-auto sm:end-16 sm:top-20 sm:bottom-auto sm:w-80")}
     >
-      {info?.image && (
+      {info?.image ? (
         <div className="relative aspect-video overflow-hidden rounded-t-panel bg-surface-muted">
           <Image src={info.image} alt="" fill sizes="(min-width: 640px) 320px, 100vw" className="object-cover" />
+        </div>
+      ) : content.icon && (
+        <div className="grid h-24 place-items-center rounded-t-panel" style={{ background: content.color ?? "var(--color-brand)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
+          <img src={content.icon} alt="" className="size-12 drop-shadow" />
         </div>
       )}
       <div className="space-y-3 p-4">
         <div className="flex items-start gap-2">
           <div className="flex-1">
             <h2 className="text-base font-semibold">{info?.title ?? title}</h2>
-            {info?.subtitle && <p className="text-sm text-ink-muted">{info.subtitle}</p>}
+            {(info?.subtitle || info?.tag) && (
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
+                {info.subtitle}
+                {info.tag && <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand">{info.tag}</span>}
+              </p>
+            )}
           </div>
           <IconButton label="Close" variant="ghost" onClick={onClose}><CloseIcon /></IconButton>
         </div>
         {chips.length > 0 && (
           <div className="flex flex-wrap gap-1.5">{chips.map((c) => <Chip key={c.key} color={c.color}>{c.label}</Chip>)}</div>
         )}
-        {info?.description && <p className="text-sm leading-relaxed">{info.description}</p>}
+        {info?.description && (
+          <div className="space-y-1">
+            {(info.image || content.icon) && <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">About</h3>}
+            <p className="text-sm leading-relaxed">{info.description}</p>
+          </div>
+        )}
         {rows.length > 0 && (
           <dl className="divide-y divide-line text-sm">
             {rows.map((r) => (

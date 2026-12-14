@@ -81,6 +81,17 @@ export function centroid(points: Point[]): Point {
 
 export const NEUTRAL = "#94a3b8";
 
+/** The project with a scene's `palette` laid over its category colours. */
+export function withPalette(p: Project, palette?: Record<string, Record<string, string>>): Project {
+  if (!palette || !p.categories) return p;
+  const categories = { ...p.categories };
+  for (const [cat, colors] of Object.entries(palette)) {
+    const c = categories[cat];
+    if (c) categories[cat] = { ...c, options: c.options.map((o) => (colors[o.value] ? { ...o, color: colors[o.value] } : o)) };
+  }
+  return { ...p, categories };
+}
+
 export function hotspotColor(p: Project, h: Hotspot, colorBy?: string): string {
   if (!colorBy) return NEUTRAL;
   const value = h.categories?.[colorBy];
@@ -129,6 +140,8 @@ export function checkProject(p: Project): string[] {
   const ids = new Set((p.scenes ?? []).map((s) => s.id));
   const pct = (pt: Point) => pt.every((v) => typeof v === "number" && v >= 0 && v <= 100);
   if (!ids.has(p.rootScene)) problems.push(`rootScene "${p.rootScene}" is not a scene`);
+  for (const [k, c] of Object.entries(p.markerCategories ?? {}))
+    if (c.landmark && !c.icon && p.scenes.some((s) => s.markers?.some((m) => m.category === k && !m.icon))) problems.push(`markerCategories.${k}: landmark markers need an icon (the category's or each marker's)`);
   for (const s of p.scenes ?? []) {
     if (s.parent && !ids.has(s.parent)) problems.push(`scene "${s.id}": parent "${s.parent}" not found`);
     if (s.colorBy && !p.categories?.[s.colorBy]) problems.push(`scene "${s.id}": colorBy "${s.colorBy}" not a category`);
@@ -138,6 +151,10 @@ export function checkProject(p: Project): string[] {
     for (const v of s.filters?.ranges ?? []) if (!p.values?.[v]) problems.push(`scene "${s.id}": range filter "${v}" not a value`);
     for (const a of s.angles ?? []) if (!ids.has(a.scene)) problems.push(`scene "${s.id}": angle "${a.label}" → "${a.scene}" not a scene`);
     if (s.angles?.length && !s.angles.some((a) => a.scene === s.id)) problems.push(`scene "${s.id}": angles should list this scene too`);
+    for (const [c, colors] of Object.entries(s.palette ?? {}))
+      for (const v of Object.keys(colors)) if (!p.categories?.[c]?.options.some((o) => o.value === v)) problems.push(`scene "${s.id}": palette ${c}.${v} is not a category option`);
+    if (s.details?.planScene && !ids.has(s.details.planScene)) problems.push(`scene "${s.id}": details.planScene "${s.details.planScene}" not a scene`);
+    if (s.details?.status && !p.categories?.status?.options.some((o) => o.value === s.details!.status)) problems.push(`scene "${s.id}": details.status "${s.details.status}" not a status option`);
     for (const h of s.hotspots ?? []) {
       if (h.slot && !s.orbit) problems.push(`${s.id}/${h.id}: slot is only for orbit scenes`);
       if (h.slot && s.orbit && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
@@ -145,7 +162,7 @@ export function checkProject(p: Project): string[] {
     for (const h of s.hotspots ?? []) {
       if (!(h.slot && !h.points.length) && (h.points.length < 3 || !h.points.every(pct))) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);
       if (h.link && !ids.has(h.link)) problems.push(`${s.id}/${h.id}: link "${h.link}" not a scene`);
-      if (h.style && !["fill", "outline", "hidden"].includes(h.style)) problems.push(`${s.id}/${h.id}: style "${h.style}" is not fill, outline or hidden`);
+      if (h.style && !["fill", "outline", "hidden", "invisible"].includes(h.style)) problems.push(`${s.id}/${h.id}: style "${h.style}" is not fill, outline, hidden or invisible`);
       // Unknown categories / options / values are silently ignored by the
       // filters, colours and card, so flag them here.
       for (const [c, v] of Object.entries(h.categories ?? {})) {

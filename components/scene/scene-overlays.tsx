@@ -39,13 +39,15 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   const markers: Marker[] = scene.markers ?? [];
   const categories = project.markerCategories ?? {};
   const visible = markers.filter((m) => !m.category || !hidden.includes(m.category));
-  const tip = hovered ? hotspots.find((h) => h.id === hovered) : undefined;
+  // "invisible" areas (a photo you click into) get no ring, label or tooltip.
+  const unseen = (h: { style?: string }) => (h.style ?? scene.hotspotStyle) === "invisible";
+  const tip = hovered ? hotspots.find((h) => h.id === hovered && !unseen(h)) : undefined;
   // Over a ring the name is already shown: the tooltip only adds a summary (units).
   const tipSub = tip ? (summary(project, tip.link) ?? floorOf(project, tip)) : undefined;
-  const rings = scene.hotspotRings ? hotspots.filter((h) => !h.dimmed).map((h) => ({ id: h.id, label: h.label ?? h.id, at: centroid(h.points) })) : [];
+  const rings = scene.hotspotRings ? hotspots.filter((h) => !h.dimmed && !unseen(h)).map((h) => ({ id: h.id, label: h.label ?? h.id, at: centroid(h.points) })) : [];
   // Rings carry their names, so no separate labels on top of them.
   const labels = scene.showLabels && !rings.length
-    ? hotspots.filter((h) => !h.dimmed && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
+    ? hotspots.filter((h) => !h.dimmed && !unseen(h) && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
     : [];
 
   return (

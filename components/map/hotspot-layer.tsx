@@ -14,7 +14,7 @@ export interface DrawnHotspot extends Hotspot {
  *  hover/focus highlights it and reports it for the tooltip. */
 export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, reveal, opacity, activeId, selectedId, onActivate, onHover }: {
   hotspots: DrawnHotspot[];
-  style?: "fill" | "outline" | "hidden";
+  style?: "fill" | "outline" | "hidden" | "invisible";
   /** Colour for "outline" zones (light fill, deeper when lit); default white outlines. */
   tint?: string;
   /** Shapes stay invisible (still hoverable) until lit: scene.hotspotRings. */
@@ -62,9 +62,9 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, revea
             className="hotspot cursor-pointer transition-[fill-opacity,stroke-opacity] duration-200"
             vectorEffect="non-scaling-stroke"
             fill={color}
-            fillOpacity={h.dimmed ? 0.08 : lit ? (zone ? 0.55 : (opacity?.lit ?? 0.7)) : rest}
+            fillOpacity={style === "invisible" ? 0 : h.dimmed ? 0.08 : lit ? (zone ? 0.55 : (opacity?.lit ?? 0.7)) : rest}
             stroke={style === "fill" || zone ? color : "#fff"}
-            strokeOpacity={h.dimmed ? 0.2 : edge}
+            strokeOpacity={style === "invisible" ? 0 : h.dimmed ? 0.2 : edge}
             strokeWidth={zone ? (lit ? 1.5 : 1) : lit ? 2.5 : 1.25}
             strokeLinejoin="round"
             style={{ pointerEvents: h.dimmed ? "none" : "auto" }}

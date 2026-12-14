@@ -28,6 +28,37 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
       {markers.map((m, i) => {
         const { x, y } = toScreen(m.point);
         const cat = m.category ? categories[m.category] : undefined;
+        const icon = m.icon ?? cat?.icon;
+        // A line glyph (SVG) is drawn white on the pin; anything else is a photo thumbnail.
+        const glyph = !!icon && /\.svg($|\?)/.test(icon);
+        if (cat?.landmark && icon)
+          return (
+            <button
+              key={m.id}
+              type="button"
+              data-id={m.id}
+              onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
+              aria-pressed={m.id === selectedId}
+              aria-label={`${m.label} (${cat.label})`}
+              className="group absolute flex w-28 -translate-x-1/2 -translate-y-[22px] flex-col items-center gap-1 motion-safe:animate-pin-in"
+              style={{ left: x, top: y, ...dropIn(i) }}
+            >
+              {/* A landmark that opens the next step glows, so it reads as the way in. */}
+              {m.link && (
+                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 size-11 -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
+              )}
+              <span
+                className={cx("relative grid size-11 place-items-center rounded-full bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] transition-[scale,background-color] group-hover:scale-110 group-hover:bg-ink/55", m.id === selectedId && "scale-110 bg-ink/60 ring-2 ring-white")}
+                style={cat.color ? { boxShadow: `0 0 0 3px ${cat.color}55` } : undefined}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
+                <img src={icon} alt="" className="size-7 drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" />
+              </span>
+              <span className="text-center text-[10px] leading-tight font-bold tracking-wider text-white uppercase [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_0_8px_rgb(0_0_0/0.5)]">
+                {m.label}
+              </span>
+            </button>
+          );
         if (cat?.compact)
           return (
             <button
@@ -42,7 +73,10 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               style={{ left: x, top: y, background: cat.color ?? "var(--color-brand)", ...dropIn(i) }}
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
-              {m.icon ? <Image src={m.icon} alt="" width={24} height={24} sizes="24px" className="size-6 rounded-full" /> : cat.label.charAt(0)}
+              {glyph ? (
+                // eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph
+                <img src={icon} alt="" className="size-4" />
+              ) : icon ? <Image src={icon} alt="" width={24} height={24} sizes="24px" className="size-6 rounded-full" /> : cat.label.charAt(0)}
             </button>
           );
         return (
@@ -65,8 +99,13 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
                 <span className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse" style={pulseAt(i)} />
               </span>
             </span>
-            {m.icon ? (
-              <Image src={m.icon} alt="" width={22} height={22} sizes="22px" className="size-[22px] rounded-full" />
+            {glyph ? (
+              <span className="grid size-[22px] place-items-center rounded-full bg-brand" style={cat?.color ? { background: cat.color } : undefined}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
+                <img src={icon} alt="" className="size-3.5" />
+              </span>
+            ) : icon ? (
+              <Image src={icon} alt="" width={22} height={22} sizes="22px" className="size-[22px] rounded-full" />
             ) : (
               <span className="size-[22px] rounded-full bg-brand" style={cat?.color ? { background: cat.color } : undefined} aria-hidden />
             )}

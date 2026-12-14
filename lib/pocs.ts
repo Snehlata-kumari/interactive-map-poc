@@ -23,9 +23,9 @@ export const POCS: Poc[] = [
     developer: "Bloom Holding",
     location: "Al Ain, Abu Dhabi",
     reference: "https://almetlaa.bloomholding.com/",
-    summary: "The platform's first project, made in the SVG editor on the Al Metlaa model: map → region → city maps with plots coloured by status (filters for status, typology, plot area and GFA) → building → villa → floor plans.",
-    flow: ["Map", "Region", "City", "Plots", "Villa", "Floor plan"],
-    cover: "/projects/al-metlaa/city-4.webp",
+    summary: "Bloom's villa community in Al Ain (2,268 plots, 12 clusters): UAE map → masterplan with districts and community amenities → Town Centre apartments, Lakeside (MT05) and Garden (MT07) clusters with plots by status and price → villa façade, details page (overview, plan, cutsheet, interior, gallery) and floor plans. Real plot data, sample prices.",
+    flow: ["UAE", "Masterplan", "District", "Cluster", "Villa", "Details · Plan"],
+    cover: "/projects/al-metlaa/villa/villa-photo.webp",
   },
   {
     slug: "lumen-ridge",
