@@ -45,6 +45,8 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   // Over a ring the name is already shown: the tooltip only adds a summary (units).
   const tipSub = tip ? (summary(project, tip.link) ?? floorOf(project, tip)) : undefined;
   const rings = scene.hotspotRings ? hotspots.filter((h) => !h.dimmed && !unseen(h)).map((h) => ({ id: h.id, label: h.label ?? h.id, at: centroid(h.points) })) : [];
+  // The zones' colour for their tags (white outlines would vanish on a white tag: brand instead).
+  const ringColor = scene.hotspotColor && !/^#f{3}(f{3})?$/i.test(scene.hotspotColor) ? scene.hotspotColor : undefined;
   // Rings carry their names, so no separate labels on top of them.
   const labels = scene.showLabels && !rings.length
     ? hotspots.filter((h) => !h.dimmed && !unseen(h) && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
@@ -53,7 +55,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   return (
     <>
       <HotspotLabels labels={labels} />
-      <ZoneRings rings={rings} activeId={hovered} onActivate={onActivate} onHover={onHover} />
+      <ZoneRings rings={rings} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
       {tip && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-16">
@@ -65,7 +67,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
             <Legend project={project} categoryId={colorBy} hotspots={hotspots} choices={colorChoices} onPick={onColorBy} />
           </div>
         )}
-        <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />
+        {scene.markerFilter !== false && <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />}
       </div>
       {/* Bottom-end column: the floor picker sits above the toolbar and scrolls
           in whatever height is left under the top bar. */}

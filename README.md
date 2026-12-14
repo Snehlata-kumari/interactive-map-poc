@@ -68,7 +68,7 @@ Types with comments: `lib/schema.ts`. The shape:
     "hotspotStyle": "fill",                  // "fill" | "outline" | "hidden"
     // "hotspotColor": "#DB324D",           // tints "outline" zones (soft wash, deeper on hover)
     "colorBy": "status",                     // colour + legend (only values used in the scene; hidden on desktop when the sidebar filters by that category, its checkboxes show the colours); changing another coloured category filter, or the legend switch, recolours by that category
-    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },  // all boxes ticked = no filter; every box of a category unticked = nothing shows; counts and slider ends follow the other filters
+    "filters": { "categories": ["status"], "ranges": ["area"], "search": true },  // no box ticked = no filter (all show); ticking boxes shows only those; counts and slider ends follow the other filters
     "hotspots": [{
       "id": "A-002", "label": "Building 1",
       "points": [[14.55, 83.86], [15.47, 88.35], [20.1, 87.2], [19.3, 82.9]],
@@ -95,17 +95,20 @@ Types with comments: `lib/schema.ts`. The shape:
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
   picker across the floors of a building), `showLabels` (always show hotspot labels),
+  `markerFilter: false` (no show/hide bar for the marker categories at the bottom),
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
-  a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a pulsing ring with the zone's name marks each zone's centre; the
-  shape shows on hover of the ring or the area, e.g. a city on a world map, plot areas on an aerial),
-  `hotspotOpacity` (`{ rest, lit }`, 0–1: "fill" shapes' strength at rest / hovered, e.g. light
+  a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a blinking marker in `hotspotColor` with the zone's name above it marks each zone's centre; the
+  shape shows on hover of the marker or the area, e.g. a city on a world map, plot areas on an aerial;
+  with `hotspotOpacity` the zones stay washed in `hotspotColor`),
+  `hotspotBlink: true` (the shapes fade in and out together, steady while hovered; e.g. the UAE POC's Cluster MT07 villas),
+  `hotspotOpacity` (`{ rest, lit }`, 0–1: "fill" shapes' or tinted "outline" zones' strength at rest / hovered, e.g. light
   floor bands over a building render), `palette` (`{ "status": { "available": "#84cc16", … } }`: this scene's own category colours,
   for a photo where the project's colours blend in), `details` (a villa's page, Al Metlaa style: a bar at the bottom of the scene with the plot
   and **View details**, opening a full page with a side menu: Overview (photo with status badge,
   `stats` tiles, `specs` and `location` tables), Floor plan (`plan` image; `planScene` = the
   clickable plan scene), Cutsheet (`cutsheet` PDF), Explore VR (`tour`: 360° "tour" media with
   their doorway `links`, walked in the page), Interior and Gallery (photo lists);
-  `demo: true` shows "Sample data"; see Al Metlaa's `villa-type3` scene; the same object as a unit
+  `demo: true` shows "Sample data"; see the UAE POC's `villa-6bed` scene; the same object as a unit
   card's `info.details` makes that card's **View details** open this page for the unit:
   `kind: "unit"` words it for an apartment, and `onFloor` (`{ image, size, outline }`: the whole
   floor plan and the unit's outline on it, image percent) adds Floor plan's **Unit Layout / On the
@@ -239,7 +242,7 @@ a project.json (see below).
 
 | POC | Modelled on | Data | Images |
 |---|---|---|---|
-| `/poc/al-metlaa` | Bloom Holding, almetlaa.bloomholding.com | `data/pocs/al-metlaa/project.json` | `public/projects/al-metlaa/` |
+| `/poc/uae` | Bloom Holding, almetlaa.bloomholding.com | `data/pocs/uae/project.json` | `public/projects/uae/` |
 | `/poc/lumen-ridge` | ICTReD, ictred.ae/project (how it works only) | `data/pocs/lumen-ridge/project.json` | `public/projects/lumen-ridge/` |
 | `/poc/maserati-island` | SAMANA Collecta, samana-collecta.com/experience | `data/pocs/maserati-island/project.json` | `public/projects/maserati-island/` |
 | `/poc/coral-bay` | Bloom map-plot demo (map-plot-dev.appskeeper.in/c3d9): floors first | `data/pocs/coral-bay/project.json` (built by `scripts/pocs/coral-bay/build.mjs`) | `public/projects/coral-bay/` |
@@ -262,9 +265,11 @@ photos, 360° tour, full details page). `node scripts/pocs/coral-bay/build.mjs` 
 `plan.mjs` draws each floor from the same geometry the unit outlines and areas come from;
 statuses and prices are sample data. Credits: `docs/pocs/coral-bay/CREDITS.md`.
 
-**Al Metlaa** is the platform's first project (the SVG-editor import that was
-`data/project.json`), now the stakeholder demo of Bloom Holding's villa community in
-Al Ain: UAE map → masterplan (Town Centre, Lakeside and Garden districts, community
+**UAE** (formerly `al-metlaa`) is the platform's first project (the SVG-editor import that was
+`data/project.json`), now the stakeholder demo of Bloom Holding's Al Metlaa villa community in
+Al Ain: UAE map → masterplan (`/poc/uae/masterplan`; scenes `town-centre`, `lakeside`,
+`garden-district` → `cluster-mt05` / `cluster-mt07` → `villa-4bed` / `villa-6bed` → plans,
+Town Centre → `residences`) (Town Centre, Lakeside and Garden districts, community
 amenities on the map) → district → cluster (plots by status, price filter) or the Town
 Centre apartments → villa façade with its details page → floor plans. Plot numbers,
 areas, GFA, cluster sizes and the villa mix are the real project's; prices, statuses,

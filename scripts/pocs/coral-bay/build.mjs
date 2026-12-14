@@ -112,8 +112,8 @@ for (const n of INTERIOR) copy(`public/projects/maserati-island/units/photos/${n
 const ROOMS = ["entrance", "kitchen", "living", "master", "bedroom", "bathroom", "terrace"];
 for (const n of ROOMS) copy(`public/projects/lumen-ridge/tours/${n}.webp`, `tours/${n}.webp`);
 for (const n of ["airplane", "palm", "city", "residence", "shopping", "bus", "park", "lake", "pool", "sports", "clubhouse", "clinic", "school", "fountain", "mosque"])
-  copy(`public/projects/al-metlaa/icons/${n}.svg`, `icons/${n}.svg`);
-copy("public/projects/al-metlaa/uae-north.webp", "location/uae.webp");
+  copy(`public/projects/uae/icons/${n}.svg`, `icons/${n}.svg`);
+copy("public/projects/uae/uae-north.webp", "location/uae.webp");
 await sharp(path.join(ASSETS, "location.webp")).toFile(out("location/dubai.webp"));
 for (const b of BUILDINGS) await sharp(path.join(ASSETS, b.image)).toFile(out(`buildings/${b.image}`));
 // The four-view sheet: each view (without its caption) for the gallery.

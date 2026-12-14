@@ -10,18 +10,21 @@ export interface ZoneRing {
   at: Point;
 }
 
-/** scene.hotspotRings: a pulsing red ring at each zone's centre, its name under
- *  it (red reads on any photo; the zone's own colour is scene.hotspotColor).
- *  Hovering or focusing a ring lights its zone (the shape appears); clicking
- *  opens it like the zone itself. Unscaled, placed with `toScreen`. */
-export function ZoneRings({ rings, color = "#e11d1d", activeId, onActivate, onHover }: {
+/** scene.hotspotRings: a blinking marker at each zone's centre (a dot in the
+ *  zone's colour with a white rim and a halo rippling out), its name in a
+ *  quiet tag above it. Hovering or focusing the marker lights its zone and
+ *  darkens the tag; clicking opens it like the zone itself. "Lakeside · MT05"
+ *  shows the part after " · " lighter. Unscaled, placed with `toScreen`. */
+export function ZoneRings({ rings, color, activeId, onActivate, onHover }: {
   rings: ZoneRing[];
+  /** The marker's colour (scene.hotspotColor); default the brand colour. */
   color?: string;
   activeId?: string | null;
   onActivate: (id: string) => void;
   onHover: (id: string | null) => void;
 }) {
   const { toScreen } = useStage();
+  const tone = color ?? "var(--color-brand)";
   const enter = (e: { currentTarget: HTMLElement }) => onHover(e.currentTarget.dataset.id!);
   const leave = () => onHover(null);
   return (
@@ -29,6 +32,7 @@ export function ZoneRings({ rings, color = "#e11d1d", activeId, onActivate, onHo
       {rings.map((r, i) => {
         const { x, y } = toScreen(r.at);
         const lit = r.id === activeId;
+        const [name, ...rest] = r.label.split(" · ");
         return (
           <button
             key={r.id}
@@ -40,26 +44,24 @@ export function ZoneRings({ rings, color = "#e11d1d", activeId, onActivate, onHo
             onPointerLeave={leave}
             onFocus={enter}
             onBlur={leave}
-            className="absolute grid size-14 -translate-1/2 place-items-center rounded-full motion-safe:animate-pin-in"
+            // The button is the marker; its centre is the zone's centre.
+            className="absolute grid size-8 -translate-1/2 place-items-center rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus motion-safe:animate-pin-in"
             style={{ left: x, top: y, ...dropIn(i) }}
           >
-            {/* Two red halos rippling outwards, out of step, so the spot is never still. */}
-            <span aria-hidden className="pointer-events-none absolute inset-2 rounded-full opacity-70 motion-safe:animate-pin-pulse" style={{ background: color, ...pulseAt(i) }} />
-            <span aria-hidden className="pointer-events-none absolute inset-2 rounded-full opacity-70 motion-safe:animate-pin-pulse" style={{ background: color, animationDelay: `${(i * 0.37 + 1.2) % 2.4}s` }} />
-            {/* The ring: thick red band with a white edge, a white centre dot. */}
+            {/* The name above the marker: small, regular weight, muted. */}
+            <span
+              className={`pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 rounded-full bg-surface/90 px-2.5 py-0.5 text-[11px] whitespace-nowrap shadow-panel backdrop-blur-sm transition-colors duration-200 ${lit ? "text-ink" : "text-ink-muted"}`}
+            >
+              {name}
+              {rest.length > 0 && <span className="text-ink-muted/80"> · {rest.join(" · ")}</span>}
+            </span>
+            {/* A halo rippling out and a blinking dot (both still under reduced motion). */}
+            <span aria-hidden className="pointer-events-none absolute inset-1.5 rounded-full opacity-70 motion-safe:animate-pin-pulse" style={{ background: tone, ...pulseAt(i) }} />
             <span
               aria-hidden
-              className={`relative grid size-10 place-items-center rounded-full border-[5px] bg-white/30 shadow-[0_4px_14px_rgb(0_0_0/0.45)] ring-2 ring-white transition-transform duration-200 ${lit ? "scale-125" : ""}`}
-              style={{ borderColor: color }}
-            >
-              <span className="size-3 rounded-full bg-white shadow-[0_0_0_2px_rgb(0_0_0/0.15)]" />
-            </span>
-            <span
-              className="pointer-events-none absolute top-full mt-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-[0_4px_14px_rgb(0_0_0/0.35)] ring-2 ring-white"
-              style={{ background: color }}
-            >
-              {r.label}
-            </span>
+              className={`relative size-3.5 rounded-full shadow-[0_2px_6px_rgb(0_0_0/0.4)] ring-[3px] ring-white transition-transform duration-200 motion-safe:animate-pulse ${lit ? "scale-125" : ""}`}
+              style={{ background: tone }}
+            />
           </button>
         );
       })}

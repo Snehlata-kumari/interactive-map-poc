@@ -21,6 +21,9 @@ const ZOOM_MS = 450;
 /** Past this zoom the full-resolution image is layered on (progressive load):
  *  the original file, unoptimized, since the optimizer caps widths at 3840 px. */
 const HIRES_AT = 1.5;
+/** Drag and wheel inside these stay theirs (a scrolling list, a card or
+ *  panel over the map): the map neither pans nor zooms. */
+const KEEP = "[data-no-pan], [role=dialog]";
 
 interface View { scale: number; x: number; y: number }
 export interface StageApi {
@@ -140,7 +143,7 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
     };
     const down = (e: PointerEvent) => {
       // The SVG placement box drags itself.
-      if (e.button !== 0 || (e.target as Element).closest("[data-no-pan]")) return;
+      if (e.button !== 0 || (e.target as Element).closest(KEEP)) return;
       pointers.current.set(e.pointerId, local(e));
       if (pointers.current.size === 1) moved.current = 0;
     };
@@ -165,8 +168,8 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
       if (moved.current > 4) { e.stopPropagation(); e.preventDefault(); }
     };
     const wheel = (e: WheelEvent) => {
-      // Panels that scroll (the floor list) keep the wheel; the map doesn't zoom.
-      if ((e.target as Element).closest("[data-no-pan]")) return;
+      // Panels that scroll (the floor list, cards, About) keep the wheel; the map doesn't zoom.
+      if ((e.target as Element).closest(KEEP)) return;
       e.preventDefault();
       const p = local(e);
       zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), p.x, p.y);
