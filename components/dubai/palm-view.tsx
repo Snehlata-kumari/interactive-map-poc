@@ -19,6 +19,7 @@ import {
 } from "./wide-view/places";
 import { PalmPlaceMarkers } from "./wide-view/palm-place-markers";
 import { WideLabels } from "./wide-view/wide-labels";
+import { PocMenu } from "./poc-menu";
 
 /** A satellite frame that includes both Palm Jumeirah and the real Dubai Marina location. */
 const MARINA = [
@@ -99,14 +100,17 @@ export function PalmView() {
         >
           <BackIcon /> UAE map
         </Link>
-        <button
-          ref={droneButton}
-          type="button"
-          onClick={() => setTouring(true)}
-          className={`pointer-events-auto px-4 py-2.5 text-sm ${DRONE}`}
-        >
-          <DroneIcon /> Drone view
-        </button>
+        <div className="flex items-start gap-2">
+          <button
+            ref={droneButton}
+            type="button"
+            onClick={() => setTouring(true)}
+            className={`pointer-events-auto px-4 py-2.5 text-sm ${DRONE}`}
+          >
+            <DroneIcon /> Drone view
+          </button>
+          <PocMenu />
+        </div>
       </header>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-56 bg-gradient-to-t from-black/60 to-transparent" />

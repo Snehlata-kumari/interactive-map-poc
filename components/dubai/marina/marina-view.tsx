@@ -11,6 +11,7 @@ import { LoadingOverlay } from "../loading-overlay";
 import { GLASS, ROUTES } from "../routes";
 import { BuildingTags } from "./building-tags";
 import { BUILDINGS, MARINA_CREDIT_URL, MARINA_IMAGE, MARINA_SIZE, STATUS, buildingById } from "./buildings";
+import { PocMenu } from "../poc-menu";
 
 const MAX_ZOOM = 2.5;
 const HOTSPOTS = BUILDINGS.map((b) => ({ id: b.id, label: `${b.name}, ${STATUS[b.status].label}`, points: b.outline, color: STATUS[b.status].color }));
@@ -71,6 +72,7 @@ export function MarinaView() {
               <li key={s.label} className="flex items-center gap-2"><span className="size-2.5 rounded-sm" style={{ background: s.color }} />{s.label}</li>
             ))}
           </ul>
+          <PocMenu />
         </div>
       </header>
 
