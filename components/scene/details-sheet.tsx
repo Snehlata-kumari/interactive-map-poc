@@ -9,7 +9,7 @@ import { Button, Chip, PANEL, cx } from "../ui";
 import { BackIcon, GalleryIcon } from "../ui/icons";
 import { Amenities, DetailsTabs } from "./details-tabs";
 import type { CardContent } from "./info-card";
-import { DemoBadge, PaymentPlans, enquiryHref } from "./project-parts";
+import { PaymentPlans, enquiryHref } from "./project-parts";
 
 export interface SimilarUnit { id: string; title: string; image?: string; line?: string }
 
@@ -54,7 +54,6 @@ export function DetailsSheet({ project, content, similar, onSelect, onClose }: {
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
         <Button variant="ghost" onClick={onClose}><BackIcon /> Back to map</Button>
         <p className="min-w-0 flex-1 truncate text-sm text-ink-muted">{project.name} · {title}</p>
-        <DemoBadge project={project} />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-8 p-4 md:p-8">

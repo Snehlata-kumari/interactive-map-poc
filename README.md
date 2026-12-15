@@ -81,6 +81,8 @@ Types with comments: `lib/schema.ts`. The shape:
     }],
     "markers": [{ "id": "school", "label": "School", "point": [40, 40],
                   "icon": "/projects/x/school.png", "info": { "description": "…" } }]
+    // A marker with "link" can be a rich callout (photo card on a line to the spot):
+    // "callout": { "image": "/projects/x/tower.webp", "subtitle": "Six storeys", "cta": "Explore floors" }
   }]
 }
 ```
@@ -88,13 +90,15 @@ Types with comments: `lib/schema.ts`. The shape:
 **Optional extras** (all generic, used by the POCs; types in `lib/schema.ts`):
 
 - Project: `about` (developer, location, tagline, description, `facts`, `brochure`,
-  `demo: true` for a "Demo data" badge), `contact` (`phone`, `whatsapp`, `email`),
+  `demo: true` marks placeholder data; not shown to visitors), `contact` (`phone`, `whatsapp`, `email`),
   `gallery` (media list), `markerCategories` (marker groups with colour and
   `compact` pins → a show/hide bar; `landmark: true` + `icon` draws each marker as a white outline icon with its name in capitals under it, Bloom-map style, and its card gets the icon on a band of the category colour when it has no photo), `amenities` (id → label), `nearby`
   (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
-  picker across the floors of a building), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
+  picker across the floors of a building), `films` (`[{ id, label, video, poster? }]`: a
+  strip of preview cards at the bottom centre (Interactive first, then each film with its poster and an
+  `icon`: `drone`, `night` or `film`) plays one over the scene, e.g. a drone fly-past or a night clip), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
   its shape, on a thin line down to its top, with what it opens, e.g. "96 units · 57 available": for towers on a skyline photo),
   `markerFilter: false` (no show/hide bar for the marker categories at the bottom),
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
@@ -109,7 +113,7 @@ Types with comments: `lib/schema.ts`. The shape:
   `stats` tiles, `specs` and `location` tables), Floor plan (`plan` image; `planScene` = the
   clickable plan scene), Cutsheet (`cutsheet` PDF), Explore VR (`tour`: 360° "tour" media with
   their doorway `links`, walked in the page), Interior and Gallery (photo lists);
-  `demo: true` shows "Sample data"; see the UAE POC's `villa-6bed` scene; the same object as a unit
+  `demo: true` marks it as sample content (not shown); see the UAE POC's `villa-6bed` scene; the same object as a unit
   card's `info.details` makes that card's **View details** open this page for the unit:
   `kind: "unit"` words it for an apartment, and `onFloor` (`{ image, size, outline }`: the whole
   floor plan and the unit's outline on it, image percent) adds Floor plan's **Unit Layout / On the
@@ -127,7 +131,10 @@ Types with comments: `lib/schema.ts`. The shape:
   `spacing` and measured `keys`; for a round/oval tower its plan's `ratio` and
   the camera's angle `turn: [start, per frame]` and optionally `bends` (how its
   floors curve on screen, measured per frame), for a boxy one `shape:
-  "faces"` and per key the `corners` of its faces. A hotspot with a `slot`
+  "faces"` and per key the `corners` of its faces (`[x, top, bottom]`, plus x at the
+  bottom when the camera looks up and the corners lean; a key's `spacing`, one number or one
+  per face, overrides the floor spacing there, e.g. for a glass face seen up close). `tower` can be left out for a
+  clip without units. A hotspot with a `slot`
   (`{ floor, from, to }`: a floor between two angles round the building, or on
   a "faces" tower between two places across its faces, 0–100 the first face,
   100–200 the second, …) is drawn on the building in every frame and hidden
@@ -274,7 +281,7 @@ Town Centre → `residences`) (Town Centre, Lakeside and Garden districts, commu
 amenities on the map) → district → cluster (plots by status, price filter) or the Town
 Centre apartments → villa façade with its details page → floor plans. Plot numbers,
 areas, GFA, cluster sizes and the villa mix are the real project's; prices, statuses,
-handover and payment plans are samples (the About panel says "Demo data").
+handover and payment plans are samples (marked `about.demo`, not shown to visitors).
 
 **Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
 (`npm run poc:seed -- maserati-island --force`). It opens on the same UAE map as
@@ -291,10 +298,12 @@ its frames (`scripts/pocs/maserati-island/tower.mjs`); how the floors curve on
 screen is measured from the frames by `node scripts/pocs/maserati-island/bends.mjs`
 (writes `tower-bends.json`, read by `tower.mjs`). A new video needs new
 measurements; then re-run `bends.mjs` and copy the tower into project.json. All six buildings use this one video. To compare, Mistral also
-has a second view, `mistral-2` (opened from its own tower on the first screen): the team's second drone orbit
-("rotating-building-2.mp4", a boxy office tower at dusk, its top 8 floors in
-shot, measured as faces in `tower-2.mjs`); `build.mjs 2` rebuilds just that
-one. The other images are placeholders.
+has a second view, `mistral-2` (opened from its own tower on the first screen): the team's
+"corporate-tower.mp4" (a boxy office tower filmed from street level, its 16 floors
+numbered 1–16, measured as faces in `tower-3.mjs`), with an Interactive / Drone /
+Night / Night View 2 preview strip at the bottom (scene `films`: the team's
+"corporate-tower-drone.mp4", "-night.mp4" and "-night-view2.mp4", played over the
+building with the player's controls; "Interactive" goes back to the units); `build.mjs 2` rebuilds those four videos. The other images are placeholders.
 
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
 uses none of its files: the UAE map (the same satellite map and landmark icons as Coral Bay;

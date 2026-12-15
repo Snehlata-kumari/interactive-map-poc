@@ -281,8 +281,12 @@ const map = {
 const dubai = {
   id: "dubai", parent: "uae", title: "Coral Bay · Jumeirah, Dubai", image: `${BASE}/location/dubai.webp`, size: [3840, 2560], focus: [40, 40],
   markers: [
-    mk("coral-one-pin", "Coral One", "project", [13, 24], "residence", null, "coral-one"),
-    mk("coral-crescent-pin", "Coral Crescent", "project", [27, 19.5], "residence", null, "coral-crescent"),
+    // The two residences as rich callouts (photo, tagline, action), each on land:
+    // Coral One just behind the Jumeirah beach, Coral Crescent on the Port Rashid peninsula.
+    ...BUILDINGS.map((b, i) => ({
+      ...mk(`${b.id}-pin`, b.name, "project", [[13.6, 27.4], [27, 19.5]][i], "residence", null, b.id),
+      callout: { image: `${BASE}/buildings/${b.image}`, subtitle: b.tagline, cta: "Explore floors" },
+    })),
     mk("beach", "Jumeirah Beach", "leisure", [6, 27], "palm", place("Jumeirah Beach", "Parks & leisure", "Open public beach with a running track, cafés and lifeguards.", [["Walk", "5 min"]], "Open")),
     mk("port", "Port Rashid & Cruise Terminal", "transport", [44, 13.5], "lake", place("Port Rashid", "Transport", "Dubai's cruise terminal and the Queen Elizabeth 2 hotel.", [["Drive", "10 min"]], "Open")),
     mk("difc", "DIFC & Business District", "city", [58, 40], "city", place("DIFC", "Business", "The financial centre's offices, galleries and restaurants.", [["Drive", "12 min"]], "Open")),

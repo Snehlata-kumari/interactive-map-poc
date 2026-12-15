@@ -91,7 +91,6 @@ export function FloorCard({ building, floor, floors, onClose, onStep }: {
         ))}
       </ul>
 
-      <p className="mt-4 rounded-lg bg-[#f5c46b]/15 px-3 py-2 text-xs text-[#f8dca6]">Sample data: apartments and prices are placeholders.</p>
     </section>
   );
 }

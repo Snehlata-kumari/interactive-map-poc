@@ -9,11 +9,12 @@
  *
  * - "mistral" (Reference 1, the oval tower): floors 1–40, four plans by floor
  *   band (oval.mjs); its 360° units' slots are set to the plans' angles.
- * - "mistral-2" (Reference 2, the slab): floors 33–40, one typical floor (plan.mjs).
+ * - "mistral-2" (Reference 2, the corporate tower): floors 1–16, one typical floor (plan.mjs).
  * - Plans drawn by plan-svg.mjs → floors/<scene>…webp and plans/<scene>-…webp;
  *   unit outlines and areas come from the same geometry.
- * - 3D: models/<scene>-<type>.glb (model.mjs: walls from the plan, Poly Haven
- *   CC0 furniture).
+ * - 3D: every unit shows the team's furnished floor plan, models/floor-plan-3d.glb
+ *   (their 3d-floor-plan-3 FBX, converted by fbx.mjs; rerun that for a new one).
+ *   model.mjs, which drew one dollhouse per type from the plans, is no longer used.
  * - Photos, VR rooms: Pexels / Poly Haven files already in Lumen Ridge
  *   (public/projects/lumen-ridge, built by its build.mjs), copied over.
  * - Videos: Pexels clips (VIDEOS), downloaded at 720p.
@@ -29,7 +30,6 @@ import { createRequire } from "node:module";
 import { SLAB_FLOOR } from "./plan.mjs";
 import { BANDS, ovalFloor } from "./oval.mjs";
 import { floorSvg, unitSvg } from "./plan-svg.mjs";
-import { FURNITURE, unitModel } from "./model.mjs";
 
 const sharp = createRequire(import.meta.url)("sharp");
 const ROOT = path.resolve(import.meta.dirname, "../../..");
@@ -37,13 +37,15 @@ const PUB = path.join(ROOT, "public/projects/maserati-island");
 const LUMEN = path.join(ROOT, "public/projects/lumen-ridge");
 const JSON_FILE = path.join(ROOT, "data/pocs/maserati-island/project.json");
 const url = (rel) => `/projects/maserati-island/${rel}`;
+/** Every unit's 3D model: the team's furnished floor plan (fbx.mjs). */
+const MODEL = url("models/floor-plan-3d.glb");
 const out = (rel) => { const p = path.join(PUB, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); return p; };
 const PLAN_W = 3600;
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 /** Each 360° view and its floors: [floor numbers, plan, file name of the plan]. */
 const TOWERS = [
-  { scene: "mistral-2", plans: [[range(33, 40), SLAB_FLOOR, "mistral-2"]] },
+  { scene: "mistral-2", plans: [[range(1, 16), SLAB_FLOOR, "mistral-2"]] },
   { scene: "mistral", plans: BANDS.map((b) => [range(b[0], b[1]), ovalFloor(b), `mistral-${b[0]}-${b[1]}`]), slots: true },
 ];
 
@@ -95,8 +97,7 @@ for (const room of Object.keys(VR)) fs.copyFileSync(path.join(LUMEN, `tours/${ro
 for (const [file, id] of VIDEOS) await download(file, id);
 
 for (const t of TOWERS) {
-  console.log(`• ${t.scene}: plans, 3D models`);
-  t.models = {};
+  console.log(`• ${t.scene}: plans`);
   for (const [, floor, file] of t.plans) {
     // Named by content: a redrawn plan gets a new URL, so no browser shows an old one under the new outlines.
     const { data, info } = await sharp(Buffer.from(floorSvg(floor, PLAN_W))).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
@@ -108,17 +109,12 @@ for (const t of TOWERS) {
     for (const u of floor.units) {
       await sharp(Buffer.from(unitSvg(floor, u, 2000))).webp({ quality: 88 }).toFile(out(`plans/${file}-${u.id}.webp`));
       u.plan = url(`plans/${file}-${u.id}.webp`);
-      // One model per apartment type (the first drawn).
-      if (!t.models[u.type]) {
-        fs.writeFileSync(out(`models/${t.scene}-${u.type}.glb`), await unitModel(u));
-        t.models[u.type] = url(`models/${t.scene}-${u.type}.glb`);
-      }
     }
   }
 }
 
 // ── Media per unit ──────────────────────────────────────────────────────────
-function media(unit, floor, model) {
+function media(unit, floor) {
   const k = (floor + unit.n) % 3; // vary the photos from unit to unit
   const pick = (list) => list[k % list.length];
   const beds = unit.type !== "suite";
@@ -133,7 +129,7 @@ function media(unit, floor, model) {
     { type: "video", label: "Videos · Living room", src: url(`videos/tour-${k ? "living" : "open-plan"}.mp4`) },
     { type: "video", label: "Videos · Kitchen", src: url("videos/tour-kitchen.mp4") },
     { type: "video", label: "Videos · Bedroom & bath", src: url("videos/tour-bedroom.mp4") },
-    { type: "model", label: "3D model", src: model },
+    { type: "model", label: "3D model", src: MODEL },
     ...vrRooms.map((room, i) => ({
       type: "tour", label: label(room), src: url(`tours/vr-${room}.webp`), yaw: VR[room][1], ...(i === 0 && { start: true }),
       links: VR[room][2].filter(([to]) => vrRooms.includes(to)).map(([to, yaw]) => ({ to: label(to), yaw })),
@@ -157,7 +153,7 @@ for (const t of TOWERS) {
     h.link = floorId(f);
     if (t.slots) h.slot = { ...h.slot, from: u.a0, to: u.a1 }; // the 360° view draws the units as wide as the plan
     h.values = { ...h.values, area: u.sqft };
-    h.info = { ...h.info, subtitle: `${TYPE_SHORT[u.type]} | ${u.sqft.toLocaleString("en-US")} sq ft · Floor ${f}`, media: media(u, f, t.models[u.type]) };
+    h.info = { ...h.info, subtitle: `${TYPE_SHORT[u.type]} | ${u.sqft.toLocaleString("en-US")} sq ft · Floor ${f}`, media: media(u, f) };
   }
   const scenes = t.plans.flatMap(([floors, floor]) => floors.map((f) => ({
     id: floorId(f), parent: t.scene, title: `Floor ${f}`, floor: f,
@@ -187,7 +183,7 @@ const credits = [
   ...VIDEOS.map(([file, id, what]) => `| videos/tour-${file}.mp4 (${what}) | https://www.pexels.com/video/${id}/ | Pexels licence |`),
   "| units/photos/*.webp | Pexels photos, as listed in docs/pocs/lumen-ridge/CREDITS.md (g-living-*, g-kitchen-*, g-bedroom-*) | Pexels licence |",
   "| tours/vr-*.webp | Poly Haven HDRIs, as listed in docs/pocs/lumen-ridge/CREDITS.md (vr-*) | CC0 |",
-  ...Object.values(FURNITURE).map(([id, what]) => `| models/*.glb: ${what} | https://polyhaven.com/a/${id} | CC0 |`),
+  "| models/floor-plan-3d.glb | The team's 3D floor plan (3d-floor-plan-3.zip), converted by fbx.mjs | Supplied by the team |",
   "",
 ];
 fs.writeFileSync(path.join(ROOT, "docs/pocs/maserati-island/CREDITS.md"), credits.join("\n"));

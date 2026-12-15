@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { Marker, MarkerCategory, Point } from "@/lib/schema";
 import { PANEL, cx } from "../ui";
+import { DestinationPin } from "./destination-pin";
 import { useStage } from "./map-stage";
 
 /** Length (px) of the line from a pin's label down to its point. */
@@ -10,12 +11,21 @@ const STEM = 18;
 
 /** Pins drop in one after another, and their pulses are out of step, so the
  *  map doesn't blink in unison. */
-export const dropIn = (i: number) => ({ animationDelay: `${Math.min(i, 12) * 60}ms` });
-export const pulseAt = (i: number) => ({ animationDelay: `${((i * 0.37) % 2.4).toFixed(2)}s` });
+export const dropIn = (i: number) => ({
+  animationDelay: `${Math.min(i, 12) * 60}ms`,
+});
+export const pulseAt = (i: number) => ({
+  animationDelay: `${((i * 0.37) % 2.4).toFixed(2)}s`,
+});
 
 /** Fixed-size pins (schools, malls…) placed with `toScreen`, so they stay
  *  readable at any zoom. Clicking one opens its card or zooms into `link`. */
-export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }: {
+export function MarkerLayer({
+  markers,
+  categories = {},
+  selectedId,
+  onActivate,
+}: {
   markers: Marker[];
   /** The project's markerCategories: pin colour, compact pins. */
   categories?: Record<string, MarkerCategory>;
@@ -23,6 +33,26 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
   onActivate: (id: string) => void;
 }) {
   const { toScreen } = useStage();
+  // A destination callout's card is about this big, standing on a 30px leader above
+  // its point. Of centred / opening right / opening left, take the side whose card
+  // covers the fewest other pins (their glyph and label, or a callout's dot),
+  // and never one that leaves the stage on the left.
+  const sideFor = (m: Marker, x: number, y: number): "center" | "right" | "left" => {
+    const w = Math.max(m.label.length * 8.5, (m.callout?.subtitle?.length ?? 0) * 6.3) + 90;
+    const top = y - 135, bottom = y - 30;
+    const others = markers.filter((o) => o !== m).map((o) => {
+      const p = toScreen(o.point);
+      return o.callout ? [p.x - 8, p.y - 8, p.x + 8, p.y + 8] : [p.x - 18, p.y - 18, p.x + 18, p.y + 32];
+    });
+    const sides = { center: x - w / 2, right: x - 32, left: x - w + 32 } as const;
+    let best: keyof typeof sides = "center", score = Infinity;
+    for (const side of ["center", "right", "left"] as const) {
+      const l = sides[side], r = l + w;
+      const hits = others.filter(([a, b, c, d]) => a < r && c > l && b < bottom && d > top).length + (l < 0 ? 10 : 0);
+      if (hits < score) { best = side; score = hits; }
+    }
+    return best;
+  };
   return (
     <>
       {markers.map((m, i) => {
@@ -31,6 +61,10 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
         const icon = m.icon ?? cat?.icon;
         // A line glyph (SVG) is drawn white on the pin; anything else is a photo thumbnail.
         const glyph = !!icon && /\.svg($|\?)/.test(icon);
+        if (m.callout && m.link)
+          return (
+            <DestinationPin key={m.id} marker={{ ...m, callout: m.callout }} category={cat} x={x} y={y} side={sideFor(m, x, y)} selected={m.id === selectedId} index={i} onActivate={onActivate} />
+          );
         if (cat?.landmark && icon)
           return (
             <button
@@ -40,21 +74,24 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
               aria-pressed={m.id === selectedId}
               aria-label={`${m.label} (${cat.label})`}
-              className="group absolute flex w-28 -translate-x-1/2 -translate-y-[22px] flex-col items-center gap-1 motion-safe:animate-pin-in"
+              className="group absolute flex w-26 -translate-x-1/2 -translate-y-[15px] flex-col items-center gap-0.5 motion-safe:animate-pin-in"
               style={{ left: x, top: y, ...dropIn(i) }}
             >
               {/* A landmark that opens the next step glows, so it reads as the way in. */}
               {m.link && (
-                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 size-11 -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
+                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 size-[30px] -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
               )}
               <span
-                className={cx("relative grid size-11 place-items-center rounded-full bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] transition-[scale,background-color] group-hover:scale-110 group-hover:bg-ink/55", m.id === selectedId && "scale-110 bg-ink/60 ring-2 ring-white")}
+                className={cx(
+                  "relative grid size-[30px] place-items-center rounded-full bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] transition-[scale,background-color] group-hover:scale-110 group-hover:bg-ink/55",
+                  m.id === selectedId && "scale-110 bg-ink/60 ring-2 ring-white",
+                )}
                 style={cat.color ? { boxShadow: `0 0 0 3px ${cat.color}55` } : undefined}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
-                <img src={icon} alt="" className="size-7 drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" />
+                <img src={icon} alt="" className="size-[18px] drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" />
               </span>
-              <span className="text-center text-[10px] leading-tight font-bold tracking-wider text-white uppercase [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_0_8px_rgb(0_0_0/0.5)]">
+              <span className="text-center text-[8.5px] leading-tight font-bold tracking-wider text-white uppercase [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_0_8px_rgb(0_0_0/0.5)]">
                 {m.label}
               </span>
             </button>
@@ -69,14 +106,40 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               aria-pressed={m.id === selectedId}
               aria-label={`${m.label} (${cat.label})`}
               title={m.label}
-              className={cx("absolute isolate grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in", m.id === selectedId && "scale-125 ring-brand")}
-              style={{ left: x, top: y, background: cat.color ?? "var(--color-brand)", ...dropIn(i) }}
+              className={cx(
+                "absolute isolate grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in",
+                m.id === selectedId && "scale-125 ring-brand",
+              )}
+              style={{
+                left: x,
+                top: y,
+                background: cat.color ?? "var(--color-brand)",
+                ...dropIn(i),
+              }}
             >
-              <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse"
+                style={{
+                  background: cat.color ?? "var(--color-brand)",
+                  ...pulseAt(i),
+                }}
+              />
               {glyph ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph
                 <img src={icon} alt="" className="size-4" />
-              ) : icon ? <Image src={icon} alt="" width={24} height={24} sizes="24px" className="size-6 rounded-full" /> : cat.label.charAt(0)}
+              ) : icon ? (
+                <Image
+                  src={icon}
+                  alt=""
+                  width={24}
+                  height={24}
+                  sizes="24px"
+                  className="size-6 rounded-full"
+                />
+              ) : (
+                cat.label.charAt(0)
+              )}
             </button>
           );
         return (
@@ -86,7 +149,11 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
             data-id={m.id}
             onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
             aria-pressed={m.id === selectedId}
-            className={cx(PANEL, "absolute flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full py-1 ps-1 pe-3 text-xs font-semibold whitespace-nowrap transition-transform hover:-translate-y-[calc(100%+3px)] hover:bg-surface-muted motion-safe:animate-pin-in", m.id === selectedId && "ring-2 ring-brand")}
+            className={cx(
+              PANEL,
+              "absolute flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full py-1 ps-1 pe-3 text-xs font-semibold whitespace-nowrap transition-transform hover:-translate-y-[calc(100%+3px)] hover:bg-surface-muted motion-safe:animate-pin-in",
+              m.id === selectedId && "ring-2 ring-brand",
+            )}
             style={{ left: x, top: y - STEM, ...dropIn(i) }}
           >
             {/* Stem from the pill down to the exact point, with a dot on it. */}
@@ -95,19 +162,39 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
               className="pointer-events-none absolute top-full left-1/2 w-0.5 -translate-x-1/2 bg-ink/80 ring-1 ring-surface/80"
               style={{ height: STEM }}
             >
-              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface" style={cat?.color ? { background: cat.color } : undefined}>
-                <span className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse" style={pulseAt(i)} />
+              <span
+                className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface"
+                style={cat?.color ? { background: cat.color } : undefined}
+              >
+                <span
+                  className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse"
+                  style={pulseAt(i)}
+                />
               </span>
             </span>
             {glyph ? (
-              <span className="grid size-[22px] place-items-center rounded-full bg-brand" style={cat?.color ? { background: cat.color } : undefined}>
+              <span
+                className="grid size-[22px] place-items-center rounded-full bg-brand"
+                style={cat?.color ? { background: cat.color } : undefined}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
                 <img src={icon} alt="" className="size-3.5" />
               </span>
             ) : icon ? (
-              <Image src={icon} alt="" width={22} height={22} sizes="22px" className="size-[22px] rounded-full" />
+              <Image
+                src={icon}
+                alt=""
+                width={22}
+                height={22}
+                sizes="22px"
+                className="size-[22px] rounded-full"
+              />
             ) : (
-              <span className="size-[22px] rounded-full bg-brand" style={cat?.color ? { background: cat.color } : undefined} aria-hidden />
+              <span
+                className="size-[22px] rounded-full bg-brand"
+                style={cat?.color ? { background: cat.color } : undefined}
+                aria-hidden
+              />
             )}
             {m.label}
           </button>
@@ -118,7 +205,12 @@ export function MarkerLayer({ markers, categories = {}, selectedId, onActivate }
 }
 
 /** The hovered/focused hotspot's name (and a second line), above its centroid. */
-export function Tooltip({ text, sub, at, lift = 8 }: {
+export function Tooltip({
+  text,
+  sub,
+  at,
+  lift = 8,
+}: {
   text: string;
   sub?: string;
   at: Point;
@@ -134,16 +226,26 @@ export function Tooltip({ text, sub, at, lift = 8 }: {
       style={{ left: x, top: y - lift }}
     >
       {text}
-      {sub && <span className="block text-[11px] font-normal text-white/75">{sub}</span>}
+      {sub && (
+        <span className="block text-[11px] font-normal text-white/75">
+          {sub}
+        </span>
+      )}
     </div>
   );
 }
 
 /** Always-visible name tags at hotspot centroids (scene.showLabels). Not
  *  interactive: the polygon under each one is the button. */
-export function HotspotLabels({ labels }: { labels: { id: string; text: string; at: Point }[] }) {
+export function HotspotLabels({
+  labels,
+}: {
+  labels: { id: string; text: string; at: Point }[];
+}) {
   const { toScreen } = useStage();
-  const spots = spread(labels.map((l) => ({ ...toScreen(l.at), ...labelSize(l.text) })));
+  const spots = spread(
+    labels.map((l) => ({ ...toScreen(l.at), ...labelSize(l.text) })),
+  );
   return (
     <>
       {labels.map((l, i) => {
@@ -158,7 +260,11 @@ export function HotspotLabels({ labels }: { labels: { id: string; text: string; 
             style={{ left: x, top: y }}
           >
             <span className="block tracking-wide uppercase">{name}</span>
-            {rest.length > 0 && <span className="block text-[10px] font-normal text-ink-muted">{rest.join(" · ")}</span>}
+            {rest.length > 0 && (
+              <span className="block text-[10px] font-normal text-ink-muted">
+                {rest.join(" · ")}
+              </span>
+            )}
           </span>
         );
       })}
@@ -169,12 +275,17 @@ export function HotspotLabels({ labels }: { labels: { id: string; text: string; 
 /** A label's rough size in px (11px uppercase name, an optional second line). */
 export function labelSize(text: string) {
   const [name, ...rest] = text.split(" · ");
-  return { w: Math.max(name.length * 7.2, rest.join(" · ").length * 5.6) + 22, h: rest.length ? 36 : 22 };
+  return {
+    w: Math.max(name.length * 7.2, rest.join(" · ").length * 5.6) + 22,
+    h: rest.length ? 36 : 22,
+  };
 }
 
 /** Labels that would overlap move up, clear of the one in the way (two close
  *  towers keep both names readable). Lowest first, so names stay near their shapes. */
-export function spread(boxes: { x: number; y: number; w: number; h: number }[]) {
+export function spread(
+  boxes: { x: number; y: number; w: number; h: number }[],
+) {
   const order = boxes.map((_, i) => i).sort((a, b) => boxes[b].y - boxes[a].y);
   const out = boxes.map((b) => ({ ...b }));
   const placed: number[] = [];
@@ -184,7 +295,10 @@ export function spread(boxes: { x: number; y: number; w: number; h: number }[]) 
       moved = false;
       for (const j of placed) {
         const o = out[j];
-        if (Math.abs(me.x - o.x) < (me.w + o.w) / 2 + 4 && Math.abs(me.y - o.y) < (me.h + o.h) / 2 + 4) {
+        if (
+          Math.abs(me.x - o.x) < (me.w + o.w) / 2 + 4 &&
+          Math.abs(me.y - o.y) < (me.h + o.h) / 2 + 4
+        ) {
           me.y = o.y - (me.h + o.h) / 2 - 4;
           moved = true;
         }

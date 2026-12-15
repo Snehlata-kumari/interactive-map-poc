@@ -158,7 +158,8 @@ export function checkProject(p: Project): string[] {
     if (s.details?.status && !p.categories?.status?.options.some((o) => o.value === s.details!.status)) problems.push(`scene "${s.id}": details.status "${s.details.status}" not a status option`);
     for (const h of s.hotspots ?? []) {
       if (h.slot && !s.orbit) problems.push(`${s.id}/${h.id}: slot is only for orbit scenes`);
-      if (h.slot && s.orbit && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
+      if (h.slot && s.orbit && !s.orbit.tower) problems.push(`${s.id}/${h.id}: slot needs the orbit's tower`);
+      if (h.slot && s.orbit?.tower && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
     }
     for (const h of s.hotspots ?? []) {
       if (!(h.slot && !h.points.length) && (h.points.length < 3 || !h.points.every(pct))) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);
@@ -177,6 +178,7 @@ export function checkProject(p: Project): string[] {
       if (!pct(m.point)) problems.push(`${s.id}/${m.id}: point not in 0–100`);
       if (m.category && !p.markerCategories?.[m.category]) problems.push(`${s.id}/${m.id}: category "${m.category}" not in markerCategories`);
       if (m.link && !ids.has(m.link)) problems.push(`${s.id}/${m.id}: link "${m.link}" not a scene`);
+      if (m.callout && (!m.link || typeof m.callout.image !== "string")) problems.push(`${s.id}/${m.id}: callout needs a link and an image`);
     }
     for (const x of [...(s.hotspots ?? []), ...(s.markers ?? [])]) {
       for (const a of x.info?.amenities ?? []) if (!p.amenities?.[a]) problems.push(`${s.id}/${x.id}: amenity "${a}" not in amenities`);

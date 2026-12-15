@@ -44,7 +44,7 @@ export interface About {
   /** Brochure PDF URL. */
   brochure?: string;
   website?: string;
-  /** Placeholder images and fictional inventory: shows a "Demo data" badge. */
+  /** Placeholder images and fictional inventory (a marker for maintainers; not shown). */
   demo?: boolean;
 }
 
@@ -152,6 +152,10 @@ export interface Scene {
    *  ("MT07-V6-102 · Villa 6BR", View details) opens a full page with a side
    *  menu: Overview, Floor plan, Cutsheet, Interior, Gallery. */
   details?: VillaDetails;
+  /** Films of the same place (a drone fly-past, the tower at night): a
+   *  toggle at the top end plays one over the scene, looping, with the
+   *  player's controls; "Interactive" goes back to the scene and its units. */
+  films?: SceneFilm[];
   /** Looping background video (a building façade); `image` is its poster
    *  and fallback, `size` the video's size. Hotspots are drawn over it. */
   video?: string;
@@ -226,6 +230,10 @@ export interface Marker {
   category?: string;
   link?: string;
   info?: Info;
+  /** A destination's rich callout (with `link`): a card with this photo, the
+   *  label, `subtitle` and an action (`cta`, default "Explore"), on a leader
+   *  line down to a rippling dot on the point. */
+  callout?: { image: string; subtitle?: string; cta?: string };
 }
 
 export interface VillaDetails {
@@ -255,7 +263,7 @@ export interface VillaDetails {
   onFloor?: { image: string; size: [number, number]; outline: Point[] };
   interior?: string[];
   gallery?: string[];
-  /** Shows a "Sample data" note. */
+  /** Sample content (a marker for maintainers; not shown). */
   demo?: boolean;
 }
 
@@ -307,6 +315,16 @@ export interface OrbitSlot {
   to: number;
 }
 
+export interface SceneFilm {
+  id: string;
+  label: string;
+  video: string;
+  /** Shown until the video plays, and as its preview card. */
+  poster?: string;
+  /** The card's icon (default "film"). */
+  icon?: "drone" | "night" | "film";
+}
+
 export interface Orbit {
   video: string;
   /** Frames in the video. */
@@ -316,8 +334,10 @@ export interface Orbit {
    *  Oval (default): plan `ratio` (depth / width), the camera's angle round it
    *  at frame f = turn[0] + turn[1] × f (degrees), and per key the top and
    *  bottom slab and [y, left, right] edges. "faces" (a boxy building): per
-   *  key the `corners` [x, top, bottom] of its faces, left to right. */
-  tower: {
+   *  key the `corners` [x, top, bottom] of its faces, left to right (a fourth
+   *  value, x at the bottom, leans a corner when the camera looks up).
+   *  Leave it out for a clip without units (a drone fly-past, a night view). */
+  tower?: {
     shape?: "oval" | "faces";
     floors: number;
     ratio?: number;
@@ -328,7 +348,9 @@ export interface Orbit {
       top?: number;
       bottom?: number;
       edges?: [number, number, number][];
-      corners?: [number, number, number][];
+      corners?: ([number, number, number] | [number, number, number, number])[];
+      /** "faces": floor spacing here, one number or one per face (default the tower's). */
+      spacing?: number | number[];
     }[];
     /** Oval: how floors curve on screen, measured per frame (`at`: [height
      *  0–1 from the top slab, bow, tilt] in percent of the frame). */

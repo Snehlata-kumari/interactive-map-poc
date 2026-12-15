@@ -254,6 +254,6 @@ export function MapStage({ image, video, alt, size, fit = "cover", focus, flip, 
 }
 
 /** Autoplay a background video, except for people who asked for less motion. */
-function playUnlessReducedMotion(v: HTMLVideoElement | null) {
+export function playUnlessReducedMotion(v: HTMLVideoElement | null) {
   if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => {});
 }

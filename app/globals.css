@@ -23,6 +23,13 @@
      soft ring pulses out from each point. `backwards` so hover can still move it. */
   --animate-pin-in: pin-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
   --animate-pin-pulse: pin-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* A destination callout's leader line flows down towards its point. */
+  --animate-leader-flow: leader-flow 0.9s linear infinite;
+  @keyframes leader-flow {
+    to {
+      stroke-dashoffset: -8;
+    }
+  }
   /* scene.hotspotBlink: shapes fade in and out together (held steady while lit). */
   --animate-hotspot-blink: hotspot-blink 1.6s ease-in-out infinite;
   @keyframes hotspot-blink {
