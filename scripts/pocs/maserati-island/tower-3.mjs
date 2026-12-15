@@ -14,8 +14,11 @@
  * down away from the camera), as the glass mullions show. The crown above and the lobby
  * below have no units.
  */
+import fs from "node:fs";
+import path from "node:path";
+
 const W = 1280, H = 720, FLOORS = 16;
-const KEYS = [
+export const RAW_KEYS = [
   [0, [[455, 121, 580, 404], [561, 100, 570, 551], [603, 105, 570, 599], [765, 195, 570, 784], [780, 212, 570, 802], [780, 212, 570, 802]]],
   [30, [[457, 117, 577, 410], [545, 100, 570, 534], [626, 100, 570, 630], [768, 195, 570, 784], [780, 200, 570, 800], [780, 200, 570, 800]]],
   [60, [[495, 102, 570, 455], [534, 95, 568, 507], [592, 95, 568, 588], [762, 130, 568, 785], [795, 135, 568, 826], [795, 135, 568, 826]]],
@@ -34,16 +37,23 @@ const SPACING = {
   30: [2, 1.25, 1.25, 1.25, 1.25],
 };
 const x = (v) => +((v / W) * 100).toFixed(2), y = (v) => +((v / H) * 100).toFixed(2);
+/** Floor lines measured on the frames by lines-3.mjs: per key, per corner, [top, middle, bottom] slab y (px). */
+const LINES_FILE = path.join(import.meta.dirname, "tower-3-lines.json");
+const LINES = !process.env.TOWER_3_NO_LINES && fs.existsSync(LINES_FILE) ? JSON.parse(fs.readFileSync(LINES_FILE, "utf8")) : null;
 
 /** @type {import("../../../lib/orbit.mjs").Tower} */
 export const TOWER_3 = {
   shape: "faces",
   floors: FLOORS,
   spacing: 1.25, // looking up from the street: the lowest floor looks a quarter taller than the top one
-  keys: KEYS.map(([frame, corners]) => ({
+  keys: RAW_KEYS.map(([frame, corners]) => ({
     frame,
     corners: corners.map(([xt, top, bottom, xb]) => [x(xt), y(top), y(bottom), x(xb)]),
     ...(SPACING[frame] && { spacing: SPACING[frame] }),
+    ...(LINES?.[frame] && {
+      lines: LINES[frame].lines.map((l) => l.map(y)),
+      bows: LINES[frame].bows.map((b) => (Array.isArray(b) && b.length === 4 ? [b[0], ...b.slice(1).map(y)] : [0.5, 0, 0, 0])),
+    }),
   })),
 };
 export const SIZE_3 = [W, H];
