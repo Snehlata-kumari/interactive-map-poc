@@ -168,10 +168,6 @@ export function ApartmentView({
               Room Gallery
             </Link>
           </div>
-          <p className="rounded-lg bg-[#f5c46b]/15 px-3 py-2 text-xs text-[#f8dca6]">
-            Sample data: plan, price and interior photos are placeholders, not
-            this apartment.
-          </p>
         </aside>
       </div>
     </section>

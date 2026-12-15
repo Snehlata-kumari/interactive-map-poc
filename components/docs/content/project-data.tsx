@@ -24,7 +24,7 @@ export function ProjectData() {
             ["theme.brand", "no", "Brand colour for buttons and highlights."],
             ["categories", "no", "Text dimensions (status, type…) for colours and filters."],
             ["values", "no", <>Number fields (area, price…) for card rows and range filters. <Code>prefix</Code> writes e.g. <Code>AED 3,412,790</Code>.</>],
-            ["about", "no", <>Project facts for the <b>About</b> panel: developer, location, tagline, description, <Code>facts</Code>, brochure, <Code>demo</Code> (shows a &ldquo;Demo data&rdquo; badge).</>],
+            ["about", "no", <>Project facts for the <b>About</b> panel: developer, location, tagline, description, <Code>facts</Code>, brochure, <Code>demo</Code> (marks placeholder data; not shown).</>],
             ["contact", "no", <><Code>phone</Code> / <Code>whatsapp</Code> / <Code>email</Code>: contact links in the About panel, Enquire now.</>],
             ["gallery", "no", <>Project media (<Code>image</Code>, <Code>video</Code>, <Code>tour</Code>, <Code>pdf</Code>) behind the toolbar&apos;s Gallery button.</>],
             ["markerCategories", "no", <>Marker groups (Landmarks, Pools…): colour, <Code>compact</Code> round pins, <Code>landmark</Code> + <Code>icon</Code> map-style icons with a caption, and a show/hide bar.</>],

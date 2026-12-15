@@ -81,6 +81,8 @@ Types with comments: `lib/schema.ts`. The shape:
     }],
     "markers": [{ "id": "school", "label": "School", "point": [40, 40],
                   "icon": "/projects/x/school.png", "info": { "description": "…" } }]
+    // A marker with "link" can be a rich callout (photo card on a line to the spot):
+    // "callout": { "image": "/projects/x/tower.webp", "subtitle": "Six storeys", "cta": "Explore floors" }
   }]
 }
 ```
@@ -88,7 +90,7 @@ Types with comments: `lib/schema.ts`. The shape:
 **Optional extras** (all generic, used by the POCs; types in `lib/schema.ts`):
 
 - Project: `about` (developer, location, tagline, description, `facts`, `brochure`,
-  `demo: true` for a "Demo data" badge), `contact` (`phone`, `whatsapp`, `email`),
+  `demo: true` marks placeholder data; not shown to visitors), `contact` (`phone`, `whatsapp`, `email`),
   `gallery` (media list), `markerCategories` (marker groups with colour and
   `compact` pins → a show/hide bar; `landmark: true` + `icon` draws each marker as a white outline icon with its name in capitals under it, Bloom-map style, and its card gets the icon on a band of the category colour when it has no photo), `amenities` (id → label), `nearby`
   (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
@@ -111,7 +113,7 @@ Types with comments: `lib/schema.ts`. The shape:
   `stats` tiles, `specs` and `location` tables), Floor plan (`plan` image; `planScene` = the
   clickable plan scene), Cutsheet (`cutsheet` PDF), Explore VR (`tour`: 360° "tour" media with
   their doorway `links`, walked in the page), Interior and Gallery (photo lists);
-  `demo: true` shows "Sample data"; see the UAE POC's `villa-6bed` scene; the same object as a unit
+  `demo: true` marks it as sample content (not shown); see the UAE POC's `villa-6bed` scene; the same object as a unit
   card's `info.details` makes that card's **View details** open this page for the unit:
   `kind: "unit"` words it for an apartment, and `onFloor` (`{ image, size, outline }`: the whole
   floor plan and the unit's outline on it, image percent) adds Floor plan's **Unit Layout / On the
@@ -279,7 +281,7 @@ Town Centre → `residences`) (Town Centre, Lakeside and Garden districts, commu
 amenities on the map) → district → cluster (plots by status, price filter) or the Town
 Centre apartments → villa façade with its details page → floor plans. Plot numbers,
 areas, GFA, cluster sizes and the villa mix are the real project's; prices, statuses,
-handover and payment plans are samples (the About panel says "Demo data").
+handover and payment plans are samples (marked `about.demo`, not shown to visitors).
 
 **Maserati Island** (SAMANA Collecta) is seeded from `scripts/pocs/specs/maserati-island.mjs`
 (`npm run poc:seed -- maserati-island --force`). It opens on the same UAE map as

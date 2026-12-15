@@ -40,16 +40,6 @@ export function ContactLinks({ contact }: { contact?: Project["contact"] }) {
   );
 }
 
-/** Marks placeholder imagery and fictional inventory. */
-export function DemoBadge({ project }: { project: Project }) {
-  if (!project.about?.demo) return null;
-  return (
-    <span className="inline-flex items-center rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-semibold text-warn" title="Placeholder images and fictional inventory, for demonstration only">
-      Demo data
-    </span>
-  );
-}
-
 /** Enquiry link: the card's CTA, else an email (or call) to sales. */
 export function enquiryHref(project: Project, subject: string): string | undefined {
   const c = project.contact;

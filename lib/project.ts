@@ -178,6 +178,7 @@ export function checkProject(p: Project): string[] {
       if (!pct(m.point)) problems.push(`${s.id}/${m.id}: point not in 0–100`);
       if (m.category && !p.markerCategories?.[m.category]) problems.push(`${s.id}/${m.id}: category "${m.category}" not in markerCategories`);
       if (m.link && !ids.has(m.link)) problems.push(`${s.id}/${m.id}: link "${m.link}" not a scene`);
+      if (m.callout && (!m.link || typeof m.callout.image !== "string")) problems.push(`${s.id}/${m.id}: callout needs a link and an image`);
     }
     for (const x of [...(s.hotspots ?? []), ...(s.markers ?? [])]) {
       for (const a of x.info?.amenities ?? []) if (!p.amenities?.[a]) problems.push(`${s.id}/${x.id}: amenity "${a}" not in amenities`);

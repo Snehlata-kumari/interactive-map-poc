@@ -395,11 +395,16 @@
      "label": "Coral One",
      "category": "project",
      "point": [
-      13,
-      24
+      13.6,
+      27.4
      ],
      "icon": "/projects/coral-bay/icons/residence.svg",
-     "link": "coral-one"
+     "link": "coral-one",
+     "callout": {
+      "image": "/projects/coral-bay/buildings/coral-one.webp",
+      "subtitle": "Six-storey residence on its own island",
+      "cta": "Explore floors"
+     }
     },
     {
      "id": "coral-crescent-pin",
@@ -410,7 +415,12 @@
       19.5
      ],
      "icon": "/projects/coral-bay/icons/residence.svg",
-     "link": "coral-crescent"
+     "link": "coral-crescent",
+     "callout": {
+      "image": "/projects/coral-bay/buildings/coral-crescent.webp",
+      "subtitle": "Curved terraces facing the open sea",
+      "cta": "Explore floors"
+     }
     },
     {
      "id": "beach",

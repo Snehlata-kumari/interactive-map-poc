@@ -57,7 +57,6 @@ export function VillaDetailsPage({ project, details, onClose, onPlanScene }: {
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
         <Button variant="ghost" onClick={onClose}><BackIcon /> {unit ? "Back to floor plan" : "Back to villa"}</Button>
         <p className="min-w-0 flex-1 truncate text-sm text-ink-muted">{project.name} · {details.title}</p>
-        {details.demo && <span className="rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-semibold text-warn">Sample data</span>}
       </header>
 
       {view === "overview" && (

@@ -44,7 +44,7 @@ export interface About {
   /** Brochure PDF URL. */
   brochure?: string;
   website?: string;
-  /** Placeholder images and fictional inventory: shows a "Demo data" badge. */
+  /** Placeholder images and fictional inventory (a marker for maintainers; not shown). */
   demo?: boolean;
 }
 
@@ -230,6 +230,10 @@ export interface Marker {
   category?: string;
   link?: string;
   info?: Info;
+  /** A destination's rich callout (with `link`): a card with this photo, the
+   *  label, `subtitle` and an action (`cta`, default "Explore"), on a leader
+   *  line down to a rippling dot on the point. */
+  callout?: { image: string; subtitle?: string; cta?: string };
 }
 
 export interface VillaDetails {
@@ -259,7 +263,7 @@ export interface VillaDetails {
   onFloor?: { image: string; size: [number, number]; outline: Point[] };
   interior?: string[];
   gallery?: string[];
-  /** Shows a "Sample data" note. */
+  /** Sample content (a marker for maintainers; not shown). */
   demo?: boolean;
 }
 

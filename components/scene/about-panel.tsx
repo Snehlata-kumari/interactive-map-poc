@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Project } from "@/lib/schema";
 import { IconButton, PANEL, SectionTitle, cx } from "../ui";
 import { CloseIcon, FileIcon } from "../ui/icons";
-import { ContactLinks, DemoBadge, PaymentPlans } from "./project-parts";
+import { ContactLinks, PaymentPlans } from "./project-parts";
 
 /** Project overview (about, facts, payment plan, brochure, contact): a
  *  non-modal side panel, Esc closes. */
@@ -25,7 +25,6 @@ export function AboutPanel({ project, onClose }: { project: Project; onClose: ()
         <div className="space-y-4 p-5">
           <div className="flex items-start gap-2">
             <div className="flex-1 space-y-1">
-              <DemoBadge project={project} />
               <h2 className="text-lg font-semibold">{project.name}</h2>
               {about.tagline && <p className="text-sm text-ink-muted">{about.tagline}</p>}
             </div>
