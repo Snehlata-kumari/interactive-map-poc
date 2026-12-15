@@ -14,7 +14,7 @@
 import { STATUS, between, ellipse, pad, pt, rng, weighted } from "../lib.mjs";
 import { unitAt } from "../../../lib/orbit.mjs";
 import { TOWER } from "../maserati-island/tower.mjs";
-import { TOWER_2 } from "../maserati-island/tower-2.mjs";
+import { SLOTS_3, TOWER_3 } from "../maserati-island/tower-3.mjs";
 
 const SLUG = "maserati-island";
 const img = (p) => `/projects/${SLUG}/${p}`;
@@ -42,11 +42,15 @@ const BUILDINGS = [
 /** Each building's 360° view: the team's drone orbit round a tower
  * (scripts/pocs/maserati-island/build.mjs) and the tower measured on it. */
 const ORBIT = { video: img("videos/rotating-building.mp4"), frames: 599, tower: TOWER };
-/** A second drone orbit (a boxy office tower, only its top 8 floors in shot),
- *  to compare with the first: Mistral's second view ("mistral-2"). */
-const ORBIT_2 = { video: img("videos/rotating-building-2.mp4"), frames: 714, tower: TOWER_2 };
-/** Reference 2's units per floor, across its faces: the logo face, the terrace face, the long face. */
-const FACE_SLOTS = [[0, 50], [50, 100], [100, 133], [133, 167], [167, 200], [200, 233], [233, 267], [267, 300]];
+/** A second clip (the team's corporate-tower.mp4: a boxy office tower, half
+ *  an orbit from street level), to compare with the first: Mistral's second
+ *  view ("mistral-2"), its 16 floors above the lobby (1–16). */
+const ORBIT_2 = { video: img("videos/corporate-tower.mp4"), frames: 240, tower: TOWER_3 };
+/** Its films (the toggle at the top end): the team's drone fly-past and two night clips. */
+const ORBIT_2_FILMS = [["drone", "Drone View", "corporate-tower-drone", "drone"], ["night", "Night View", "corporate-tower-night", "night"], ["night-2", "Night View 2", "corporate-tower-night-2", "night"]]
+  .map(([id, label, file, icon]) => ({ id, label, video: img(`videos/${file}.mp4`), poster: img(`buildings/${file}.webp`), icon }));
+/** Reference 2's units per floor, across its faces (west, sign face, east). */
+const FACE_SLOTS = SLOTS_3;
 const FACE_MIX = ["2br", "1br", "3br", "suite", "2br", "3br", "2br", "1br"];
 /** Units per floor, round the tower (90° each), and their types by floor band. */
 const ROUND = 4;
@@ -63,9 +67,9 @@ const towerUnits = (b) =>
     const mix = MIX.find(([from]) => floor >= from)[1];
     return mix.map((type, i) => ({ type, from: i * (360 / ROUND), to: (i + 1) * (360 / ROUND) }));
   });
-/** Its units on reference 2: the top 8 floors (33–40), across the faces in view. */
+/** Its units on reference 2: 16 floors (1–16), across the faces in view. */
 const towerUnits2 = (b) =>
-  orbitUnits(b, TOWER_2, () => FACE_SLOTS.map(([from, to], i) => ({ type: FACE_MIX[i], from, to })), 32);
+  orbitUnits(b, TOWER_3, () => FACE_SLOTS.map(([from, to], i) => ({ type: FACE_MIX[i], from, to })));
 
 /** Units on a filmed tower: per model floor, the slots `perFloor` gives; `base` is added to the floor number shown. */
 function orbitUnits(b, tower, perFloor, base = 0) {
@@ -135,18 +139,19 @@ export default function build() {
     },
     {
       id: "dubai", parent: "uae", title: "Dubai", image: img("location/marina.webp"), size: [3840, 2560],
-      hotspotStyle: "outline", hotspotColor: "#F59E0B",
+      // As Lumen Ridge's marina Day View (blinking, names on callouts), in amber.
+      hotspotStyle: "outline", hotspotColor: "#F59E0B", hotspotBlink: true, showLabels: true, labelStyle: "callout",
       // The team's photo over Dubai Marina towards the Palm (marina.jpg, 6000×4000,
-      // saved at 3840×2560): two Emaar Beachfront towers are plotted, each opening
-      // one of the 360° drone views. Points are measured in the 6000×4000 original.
+      // saved at 3840×2560): two Emaar Beachfront towers are plotted (Lumen Ridge's city-2 paths: its Tower C
+      // and Tower B), each opening one of the 360° drone views. Points in the 6000×4000 original.
       hotspots: [
         {
           id: "tower-360", label: "Mistral · Reference 1 (360°)", link: "mistral",
-          points: [[3399, 2106], [3408, 2098], [3530, 2098], [3533, 2106], [3533, 2468], [3399, 2468]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
+          points: [[3038.4, 2566.4], [3038.4, 2499.6], [3000.6, 2469.2], [3004.2, 2228.4], [3006, 2127.2], [3097.8, 2127.2], [3115.2, 2150], [3115.2, 2216.8], [3138, 2218.8], [3139.8, 2478.4], [3170.4, 2472.8], [3195, 2495.6], [3190.8, 2563.2]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
         },
         {
           id: "tower-360-2", label: "Mistral · Reference 2 (360°)", link: "mistral-2",
-          points: [[2833, 2232], [2840, 2222], [2937, 2222], [2940, 2232], [2939, 2565], [2834, 2565]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
+          points: [[2830.2, 2545.6], [2836.2, 2230.4], [2868.6, 2224.4], [2922, 2215.2], [2939.4, 2226.4], [2941.2, 2574], [2859, 2574]].map(([x, y]) => pt((x / 6000) * 100, (y / 4000) * 100)),
         },
       ],
     },
@@ -176,8 +181,8 @@ export default function build() {
     })),
     // Mistral's second reference video (opened from its own tower on the first screen).
     {
-      id: "mistral-2", parent: "island", title: "Mistral", image: img("buildings/tower-2.webp"), size: [1920, 1080],
-      orbit: ORBIT_2, hotspotStyle: "fill", colorBy: "type", filters,
+      id: "mistral-2", parent: "island", title: "Mistral", image: img("buildings/corporate-tower.webp"), size: [1280, 720],
+      orbit: ORBIT_2, hotspotStyle: "fill", colorBy: "type", filters, films: ORBIT_2_FILMS,
       hotspots: towerUnits2(BUILDINGS.find((b) => b.id === "mistral")),
     },
     {

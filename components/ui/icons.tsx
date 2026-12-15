@@ -49,3 +49,4 @@ export const MallIcon = () => <Svg><path d="M5 8h14l-1 12H6zM8 9V6a4 4 0 0 1 8 0
 export const BeachIcon = () => <Svg><path d="M4 12a8 8 0 0 1 16 0Z M12 12v8M8 20h8M3 17c2 .7 4 .7 6 0s4-.7 6 0 4 .7 6 0" /></Svg>;
 export const HotelIcon = () => <Svg><path d="M4 21V5h16v16M9 5V3h6v2M8 10h1M15 10h1M8 14h1M15 14h1M10 21v-3h4v3" /></Svg>;
 export const WorkspaceIcon = () => <Svg><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 7h16v12H4zM4 11h16M10 11v2h4v-2" /></Svg>;
+export const MoonIcon = () => <Svg><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5" /></Svg>;

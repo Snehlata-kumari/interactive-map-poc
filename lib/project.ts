@@ -158,7 +158,8 @@ export function checkProject(p: Project): string[] {
     if (s.details?.status && !p.categories?.status?.options.some((o) => o.value === s.details!.status)) problems.push(`scene "${s.id}": details.status "${s.details.status}" not a status option`);
     for (const h of s.hotspots ?? []) {
       if (h.slot && !s.orbit) problems.push(`${s.id}/${h.id}: slot is only for orbit scenes`);
-      if (h.slot && s.orbit && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
+      if (h.slot && s.orbit && !s.orbit.tower) problems.push(`${s.id}/${h.id}: slot needs the orbit's tower`);
+      if (h.slot && s.orbit?.tower && (h.slot.floor < 1 || h.slot.floor > s.orbit.tower.floors)) problems.push(`${s.id}/${h.id}: slot floor out of range`);
     }
     for (const h of s.hotspots ?? []) {
       if (!(h.slot && !h.points.length) && (h.points.length < 3 || !h.points.every(pct))) problems.push(`${s.id}/${h.id}: needs ≥3 points in 0–100`);

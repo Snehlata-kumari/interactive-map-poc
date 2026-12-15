@@ -8,27 +8,27 @@
     {
      "value": "available",
      "label": "Available",
-     "color": "#84cc16"
+     "color": "#2E9E6E"
     },
     {
      "value": "booked",
      "label": "Booked",
-     "color": "#f59e0b"
+     "color": "#E2A93B"
     },
     {
      "value": "blocked",
      "label": "Blocked",
-     "color": "#475569"
+     "color": "#6B7785"
     },
     {
      "value": "sold",
      "label": "Sold",
-     "color": "#dc2626"
+     "color": "#C2405A"
     },
     {
      "value": "unassigned",
      "label": "Unassigned",
-     "color": "#e2e8f0"
+     "color": "#CBD2DB"
     }
    ]
   },
@@ -103,22 +103,22 @@
     {
      "value": "studio",
      "label": "Studio",
-     "color": "#a3a3a3"
+     "color": "#5FB3C4"
     },
     {
      "value": "1br",
      "label": "1 BR",
-     "color": "#60a5fa"
+     "color": "#4F86C6"
     },
     {
      "value": "2br",
      "label": "2 BR",
-     "color": "#a78bfa"
+     "color": "#6E6BC4"
     },
     {
      "value": "3br",
      "label": "3 BR",
-     "color": "#f472b6"
+     "color": "#9461B5"
     }
    ]
   }
@@ -139,6 +139,9 @@
   "price": {
    "label": "Price",
    "prefix": "AED"
+  },
+  "floor": {
+   "label": "Floor"
   }
  },
  "scenes": [
@@ -773,7 +776,9 @@
    ],
    "hotspotStyle": "outline",
    "hotspotColor": "#fbbf24",
+   "hotspotBlink": true,
    "showLabels": true,
+   "labelStyle": "callout",
    "hotspots": [
     {
      "id": "building-1",
@@ -4385,44 +4390,32 @@
    "id": "residences",
    "parent": "city",
    "title": "Al Metlaa Residences",
-   "image": "/projects/uae/building-1.webp",
+   "image": "/projects/uae/building-4cf0b963.webp",
    "size": [
-    6000,
-    4000
+    5400,
+    3375
    ],
    "hotspotStyle": "fill",
    "hotspots": [
     {
-     "id": "A-001",
-     "label": "Apartment 1801",
+     "id": "apt-1001",
+     "label": "Apartment 1001",
      "points": [
       [
-       28.99,
-       42.18
+       24.91,
+       30.04
       ],
       [
-       37.92,
-       39.7
+       30.87,
+       29.27
       ],
       [
-       38.67,
-       40.82
+       30.87,
+       35.38
       ],
       [
-       38.17,
-       46.03
-      ],
-      [
-       37.01,
-       45.04
-      ],
-      [
-       30.56,
-       46.9
-      ],
-      [
-       28.58,
-       47.27
+       24.91,
+       35.79
       ]
      ],
      "link": "plan-apartment-3br",
@@ -4431,12 +4424,13 @@
       "apartment": "3br"
      },
      "values": {
-      "sellable": 172,
-      "price": 1925000
+      "floor": 10,
+      "sellable": 177,
+      "price": 2345000
      },
      "info": {
-      "title": "Apartment 1801",
-      "subtitle": "3-bedroom apartment · Floor 18",
+      "title": "Apartment 1001",
+      "subtitle": "3-bedroom apartment · Floor 10",
       "rows": [
        {
         "label": "Bathrooms",
@@ -4448,141 +4442,95 @@
        },
        {
         "label": "View",
-        "value": "Community & park"
+        "value": "Town centre"
        }
       ]
      }
     },
     {
-     "id": "A-002",
-     "label": "Apartment 1701",
+     "id": "apt-1002",
+     "label": "Apartment 1002",
      "points": [
       [
-       28.58,
-       47.27
+       30.87,
+       30.37
       ],
       [
-       28.49,
-       52.98
+       33.98,
+       30.01
       ],
       [
-       29.49,
-       52.23
+       33.98,
+       34.16
       ],
       [
-       29.49,
-       52.23
-      ],
-      [
-       29.49,
-       52.23
-      ],
-      [
-       29.65,
-       53.6
-      ],
-      [
-       37.68,
-       50.99
-      ],
-      [
-       38.42,
-       52.11
-      ],
-      [
-       38.17,
-       46.03
-      ],
-      [
-       37.01,
-       45.04
+       30.87,
+       34.4
       ]
      ],
-     "link": "plan-apartment-3br",
+     "link": "plan-apartment-1br",
      "categories": {
-      "status": "booked",
-      "apartment": "3br"
+      "status": "available",
+      "apartment": "1br"
      },
      "values": {
-      "sellable": 165,
-      "price": 1850000
+      "floor": 10,
+      "sellable": 79,
+      "price": 1085000
      },
      "info": {
-      "title": "Apartment 1701",
-      "subtitle": "3-bedroom apartment · Floor 17",
+      "title": "Apartment 1002",
+      "subtitle": "1-bedroom apartment · Floor 10",
       "rows": [
        {
         "label": "Bathrooms",
-        "value": "4"
-       },
-       {
-        "label": "Parking",
         "value": "2"
        },
        {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
         "label": "View",
-        "value": "Community & park"
+        "value": "Town centre"
        }
       ]
      }
     },
     {
-     "id": "A-003",
-     "label": "Apartment 1601",
+     "id": "apt-1003",
+     "label": "Apartment 1003",
      "points": [
       [
-       28.49,
-       52.98
+       33.98,
+       28.68
       ],
       [
-       28.41,
-       57.44
+       40.74,
+       27.73
       ],
       [
-       29.74,
-       56.82
+       40.74,
+       33.69
       ],
       [
-       29.74,
-       58.19
-      ],
-      [
-       36.68,
-       56.45
-      ],
-      [
-       38.09,
-       57.32
-      ],
-      [
-       38.42,
-       52.11
-      ],
-      [
-       37.68,
-       50.99
-      ],
-      [
-       29.65,
-       53.6
-      ],
-      [
-       29.49,
-       52.23
+       33.98,
+       34.25
       ]
      ],
      "link": "plan-apartment-2br",
      "categories": {
-      "status": "available",
+      "status": "sold",
       "apartment": "2br"
      },
      "values": {
+      "floor": 10,
       "sellable": 126,
-      "price": 1450000
+      "price": 1705000
      },
      "info": {
-      "title": "Apartment 1601",
-      "subtitle": "2-bedroom apartment · Floor 16",
+      "title": "Apartment 1003",
+      "subtitle": "2-bedroom apartment · Floor 10",
       "rows": [
        {
         "label": "Bathrooms",
@@ -4590,7 +4538,7 @@
        },
        {
         "label": "Parking",
-        "value": "1"
+        "value": "2"
        },
        {
         "label": "View",
@@ -4600,121 +4548,24 @@
      }
     },
     {
-     "id": "A-004",
-     "label": "Apartment 1501",
+     "id": "apt-1004",
+     "label": "Apartment 1004",
      "points": [
       [
-       28.41,
-       57.44
+       47.41,
+       26.7
       ],
       [
-       28.33,
-       61.54
+       55.56,
+       25.75
       ],
       [
-       29.16,
-       61.66
+       55.56,
+       33.54
       ],
       [
-       29.07,
-       63.03
-      ],
-      [
-       37.34,
-       61.17
-      ],
-      [
-       38.34,
-       61.91
-      ],
-      [
-       38.09,
-       57.32
-      ],
-      [
-       36.68,
-       56.45
-      ],
-      [
-       29.74,
-       58.19
-      ],
-      [
-       29.74,
-       56.82
-      ]
-     ],
-     "link": "plan-apartment-2br",
-     "categories": {
-      "status": "sold",
-      "apartment": "2br"
-     },
-     "values": {
-      "sellable": 121,
-      "price": 1390000
-     },
-     "info": {
-      "title": "Apartment 1501",
-      "subtitle": "2-bedroom apartment · Floor 15",
-      "rows": [
-       {
-        "label": "Bathrooms",
-        "value": "3"
-       },
-       {
-        "label": "Parking",
-        "value": "1"
-       },
-       {
-        "label": "View",
-        "value": "Community & park"
-       }
-      ]
-     }
-    },
-    {
-     "id": "A-005",
-     "label": "Apartment 1401",
-     "points": [
-      [
-       28.33,
-       61.54
-      ],
-      [
-       28.16,
-       67
-      ],
-      [
-       29.9,
-       66.38
-      ],
-      [
-       29.82,
-       67.74
-      ],
-      [
-       36.52,
-       66.5
-      ],
-      [
-       37.92,
-       67.12
-      ],
-      [
-       38.34,
-       61.91
-      ],
-      [
-       37.34,
-       61.17
-      ],
-      [
-       29.07,
-       63.03
-      ],
-      [
-       29.16,
-       61.66
+       47.41,
+       34.07
       ]
      ],
      "link": "plan-apartment-2br",
@@ -4723,12 +4574,13 @@
       "apartment": "2br"
      },
      "values": {
-      "sellable": 118,
-      "price": 1355000
+      "floor": 10,
+      "sellable": 120,
+      "price": 1620000
      },
      "info": {
-      "title": "Apartment 1401",
-      "subtitle": "2-bedroom apartment · Floor 14",
+      "title": "Apartment 1004",
+      "subtitle": "2-bedroom apartment · Floor 10",
       "rows": [
        {
         "label": "Bathrooms",
@@ -4736,7 +4588,7 @@
        },
        {
         "label": "Parking",
-        "value": "1"
+        "value": "2"
        },
        {
         "label": "View",
@@ -4746,310 +4598,143 @@
      }
     },
     {
-     "id": "A-006",
-     "label": "Apartment 1301",
+     "id": "apt-1006",
+     "label": "Apartment 1006",
      "points": [
       [
-       28.16,
-       67
+       64.96,
+       24.8
       ],
       [
-       28.08,
-       71.46
+       75,
+       23.53
       ],
       [
-       28.91,
-       71.22
+       75,
+       32.3
       ],
       [
-       28.99,
-       73.08
-      ],
-      [
-       37.1,
-       71.84
-      ],
-      [
-       38.17,
-       72.33
-      ],
-      [
-       37.92,
-       67.12
-      ],
-      [
-       36.52,
-       66.5
-      ],
-      [
-       29.82,
-       67.74
-      ],
-      [
-       29.9,
-       66.38
+       64.96,
+       32.98
       ]
      ],
-     "link": "plan-apartment-2br",
-     "categories": {
-      "status": "blocked",
-      "apartment": "2br"
-     },
-     "values": {
-      "sellable": 124,
-      "price": 1425000
-     },
-     "info": {
-      "title": "Apartment 1301",
-      "subtitle": "2-bedroom apartment · Floor 13",
-      "rows": [
-       {
-        "label": "Bathrooms",
-        "value": "3"
-       },
-       {
-        "label": "Parking",
-        "value": "1"
-       },
-       {
-        "label": "View",
-        "value": "Community & park"
-       }
-      ]
-     }
-    },
-    {
-     "id": "A-007",
-     "label": "Apartment 1201",
-     "points": [
-      [
-       28.08,
-       71.46
-      ],
-      [
-       28,
-       76.55
-      ],
-      [
-       29.65,
-       75.93
-      ],
-      [
-       29.65,
-       78.16
-      ],
-      [
-       36.35,
-       77.42
-      ],
-      [
-       38.01,
-       78.16
-      ],
-      [
-       38.17,
-       72.33
-      ],
-      [
-       37.1,
-       71.84
-      ],
-      [
-       28.99,
-       73.08
-      ],
-      [
-       28.91,
-       71.22
-      ]
-     ],
-     "link": "plan-apartment-2br",
+     "link": "plan-apartment-3br",
      "categories": {
       "status": "available",
-      "apartment": "2br"
+      "apartment": "3br"
      },
      "values": {
-      "sellable": 119,
-      "price": 1370000
+      "floor": 10,
+      "sellable": 174,
+      "price": 2305000
      },
      "info": {
-      "title": "Apartment 1201",
-      "subtitle": "2-bedroom apartment · Floor 12",
+      "title": "Apartment 1006",
+      "subtitle": "3-bedroom apartment · Floor 10",
       "rows": [
        {
         "label": "Bathrooms",
-        "value": "3"
+        "value": "4"
        },
        {
         "label": "Parking",
-        "value": "1"
+        "value": "2"
        },
        {
         "label": "View",
-        "value": "Community & park"
+        "value": "Boulevard & lake"
        }
       ]
      }
     },
     {
-     "id": "A-008",
-     "label": "Apartment 2202",
+     "id": "apt-901",
+     "label": "Apartment 901",
      "points": [
       [
-       49.17,
-       31.39
+       24.91,
+       35.79
       ],
       [
-       49.17,
-       35.86
+       30.87,
+       35.38
       ],
       [
-       57.03,
-       33.25
+       30.87,
+       40.47
       ],
       [
-       58.35,
-       34
-      ],
-      [
-       58.27,
-       29.53
-      ],
-      [
-       57.03,
-       28.54
+       24.91,
+       40.65
       ]
      ],
-     "link": "plan-apartment-1br",
-     "categories": {
-      "status": "sold",
-      "apartment": "1br"
-     },
-     "values": {
-      "sellable": 82,
-      "price": 970000
-     },
-     "info": {
-      "title": "Apartment 2202",
-      "subtitle": "1-bedroom apartment · Floor 22",
-      "rows": [
-       {
-        "label": "Bathrooms",
-        "value": "1"
-       },
-       {
-        "label": "Parking",
-        "value": "1"
-       },
-       {
-        "label": "View",
-        "value": "Boulevard"
-       }
-      ]
-     }
-    },
-    {
-     "id": "A-009",
-     "label": "Apartment 2102",
-     "points": [
-      [
-       49.26,
-       37.34
-      ],
-      [
-       49.17,
-       40.82
-      ],
-      [
-       56.7,
-       39.08
-      ],
-      [
-       58.02,
-       39.95
-      ],
-      [
-       58.11,
-       35.73
-      ],
-      [
-       57.11,
-       34.86
-      ]
-     ],
-     "link": "plan-apartment-1br",
-     "categories": {
-      "status": "available",
-      "apartment": "1br"
-     },
-     "values": {
-      "sellable": 78,
-      "price": 920000
-     },
-     "info": {
-      "title": "Apartment 2102",
-      "subtitle": "1-bedroom apartment · Floor 21",
-      "rows": [
-       {
-        "label": "Bathrooms",
-        "value": "1"
-       },
-       {
-        "label": "Parking",
-        "value": "1"
-       },
-       {
-        "label": "View",
-        "value": "Boulevard"
-       }
-      ]
-     }
-    },
-    {
-     "id": "A-010",
-     "label": "Apartment 2002",
-     "points": [
-      [
-       49.26,
-       42.8
-      ],
-      [
-       56.87,
-       40.32
-      ],
-      [
-       57.94,
-       41.56
-      ],
-      [
-       57.94,
-       44.54
-      ],
-      [
-       56.78,
-       44.04
-      ],
-      [
-       49.09,
-       46.4
-      ]
-     ],
-     "link": "plan-apartment-1br",
+     "link": "plan-apartment-3br",
      "categories": {
       "status": "booked",
-      "apartment": "1br"
+      "apartment": "3br"
      },
      "values": {
-      "sellable": 80,
-      "price": 945000
+      "floor": 9,
+      "sellable": 176,
+      "price": 2290000
      },
      "info": {
-      "title": "Apartment 2002",
-      "subtitle": "1-bedroom apartment · Floor 20",
+      "title": "Apartment 901",
+      "subtitle": "3-bedroom apartment · Floor 9",
       "rows": [
        {
         "label": "Bathrooms",
-        "value": "1"
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-902",
+     "label": "Apartment 902",
+     "points": [
+      [
+       30.87,
+       34.4
+      ],
+      [
+       33.98,
+       34.16
+      ],
+      [
+       33.98,
+       40.5
+      ],
+      [
+       30.87,
+       40.56
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "available",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 9,
+      "sellable": 79,
+      "price": 1065000
+     },
+     "info": {
+      "title": "Apartment 902",
+      "subtitle": "1-bedroom apartment · Floor 9",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
        },
        {
         "label": "Parking",
@@ -5057,52 +4742,145 @@
        },
        {
         "label": "View",
-        "value": "Boulevard"
+        "value": "Town centre"
        }
       ]
      }
     },
     {
-     "id": "A-011",
-     "label": "Apartment 1902",
+     "id": "apt-903",
+     "label": "Apartment 903",
      "points": [
       [
-       49.34,
-       48.39
+       33.98,
+       34.25
       ],
       [
-       49.17,
-       51.86
+       40.74,
+       33.69
       ],
       [
-       56.7,
-       50
+       40.74,
+       39.67
       ],
       [
-       57.86,
-       51.12
-      ],
-      [
-       58.02,
-       46.65
-      ],
-      [
-       56.95,
-       46.15
+       33.98,
+       39.91
       ]
      ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 9,
+      "sellable": 120,
+      "price": 1595000
+     },
+     "info": {
+      "title": "Apartment 903",
+      "subtitle": "2-bedroom apartment · Floor 9",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-904",
+     "label": "Apartment 904",
+     "points": [
+      [
+       47.41,
+       34.07
+      ],
+      [
+       55.56,
+       33.54
+      ],
+      [
+       55.56,
+       39.17
+      ],
+      [
+       47.41,
+       39.41
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 9,
+      "sellable": 122,
+      "price": 1620000
+     },
+     "info": {
+      "title": "Apartment 904",
+      "subtitle": "2-bedroom apartment · Floor 9",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-905",
+     "label": "Apartment 905",
+     "points": [
+      [
+       56.63,
+       33.51
+      ],
+      [
+       64.96,
+       32.92
+      ],
+      [
+       64.96,
+       39.76
+      ],
+      [
+       56.63,
+       39.94
+      ]
+     ],
+     "link": "plan-apartment-studio",
      "categories": {
       "status": "available",
       "apartment": "studio"
      },
      "values": {
-      "sellable": 46,
-      "price": 550000
+      "floor": 9,
+      "sellable": 45,
+      "price": 625000
      },
-     "link": "plan-apartment-studio",
      "info": {
-      "title": "Apartment 1902",
-      "subtitle": "Studio · Floor 19",
+      "title": "Apartment 905",
+      "subtitle": "Studio · Floor 9",
       "rows": [
        {
         "label": "Bathrooms",
@@ -5115,6 +4893,2456 @@
        {
         "label": "View",
         "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-906",
+     "label": "Apartment 906",
+     "points": [
+      [
+       64.96,
+       32.98
+      ],
+      [
+       75,
+       32.3
+      ],
+      [
+       75,
+       38.79
+      ],
+      [
+       64.96,
+       39.08
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 9,
+      "sellable": 167,
+      "price": 2175000
+     },
+     "info": {
+      "title": "Apartment 906",
+      "subtitle": "3-bedroom apartment · Floor 9",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-801",
+     "label": "Apartment 801",
+     "points": [
+      [
+       24.91,
+       40.65
+      ],
+      [
+       30.87,
+       40.47
+      ],
+      [
+       30.87,
+       45.69
+      ],
+      [
+       24.91,
+       45.6
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 176,
+      "price": 2250000
+     },
+     "info": {
+      "title": "Apartment 801",
+      "subtitle": "3-bedroom apartment · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-802",
+     "label": "Apartment 802",
+     "points": [
+      [
+       30.87,
+       40.56
+      ],
+      [
+       33.98,
+       40.5
+      ],
+      [
+       33.98,
+       45.78
+      ],
+      [
+       30.87,
+       45.72
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "available",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 77,
+      "price": 1020000
+     },
+     "info": {
+      "title": "Apartment 802",
+      "subtitle": "1-bedroom apartment · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-803",
+     "label": "Apartment 803",
+     "points": [
+      [
+       33.98,
+       39.91
+      ],
+      [
+       40.74,
+       39.67
+      ],
+      [
+       40.74,
+       45.51
+      ],
+      [
+       33.98,
+       45.36
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "booked",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 129,
+      "price": 1685000
+     },
+     "info": {
+      "title": "Apartment 803",
+      "subtitle": "2-bedroom apartment · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-804",
+     "label": "Apartment 804",
+     "points": [
+      [
+       47.41,
+       39.41
+      ],
+      [
+       55.56,
+       39.17
+      ],
+      [
+       55.56,
+       46.4
+      ],
+      [
+       47.41,
+       46.25
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 120,
+      "price": 1565000
+     },
+     "info": {
+      "title": "Apartment 804",
+      "subtitle": "2-bedroom apartment · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-805",
+     "label": "Apartment 805",
+     "points": [
+      [
+       56.63,
+       39.94
+      ],
+      [
+       64.96,
+       39.76
+      ],
+      [
+       64.96,
+       45.96
+      ],
+      [
+       56.63,
+       45.78
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "sold",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 45,
+      "price": 615000
+     },
+     "info": {
+      "title": "Apartment 805",
+      "subtitle": "Studio · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-806",
+     "label": "Apartment 806",
+     "points": [
+      [
+       64.96,
+       39.08
+      ],
+      [
+       75,
+       38.79
+      ],
+      [
+       75,
+       46.9
+      ],
+      [
+       64.96,
+       46.67
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 8,
+      "sellable": 173,
+      "price": 2215000
+     },
+     "info": {
+      "title": "Apartment 806",
+      "subtitle": "3-bedroom apartment · Floor 8",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-701",
+     "label": "Apartment 701",
+     "points": [
+      [
+       24.91,
+       45.6
+      ],
+      [
+       30.87,
+       45.69
+      ],
+      [
+       30.87,
+       50.37
+      ],
+      [
+       24.91,
+       50.04
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "booked",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 174,
+      "price": 2185000
+     },
+     "info": {
+      "title": "Apartment 701",
+      "subtitle": "3-bedroom apartment · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-702",
+     "label": "Apartment 702",
+     "points": [
+      [
+       30.87,
+       45.72
+      ],
+      [
+       33.98,
+       45.78
+      ],
+      [
+       33.98,
+       51.05
+      ],
+      [
+       30.87,
+       50.81
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "booked",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 81,
+      "price": 1055000
+     },
+     "info": {
+      "title": "Apartment 702",
+      "subtitle": "1-bedroom apartment · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-703",
+     "label": "Apartment 703",
+     "points": [
+      [
+       33.98,
+       45.36
+      ],
+      [
+       40.74,
+       45.51
+      ],
+      [
+       40.74,
+       51.23
+      ],
+      [
+       33.98,
+       50.76
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 123,
+      "price": 1580000
+     },
+     "info": {
+      "title": "Apartment 703",
+      "subtitle": "2-bedroom apartment · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-704",
+     "label": "Apartment 704",
+     "points": [
+      [
+       47.41,
+       46.25
+      ],
+      [
+       55.56,
+       46.4
+      ],
+      [
+       55.56,
+       52.86
+      ],
+      [
+       47.41,
+       52.33
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 126,
+      "price": 1615000
+     },
+     "info": {
+      "title": "Apartment 704",
+      "subtitle": "2-bedroom apartment · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-705",
+     "label": "Apartment 705",
+     "points": [
+      [
+       56.63,
+       45.78
+      ],
+      [
+       64.96,
+       45.96
+      ],
+      [
+       64.96,
+       53.39
+      ],
+      [
+       56.63,
+       52.83
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "available",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 47,
+      "price": 630000
+     },
+     "info": {
+      "title": "Apartment 705",
+      "subtitle": "Studio · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-706",
+     "label": "Apartment 706",
+     "points": [
+      [
+       64.96,
+       46.67
+      ],
+      [
+       75,
+       46.9
+      ],
+      [
+       75,
+       54.16
+      ],
+      [
+       64.96,
+       53.45
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 7,
+      "sellable": 165,
+      "price": 2075000
+     },
+     "info": {
+      "title": "Apartment 706",
+      "subtitle": "3-bedroom apartment · Floor 7",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-601",
+     "label": "Apartment 601",
+     "points": [
+      [
+       24.91,
+       50.04
+      ],
+      [
+       30.87,
+       50.37
+      ],
+      [
+       30.87,
+       55.94
+      ],
+      [
+       24.91,
+       55.29
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 176,
+      "price": 2170000
+     },
+     "info": {
+      "title": "Apartment 601",
+      "subtitle": "3-bedroom apartment · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-602",
+     "label": "Apartment 602",
+     "points": [
+      [
+       30.87,
+       50.81
+      ],
+      [
+       33.98,
+       51.05
+      ],
+      [
+       33.98,
+       55.97
+      ],
+      [
+       30.87,
+       55.61
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "sold",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 82,
+      "price": 1050000
+     },
+     "info": {
+      "title": "Apartment 602",
+      "subtitle": "1-bedroom apartment · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-603",
+     "label": "Apartment 603",
+     "points": [
+      [
+       33.98,
+       50.76
+      ],
+      [
+       40.74,
+       51.23
+      ],
+      [
+       40.74,
+       57.21
+      ],
+      [
+       33.98,
+       56.36
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 129,
+      "price": 1625000
+     },
+     "info": {
+      "title": "Apartment 603",
+      "subtitle": "2-bedroom apartment · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-604",
+     "label": "Apartment 604",
+     "points": [
+      [
+       47.41,
+       52.33
+      ],
+      [
+       55.56,
+       52.86
+      ],
+      [
+       55.56,
+       59.32
+      ],
+      [
+       47.41,
+       58.43
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "sold",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 120,
+      "price": 1510000
+     },
+     "info": {
+      "title": "Apartment 604",
+      "subtitle": "2-bedroom apartment · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-605",
+     "label": "Apartment 605",
+     "points": [
+      [
+       56.63,
+       52.83
+      ],
+      [
+       64.96,
+       53.39
+      ],
+      [
+       64.96,
+       60.15
+      ],
+      [
+       56.63,
+       59.2
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "available",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 48,
+      "price": 630000
+     },
+     "info": {
+      "title": "Apartment 605",
+      "subtitle": "Studio · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-606",
+     "label": "Apartment 606",
+     "points": [
+      [
+       64.96,
+       53.45
+      ],
+      [
+       75,
+       54.16
+      ],
+      [
+       75,
+       61.42
+      ],
+      [
+       64.96,
+       60.3
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 6,
+      "sellable": 176,
+      "price": 2170000
+     },
+     "info": {
+      "title": "Apartment 606",
+      "subtitle": "3-bedroom apartment · Floor 6",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-501",
+     "label": "Apartment 501",
+     "points": [
+      [
+       24.91,
+       55.29
+      ],
+      [
+       30.87,
+       55.94
+      ],
+      [
+       30.87,
+       61.13
+      ],
+      [
+       24.91,
+       60.21
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "booked",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 173,
+      "price": 2095000
+     },
+     "info": {
+      "title": "Apartment 501",
+      "subtitle": "3-bedroom apartment · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-502",
+     "label": "Apartment 502",
+     "points": [
+      [
+       30.87,
+       55.61
+      ],
+      [
+       33.98,
+       55.97
+      ],
+      [
+       33.98,
+       61.66
+      ],
+      [
+       30.87,
+       61.13
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "available",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 79,
+      "price": 990000
+     },
+     "info": {
+      "title": "Apartment 502",
+      "subtitle": "1-bedroom apartment · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-503",
+     "label": "Apartment 503",
+     "points": [
+      [
+       33.98,
+       56.36
+      ],
+      [
+       40.74,
+       57.21
+      ],
+      [
+       40.74,
+       62.84
+      ],
+      [
+       33.98,
+       61.66
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 121,
+      "price": 1495000
+     },
+     "info": {
+      "title": "Apartment 503",
+      "subtitle": "2-bedroom apartment · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-504",
+     "label": "Apartment 504",
+     "points": [
+      [
+       47.41,
+       58.43
+      ],
+      [
+       55.56,
+       59.32
+      ],
+      [
+       55.56,
+       65.51
+      ],
+      [
+       47.41,
+       64.3
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 127,
+      "price": 1570000
+     },
+     "info": {
+      "title": "Apartment 504",
+      "subtitle": "2-bedroom apartment · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-505",
+     "label": "Apartment 505",
+     "points": [
+      [
+       56.63,
+       59.2
+      ],
+      [
+       64.96,
+       60.15
+      ],
+      [
+       64.96,
+       66.99
+      ],
+      [
+       56.63,
+       65.66
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "sold",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 45,
+      "price": 580000
+     },
+     "info": {
+      "title": "Apartment 505",
+      "subtitle": "Studio · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-506",
+     "label": "Apartment 506",
+     "points": [
+      [
+       64.96,
+       60.3
+      ],
+      [
+       75,
+       61.42
+      ],
+      [
+       75,
+       68.39
+      ],
+      [
+       64.96,
+       66.79
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "booked",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 5,
+      "sellable": 175,
+      "price": 2120000
+     },
+     "info": {
+      "title": "Apartment 506",
+      "subtitle": "3-bedroom apartment · Floor 5",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-401",
+     "label": "Apartment 401",
+     "points": [
+      [
+       24.91,
+       60.21
+      ],
+      [
+       30.87,
+       61.13
+      ],
+      [
+       30.87,
+       66.34
+      ],
+      [
+       24.91,
+       65.19
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 174,
+      "price": 2070000
+     },
+     "info": {
+      "title": "Apartment 401",
+      "subtitle": "3-bedroom apartment · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-402",
+     "label": "Apartment 402",
+     "points": [
+      [
+       30.87,
+       61.13
+      ],
+      [
+       33.98,
+       61.66
+      ],
+      [
+       33.98,
+       66.99
+      ],
+      [
+       30.87,
+       66.34
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "sold",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 83,
+      "price": 1025000
+     },
+     "info": {
+      "title": "Apartment 402",
+      "subtitle": "1-bedroom apartment · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-403",
+     "label": "Apartment 403",
+     "points": [
+      [
+       33.98,
+       61.66
+      ],
+      [
+       40.74,
+       62.84
+      ],
+      [
+       40.74,
+       68.68
+      ],
+      [
+       33.98,
+       67.14
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "sold",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 127,
+      "price": 1540000
+     },
+     "info": {
+      "title": "Apartment 403",
+      "subtitle": "2-bedroom apartment · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-404",
+     "label": "Apartment 404",
+     "points": [
+      [
+       47.41,
+       64.3
+      ],
+      [
+       55.56,
+       65.51
+      ],
+      [
+       55.56,
+       72.21
+      ],
+      [
+       47.41,
+       70.61
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "sold",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 124,
+      "price": 1505000
+     },
+     "info": {
+      "title": "Apartment 404",
+      "subtitle": "2-bedroom apartment · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-405",
+     "label": "Apartment 405",
+     "points": [
+      [
+       56.63,
+       65.66
+      ],
+      [
+       64.96,
+       66.99
+      ],
+      [
+       64.96,
+       73.54
+      ],
+      [
+       56.63,
+       71.79
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "available",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 45,
+      "price": 570000
+     },
+     "info": {
+      "title": "Apartment 405",
+      "subtitle": "Studio · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-406",
+     "label": "Apartment 406",
+     "points": [
+      [
+       64.96,
+       66.79
+      ],
+      [
+       75,
+       68.39
+      ],
+      [
+       75,
+       76
+      ],
+      [
+       64.96,
+       73.93
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 4,
+      "sellable": 167,
+      "price": 1985000
+     },
+     "info": {
+      "title": "Apartment 406",
+      "subtitle": "3-bedroom apartment · Floor 4",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-301",
+     "label": "Apartment 301",
+     "points": [
+      [
+       24.91,
+       65.19
+      ],
+      [
+       30.87,
+       66.34
+      ],
+      [
+       30.87,
+       71.44
+      ],
+      [
+       24.91,
+       70.01
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 174,
+      "price": 2030000
+     },
+     "info": {
+      "title": "Apartment 301",
+      "subtitle": "3-bedroom apartment · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-302",
+     "label": "Apartment 302",
+     "points": [
+      [
+       30.87,
+       66.34
+      ],
+      [
+       33.98,
+       66.99
+      ],
+      [
+       33.98,
+       72.47
+      ],
+      [
+       30.87,
+       71.64
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "sold",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 78,
+      "price": 945000
+     },
+     "info": {
+      "title": "Apartment 302",
+      "subtitle": "1-bedroom apartment · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-303",
+     "label": "Apartment 303",
+     "points": [
+      [
+       33.98,
+       67.14
+      ],
+      [
+       40.74,
+       68.68
+      ],
+      [
+       40.74,
+       74.93
+      ],
+      [
+       33.98,
+       73.04
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 121,
+      "price": 1440000
+     },
+     "info": {
+      "title": "Apartment 303",
+      "subtitle": "2-bedroom apartment · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-304",
+     "label": "Apartment 304",
+     "points": [
+      [
+       47.41,
+       70.61
+      ],
+      [
+       55.56,
+       72.21
+      ],
+      [
+       55.56,
+       78.79
+      ],
+      [
+       47.41,
+       76.83
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 127,
+      "price": 1515000
+     },
+     "info": {
+      "title": "Apartment 304",
+      "subtitle": "2-bedroom apartment · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-305",
+     "label": "Apartment 305",
+     "points": [
+      [
+       56.63,
+       71.79
+      ],
+      [
+       64.96,
+       73.54
+      ],
+      [
+       64.96,
+       80.68
+      ],
+      [
+       56.63,
+       78.52
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "sold",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 45,
+      "price": 560000
+     },
+     "info": {
+      "title": "Apartment 305",
+      "subtitle": "Studio · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-306",
+     "label": "Apartment 306",
+     "points": [
+      [
+       64.96,
+       73.93
+      ],
+      [
+       75,
+       76
+      ],
+      [
+       75,
+       83.35
+      ],
+      [
+       64.96,
+       80.8
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 3,
+      "sellable": 169,
+      "price": 1970000
+     },
+     "info": {
+      "title": "Apartment 306",
+      "subtitle": "3-bedroom apartment · Floor 3",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-201",
+     "label": "Apartment 201",
+     "points": [
+      [
+       24.91,
+       70.01
+      ],
+      [
+       30.87,
+       71.44
+      ],
+      [
+       30.87,
+       76.77
+      ],
+      [
+       24.91,
+       75.08
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 169,
+      "price": 1935000
+     },
+     "info": {
+      "title": "Apartment 201",
+      "subtitle": "3-bedroom apartment · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-202",
+     "label": "Apartment 202",
+     "points": [
+      [
+       30.87,
+       71.64
+      ],
+      [
+       33.98,
+       72.47
+      ],
+      [
+       33.98,
+       77.81
+      ],
+      [
+       30.87,
+       76.83
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "blocked",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 83,
+      "price": 985000
+     },
+     "info": {
+      "title": "Apartment 202",
+      "subtitle": "1-bedroom apartment · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-203",
+     "label": "Apartment 203",
+     "points": [
+      [
+       33.98,
+       73.04
+      ],
+      [
+       40.74,
+       74.93
+      ],
+      [
+       40.74,
+       80.56
+      ],
+      [
+       33.98,
+       78.28
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 126,
+      "price": 1470000
+     },
+     "info": {
+      "title": "Apartment 203",
+      "subtitle": "2-bedroom apartment · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-204",
+     "label": "Apartment 204",
+     "points": [
+      [
+       47.41,
+       76.83
+      ],
+      [
+       55.56,
+       78.79
+      ],
+      [
+       55.56,
+       85.39
+      ],
+      [
+       47.41,
+       83.05
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "available",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 121,
+      "price": 1415000
+     },
+     "info": {
+      "title": "Apartment 204",
+      "subtitle": "2-bedroom apartment · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-205",
+     "label": "Apartment 205",
+     "points": [
+      [
+       56.63,
+       78.52
+      ],
+      [
+       64.96,
+       80.68
+      ],
+      [
+       64.96,
+       87.47
+      ],
+      [
+       56.63,
+       84.92
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "available",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 48,
+      "price": 585000
+     },
+     "info": {
+      "title": "Apartment 205",
+      "subtitle": "Studio · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-206",
+     "label": "Apartment 206",
+     "points": [
+      [
+       64.96,
+       80.8
+      ],
+      [
+       75,
+       83.35
+      ],
+      [
+       75,
+       90.52
+      ],
+      [
+       64.96,
+       87.56
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "available",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 2,
+      "sellable": 170,
+      "price": 1945000
+     },
+     "info": {
+      "title": "Apartment 206",
+      "subtitle": "3-bedroom apartment · Floor 2",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-101",
+     "label": "Apartment 101",
+     "points": [
+      [
+       24.91,
+       75.08
+      ],
+      [
+       30.87,
+       76.77
+      ],
+      [
+       30.87,
+       81.99
+      ],
+      [
+       24.91,
+       80.03
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "sold",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 169,
+      "price": 1895000
+     },
+     "info": {
+      "title": "Apartment 101",
+      "subtitle": "3-bedroom apartment · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-102",
+     "label": "Apartment 102",
+     "points": [
+      [
+       30.87,
+       76.83
+      ],
+      [
+       33.98,
+       77.81
+      ],
+      [
+       33.98,
+       83.2
+      ],
+      [
+       30.87,
+       82.07
+      ]
+     ],
+     "link": "plan-apartment-1br",
+     "categories": {
+      "status": "booked",
+      "apartment": "1br"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 81,
+      "price": 940000
+     },
+     "info": {
+      "title": "Apartment 102",
+      "subtitle": "1-bedroom apartment · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "2"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Town centre"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-103",
+     "label": "Apartment 103",
+     "points": [
+      [
+       33.98,
+       78.28
+      ],
+      [
+       40.74,
+       80.56
+      ],
+      [
+       40.74,
+       86.49
+      ],
+      [
+       33.98,
+       83.85
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "sold",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 126,
+      "price": 1445000
+     },
+     "info": {
+      "title": "Apartment 103",
+      "subtitle": "2-bedroom apartment · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-104",
+     "label": "Apartment 104",
+     "points": [
+      [
+       47.41,
+       83.05
+      ],
+      [
+       55.56,
+       85.39
+      ],
+      [
+       55.56,
+       92
+      ],
+      [
+       47.41,
+       89.27
+      ]
+     ],
+     "link": "plan-apartment-2br",
+     "categories": {
+      "status": "sold",
+      "apartment": "2br"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 119,
+      "price": 1365000
+     },
+     "info": {
+      "title": "Apartment 104",
+      "subtitle": "2-bedroom apartment · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "3"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Community & park"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-105",
+     "label": "Apartment 105",
+     "points": [
+      [
+       56.63,
+       84.92
+      ],
+      [
+       64.96,
+       87.47
+      ],
+      [
+       64.96,
+       94.43
+      ],
+      [
+       56.63,
+       91.5
+      ]
+     ],
+     "link": "plan-apartment-studio",
+     "categories": {
+      "status": "sold",
+      "apartment": "studio"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 46,
+      "price": 550000
+     },
+     "info": {
+      "title": "Apartment 105",
+      "subtitle": "Studio · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "1"
+       },
+       {
+        "label": "Parking",
+        "value": "1"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard"
+       }
+      ]
+     }
+    },
+    {
+     "id": "apt-106",
+     "label": "Apartment 106",
+     "points": [
+      [
+       64.96,
+       87.56
+      ],
+      [
+       75,
+       90.52
+      ],
+      [
+       75,
+       97.81
+      ],
+      [
+       64.96,
+       94.34
+      ]
+     ],
+     "link": "plan-apartment-3br",
+     "categories": {
+      "status": "booked",
+      "apartment": "3br"
+     },
+     "values": {
+      "floor": 1,
+      "sellable": 178,
+      "price": 1995000
+     },
+     "info": {
+      "title": "Apartment 106",
+      "subtitle": "3-bedroom apartment · Floor 1",
+      "rows": [
+       {
+        "label": "Bathrooms",
+        "value": "4"
+       },
+       {
+        "label": "Parking",
+        "value": "2"
+       },
+       {
+        "label": "View",
+        "value": "Boulevard & lake"
        }
       ]
      }
@@ -5127,10 +7355,16 @@
      "apartment"
     ],
     "ranges": [
+     "floor",
      "sellable",
      "price"
     ],
     "search": true
+   },
+   "hotspotOpacity": {
+    "rest": 0.42,
+    "lit": 0.72,
+    "stroke": 1
    }
   },
   {

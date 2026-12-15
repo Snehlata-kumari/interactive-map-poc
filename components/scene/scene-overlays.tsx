@@ -12,6 +12,7 @@ import type { Marker, Point, Project, Scene } from "@/lib/schema";
 import type { DrawnHotspot } from "../map/hotspot-layer";
 import { HotspotLabels, MarkerLayer, Tooltip } from "../map/marker-layer";
 import { ZoomControls } from "../map/zoom-controls";
+import { cx } from "../ui";
 import { ZoneRings } from "../map/zone-rings";
 import { HotspotCallouts } from "../map/hotspot-callouts";
 import { Legend } from "./filter-panel";
@@ -67,7 +68,8 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       <HotspotCallouts callouts={callouts} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
       {tip && !callouts.length && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-16">
+      {/* Above the film strip (scene.films) when there is one. */}
+      <div className={cx("pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-16", scene.films?.length ? "bottom-28" : "bottom-4")}>
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
         {colorBy && (

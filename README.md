@@ -94,7 +94,9 @@ Types with comments: `lib/schema.ts`. The shape:
   (`{ label, distance, category }`), `paymentPlans` (`{ name, steps: [{ label, value }] }`).
   A value field can have a `prefix` (`"AED"` → "AED 3,412,790").
 - Scene: `views` (Day / Night images on the same geometry), `floor` (floor
-  picker across the floors of a building), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
+  picker across the floors of a building), `films` (`[{ id, label, video, poster? }]`: a
+  strip of preview cards at the bottom centre (Interactive first, then each film with its poster and an
+  `icon`: `drone`, `night` or `film`) plays one over the scene, e.g. a drone fly-past or a night clip), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
   its shape, on a thin line down to its top, with what it opens, e.g. "96 units · 57 available": for towers on a skyline photo),
   `markerFilter: false` (no show/hide bar for the marker categories at the bottom),
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
@@ -127,7 +129,10 @@ Types with comments: `lib/schema.ts`. The shape:
   `spacing` and measured `keys`; for a round/oval tower its plan's `ratio` and
   the camera's angle `turn: [start, per frame]` and optionally `bends` (how its
   floors curve on screen, measured per frame), for a boxy one `shape:
-  "faces"` and per key the `corners` of its faces. A hotspot with a `slot`
+  "faces"` and per key the `corners` of its faces (`[x, top, bottom]`, plus x at the
+  bottom when the camera looks up and the corners lean; a key's `spacing`, one number or one
+  per face, overrides the floor spacing there, e.g. for a glass face seen up close). `tower` can be left out for a
+  clip without units. A hotspot with a `slot`
   (`{ floor, from, to }`: a floor between two angles round the building, or on
   a "faces" tower between two places across its faces, 0–100 the first face,
   100–200 the second, …) is drawn on the building in every frame and hidden
@@ -291,10 +296,12 @@ its frames (`scripts/pocs/maserati-island/tower.mjs`); how the floors curve on
 screen is measured from the frames by `node scripts/pocs/maserati-island/bends.mjs`
 (writes `tower-bends.json`, read by `tower.mjs`). A new video needs new
 measurements; then re-run `bends.mjs` and copy the tower into project.json. All six buildings use this one video. To compare, Mistral also
-has a second view, `mistral-2` (opened from its own tower on the first screen): the team's second drone orbit
-("rotating-building-2.mp4", a boxy office tower at dusk, its top 8 floors in
-shot, measured as faces in `tower-2.mjs`); `build.mjs 2` rebuilds just that
-one. The other images are placeholders.
+has a second view, `mistral-2` (opened from its own tower on the first screen): the team's
+"corporate-tower.mp4" (a boxy office tower filmed from street level, its 16 floors
+numbered 1–16, measured as faces in `tower-3.mjs`), with an Interactive / Drone /
+Night / Night View 2 preview strip at the bottom (scene `films`: the team's
+"corporate-tower-drone.mp4", "-night.mp4" and "-night-view2.mp4", played over the
+building with the player's controls; "Interactive" goes back to the units); `build.mjs 2` rebuilds those four videos. The other images are placeholders.
 
 **Lumen Ridge** is a fictional project that works like ICTReD's experience but
 uses none of its files: the UAE map (the same satellite map and landmark icons as Coral Bay;

@@ -25,6 +25,7 @@ import { cardChips, cardRows, InfoCard, type CardContent } from "./info-card";
 import { SceneOverlays } from "./scene-overlays";
 import { TopBar } from "./top-bar";
 import { OrbitControls } from "./orbit-controls";
+import { FilmStrip, FilmView } from "./scene-films";
 import { OrbitLayer, type Turner } from "./orbit-layer";
 import { placeOnOrbit } from "@/lib/orbit-hotspots";
 import { TourView } from "./tour-view";
@@ -60,6 +61,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const placing = usePlacement().enabled && PLACEMENT_AVAILABLE;
   /** Orbit scenes: the frame on screen, and how the turn buttons move it. */
   const [turn, setTurn] = useState(0);
+  /** The film playing over the scene (scene.films), if any. */
+  const [filmId, setFilmId] = useState<string | null>(null);
+  const film = scene.films?.find((f) => f.id === filmId);
   const turner = useRef<Turner | null>(null);
 
   const hotspots = useMemo(() => withUnits(scene.hotspots ?? [], units, scene.id), [scene, units]);
@@ -209,7 +213,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           {shown > 0 && <HotspotLayer hotspots={drawn} style={scene.hotspotStyle} tint={scene.hotspotColor} reveal={scene.hotspotRings} opacity={scene.hotspotOpacity} blink={scene.hotspotBlink} activeId={hovered} selectedId={selected} onActivate={activate} onHover={setHovered} />}
           {placing && <PlacementOverlay sceneId={scene.id} />}
         </MapStage>
-        {scene.orbit && !placing && <OrbitControls frames={scene.orbit.frames} frame={turn} turner={turner} />}
+        {film && <FilmView film={film} />}
+        {scene.films?.length && !placing ? <FilmStrip films={scene.films} image={image} value={film ? film.id : null} onChange={setFilmId} /> : null}
+        {scene.orbit && !placing && !film && <OrbitControls frames={scene.orbit.frames} frame={turn} turner={turner} />}
         <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
         {card && exploring && !placing && (
@@ -219,7 +225,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           />
         )}
         {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setPage(scene.details!)} />}
-        {card && !exploring && !placing && !details && (
+        {card && !exploring && !placing && !details && !film && (
           <InfoCard
             project={project} content={card} onClose={closeCard} onAction={followPicked}
             onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(picked.info.details) : setDetails(true)) : undefined}
