@@ -351,6 +351,12 @@ export interface Orbit {
       corners?: ([number, number, number] | [number, number, number, number])[];
       /** "faces": floor spacing here, one number or one per face (default the tower's). */
       spacing?: number | number[];
+      /** "faces": measured floor lines, per corner [top, middle, bottom] slab y (percent);
+       *  a perspective spacing runs through them (replaces `spacing`). */
+      lines?: number[][];
+      /** "faces": per face [crease 0–1 across, how far its floor lines bend off straight
+       *  there at the top, middle and bottom slab (percent)]: a corner of two facets. */
+      bows?: number[][];
     }[];
     /** Oval: how floors curve on screen, measured per frame (`at`: [height
      *  0–1 from the top slab, bow, tilt] in percent of the frame). */
