@@ -7,7 +7,11 @@ import { Button, PANEL, cx } from "../ui";
 import { CheckIcon, SwitchIcon } from "../ui/icons";
 
 /** "Which POC am I on" + a menu to jump to another one (or the overview). */
-export function PocSwitcher({ current }: { current: string }) {
+export function PocSwitcher({ current, triggerClassName }: {
+  current: string;
+  /** Draw the trigger with this class instead of the design system's Button (pages with their own look). */
+  triggerClassName?: string;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const poc = getPoc(current);
@@ -26,12 +30,19 @@ export function PocSwitcher({ current }: { current: string }) {
 
   return (
     <div ref={ref} className="relative">
-      <Button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="true" title="Switch POC">
-        <SwitchIcon />
-        <span className="hidden max-w-40 truncate sm:inline">{poc?.name ?? "POCs"}</span>
-      </Button>
+      {triggerClassName ? (
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="true" title="Switch POC" className={cx("flex items-center gap-2 [&_svg]:size-4", triggerClassName)}>
+          <SwitchIcon />
+          <span className="hidden max-w-40 truncate sm:inline">{poc?.name ?? "POCs"}</span>
+        </button>
+      ) : (
+        <Button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="true" title="Switch POC">
+          <SwitchIcon />
+          <span className="hidden max-w-40 truncate sm:inline">{poc?.name ?? "POCs"}</span>
+        </Button>
+      )}
       {open && (
-        <nav aria-label="POCs" className={cx(PANEL, "absolute end-0 top-11 z-40 w-72 p-1.5")}>
+        <nav aria-label="POCs" className={cx(PANEL, "absolute end-0 top-12 z-40 w-72 p-1.5 text-ink")}>
           <p className="px-2.5 pt-1.5 pb-1 text-xs font-semibold tracking-wide text-ink-muted uppercase">Switch POC</p>
           {POCS.map((p) => (
             <Link

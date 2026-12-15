@@ -7,6 +7,7 @@ import { CornerZoomControls } from "@/components/map/zoom-controls";
 import { COUNTRY_BORDERS, EMIRATE_BORDERS, UAE_OUTLINE } from "./uae-geo";
 import { DUBAI, UaeLabels } from "./uae-labels";
 import { ROUTES } from "./routes";
+import { PocMenu } from "./poc-menu";
 
 /** NASA MODIS (Aqua) true colour, 10 Nov 2024, 250 m/px, plate carrée over UAE_EXTENT. */
 const MAP = "/uae/uae-satellite.jpg";
@@ -65,6 +66,9 @@ export function UaeMap() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#91eee4]">United Arab Emirates</p>
         <h1 className="mt-0.5 text-xl font-semibold tracking-tight sm:text-2xl">Dubai Explorer</h1>
       </header>
+      <div className="absolute right-4 top-4 z-30 sm:right-6 sm:top-6">
+        <PocMenu />
+      </div>
 
       <aside className={`absolute bottom-4 left-4 z-20 hidden w-80 p-5 sm:block sm:bottom-6 sm:left-6 ${GLASS}`}>
         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#91eee4]">Dubai</p>

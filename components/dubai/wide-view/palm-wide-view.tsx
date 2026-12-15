@@ -11,6 +11,7 @@ import { LoadingOverlay } from "../loading-overlay";
 import { GLASS, ROUTES } from "../routes";
 import { MARINA_AREA, MARINA_CENTRE, WIDE_CREDIT_URL, WIDE_IMAGE, WIDE_SIZE } from "./places";
 import { WideLabels } from "./wide-labels";
+import { PocMenu } from "../poc-menu";
 
 /** The ISS photo is 4287 px wide: past 3× a screen-wide fit it only gets softer. */
 const MAX_ZOOM = 3;
@@ -62,6 +63,7 @@ export function PalmWideView() {
         <Link href={ROUTES.palm} className={`pointer-events-auto flex items-center gap-2 px-3 py-2.5 text-sm font-medium ${GLASS}`}>
           <BackIcon /> Palm Jumeirah
         </Link>
+        <PocMenu />
       </header>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 bg-gradient-to-t from-black/60 to-transparent" />

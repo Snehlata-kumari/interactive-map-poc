@@ -15,6 +15,7 @@ import { FloorTag } from "./floor-tag";
 import { SOLD_OUT, UNITS_PER_FLOOR, availableOn, parseFloor } from "./floors";
 import { PHOTOS, SHOTS, floorBands, sideOf } from "./photos";
 import { ViewSwitcher } from "./view-switcher";
+import { PocMenu } from "../poc-menu";
 
 const MAX_ZOOM = 4;
 
@@ -99,6 +100,7 @@ export function BuildingView() {
             <li className="flex items-center gap-2"><span className="size-2.5 rounded-sm" style={{ background: status.color }} />Apartments available</li>
             <li className="flex items-center gap-2"><span className="size-2.5 rounded-sm" style={{ background: SOLD_OUT }} />Sold out</li>
           </ul>
+          <PocMenu />
         </div>
       </header>
 
