@@ -356,6 +356,21 @@ types, sizes, prices, payment plans) on fictional inventory and placeholder imag
 - `npm run import-editor` still writes only `data/project.json`; importing
   editor geometry into a POC is the next step for the editor and importer.
 
+## Preview a project from the editor (`/preview/<id>`, dev)
+
+With the editor (`interactive-map-editor`) running too, `/preview/<id>` shows
+one of its projects with this site's viewer, fetched on every load from the
+editor's `GET /api/projects/<id>?format=contract` (`lib/preview.ts`): save in
+the editor, reload here. `<id>` is a name from the editor's `/api/projects`
+(e.g. `poc-coral-bay`), or `current` for the project open there. A POC project
+comes as stored; an editor-only project is converted (its categories become
+colours). Files this site's `public/` doesn't have are passed through from the
+editor by `/preview-media/…` (same origin, so videos and images work). A
+contract error shows in the banner at the bottom. `EDITOR_URL` (default
+`http://localhost:3001`) says where the editor runs; previews are off in a
+production build unless `PREVIEW=1`. No code is shared between the repos: only
+HTTP and the contract.
+
 ## Content from an API (`NEXT_PUBLIC_CONTENT_SOURCE=api`)
 
 Copy `.env.example` to `.env.local`. With `api`, the browser asks the BFF
