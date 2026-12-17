@@ -599,7 +599,18 @@
        4.41,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 401",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-402",
@@ -622,7 +633,18 @@
        15.44,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 402",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-403",
@@ -645,7 +667,18 @@
        22.06,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 403",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-404",
@@ -668,7 +701,18 @@
        33.09,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 404",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-405",
@@ -691,7 +735,18 @@
        55.88,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 405",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-406",
@@ -714,7 +769,18 @@
        66.91,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 406",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-407",
@@ -737,7 +803,18 @@
        77.94,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 407",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-408",
@@ -760,7 +837,18 @@
        84.56,
        43.73
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 408",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-409",
@@ -783,7 +871,18 @@
        4.41,
        84.75
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 409",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-410",
@@ -806,7 +905,18 @@
        32.35,
        84.75
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 410",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-411",
@@ -829,7 +939,18 @@
        50,
        84.75
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 411",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     },
     {
      "id": "C1-412",
@@ -852,7 +973,18 @@
        67.65,
        84.75
       ]
-     ]
+     ],
+     "info": {
+      "title": "Residence 412",
+      "media": [
+       {
+        "use": "plan"
+       },
+       {
+        "use": "tour"
+       }
+      ]
+     }
     }
    ]
   }

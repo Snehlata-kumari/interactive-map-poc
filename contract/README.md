@@ -8,6 +8,7 @@ into the editor repo (planned for when the editor starts reading the contract).
 | File | What |
 |---|---|
 | `schema.ts` | The format as Zod schemas, with comments. |
+| `resolve.ts` | `resolveProject(project)`: the file as the viewer reads it (slots expanded, `asset:` refs → paths). The site runs every file through it (`toProject`, `lib/project.ts`). No zod: safe in the browser. |
 | `validate.ts` | `validateProject(json)`: a list of issues, each with a severity, a path built from ids (`scenes[mistral].hotspots[mis-4001].link`) and a message. |
 | `version.ts` | `CONTRACT_VERSION`, `migrate(json)`: brings an older file up to date, in memory. |
 | `json-schema.ts`, `project.schema.json` | The same format as JSON Schema (draft 2020-12), for tools that don't run TypeScript. Generated, don't edit. |
@@ -16,6 +17,8 @@ into the editor repo (planned for when the editor starts reading the contract).
 ```bash
 npm run contract:check    # every project file + the examples; fails on any error or a stale project.schema.json
 npm run contract:schema   # rewrite project.schema.json after changing schema.ts
+npm run contract:normalize -- data/pocs/coral-bay/project.json --by type --out /tmp/coral-bay.v1.json
+                          # copied media → shared resources (below); writes only with --out, never over its input
 ```
 
 ## Versions
@@ -34,25 +37,71 @@ file is a valid version-1 file:
 | `revision` | Goes up with every save, so a save from an outdated copy can be refused |
 | `entities` | Phases, buildings, floors, units… by stable id: `{ type, label, parent, categories, values, use }` |
 | `resources` | Reusable media sets (a VR tour, a plan, photos) by stable id: `{ kind, label, scope, meta, items }` |
-| `use` (project and entities) | Which resource fills each slot (plan, tour…): an id, or rules such as `{ when: { type: "2br" }, resource }` |
+| `use` (project, entities, hotspots) | Which resource fills each slot (plan, tour…): an id, or rules such as `{ when: { type: "2br" }, resource }` |
+| `{ "use": "<slot>" }` in a media list | A placeholder for that slot's resource, expanded in place (`info.media`, `details.tour`) |
 | `assets` | Files by content hash: `{ path, mime, width, height, bytes }`; media point at them as `asset:<hash>` |
 | `editor` | The editor's own data (reference images, lines, styles); the site ignores it |
 | `hotspots[].entity` | The entity an outline shows; several outlines may show one entity |
 
-The site doesn't read the v1 fields yet: resolving entities and resources
-into what the viewer shows comes next (`resolveProject`, milestone 2).
+## Shared resources
+
+A unit's media list names slots instead of carrying copies:
+
+```json
+"resources": {
+  "plan-2br": { "kind": "plan", "label": "2-bed plan", "scope": "coral-one", "items": [{ "type": "image", "src": "asset:48b2e3b7…", "label": "Unit plan" }] },
+  "tour-standard": { "kind": "tour", "label": "Standard tour", "scope": "project", "items": [ … ] }
+},
+"use": { "tour": "tour-standard" },
+"entities": { "coral-one": { "type": "building", "label": "Coral One", "use": { "plan": [{ "when": { "type": "2br" }, "resource": "plan-2br" }] } } },
+… "hotspots": [{ "id": "C1-401", "entity": "C1-401", "info": { "media": [{ "use": "plan" }, { "use": "tour" }] } }]
+```
+
+`resolveProject` replaces each placeholder with the items of the resource that
+slot gets **for that hotspot**:
+
+1. The **nearest level with an answer wins**: the hotspot's own `use` (an
+   override), then its entity's, then each ancestor's, then the project's.
+2. At one level, a plain id answers for everything; in a rule list, the
+   matching rule with the **most `when` keys** wins. A level whose rules don't
+   match passes the question up.
+3. `when` is matched against the unit's data: its entity chain's categories /
+   values (nearest wins), with the hotspot's own on top.
+4. Two equally specific matching rules naming different resources, or a slot
+   nothing answers, are errors (`contract:check`); the viewer leaves the slot
+   out.
+5. A resource's `scope` limits who may use it: `"project"`, or an entity and
+   everything below it.
+
+Rules only on stable data (type, bedrooms): a rule on price or status would
+change a unit's media when its price or status changes.
+
+`contract:normalize` converts a version-0 file: each media list is split into
+blocks by label ("Unit plan", "Photos · 1…4", "Enter VR · …"); a block seen
+more than once becomes a resource and the list keeps a placeholder. Each slot
+gets a project default plus, with `--by <keys>`, rules on the one listed key
+that explains the most; the rest become per-hotspot `use`. It writes only if
+the result validates and resolves back to the input exactly. On the POCs
+(`--by type`): Coral Bay 934 → 463 KB, Maserati Island 4,491 → 2,243 KB,
+Lumen Ridge 5,633 → 4,051 KB, Verdes 315 → 291 KB, all lossless. The POC
+files themselves are not converted yet: their build scripts still write
+version 0.
 
 The validator checks, beyond the shape: every link, parent, angle, colour
 category, filter, palette, plan scene, amenity and tour doorway exists; ids are
 not used twice in a scene; points are 0–100; and for v1, entities' parents exist
 and don't loop, `use` names existing resources that belong to that entity or
-one above it, `when` names real categories / values, and every `asset:` exists.
+one above it, `when` names real categories / values, every slot resolves to
+exactly one resource, tour doorways name a label of the expanded list, and
+every `asset:` exists.
 
 ## Changing the contract
 
 - **Adding an optional field** is a minor version (1.1.0). Add it to
-  `schema.ts` and to `lib/schema.ts` (the viewer's documented types:
-  type-check fails in `lib/contract-compat.ts` until both agree), then run
+  `schema.ts` and to `lib/schema.ts` (the viewer's documented types = a
+  resolved project: type-check fails in `lib/contract-compat.ts` until both
+  agree; a field that only the stored file has, like `use`, is left out by
+  `ResolvedProject`), handle it in `resolve.ts` if it must be expanded, then run
   `npm run contract:schema` and `npm run contract:check`.
 - **Anything else** (renaming, removing, changing a meaning) is a major
   version: bump `CONTRACT_VERSION`, add a step to `STEPS` in `version.ts`

@@ -14,6 +14,7 @@
     "type-check": "tsc --noEmit",
     "contract:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-check.mts",
     "contract:schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-schema.mts",
+    "contract:normalize": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-normalize.mts",
     "import-editor": "node scripts/import-editor.mjs",
     "poc:seed": "node scripts/pocs/seed.mjs",
     "poc:assets": "node scripts/pocs/assets.mjs"

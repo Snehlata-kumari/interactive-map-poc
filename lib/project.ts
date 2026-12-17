@@ -1,16 +1,21 @@
 /** Scene tree helpers, colours and data checks — pure, shared by client and BFF. */
+// resolve.ts directly, not "@/contract": that index pulls zod into the bundle.
+import { resolveProject } from "@/contract/resolve.ts";
+import type { ContractProject } from "@/contract/schema.ts";
 import type { ContentPatch, Hotspot, Point, Project, Scene, Unit, ValueField } from "./schema";
 
 /** Any parsed JSON as a Project: an empty or partial file (`{}`) becomes an
- *  empty project, so the UI shows "No map data yet" instead of crashing. */
+ *  empty project, so the UI shows "No map data yet" instead of crashing.
+ *  Shared resources (contract v1: `{ use: slot }` media, `asset:` refs) are
+ *  resolved here, so the viewer only ever sees plain media lists. */
 export function toProject(json: unknown): Project {
-  const raw = (json && typeof json === "object" && !Array.isArray(json) ? json : {}) as Partial<Project>;
-  return {
+  const raw = (json && typeof json === "object" && !Array.isArray(json) ? json : {}) as Partial<ContractProject>;
+  return resolveProject({
     ...raw,
     name: typeof raw.name === "string" ? raw.name : "",
     rootScene: typeof raw.rootScene === "string" ? raw.rootScene : "",
     scenes: Array.isArray(raw.scenes) ? raw.scenes : [],
-  };
+  });
 }
 
 /** "AED 3,412,790" / "157.75 sq m". */

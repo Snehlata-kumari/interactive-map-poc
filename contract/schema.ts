@@ -2,13 +2,14 @@
  * The project contract: the JSON shared by the editor, the POC site and later
  * the backend. Version 1 = the format in lib/schema.ts (version 0, files
  * without `schemaVersion`) plus optional, additive fields: `schemaVersion`,
- * `template`, `revision`, `entities`, `resources`, `assets`, `editor`, and
- * `entity` on a hotspot. Every version-0 file is a valid version-1 file.
+ * `template`, `revision`, `entities`, `resources`, `use`, `assets`, `editor`,
+ * on a hotspot `entity` and `use`, and `{ use: slot }` media placeholders.
+ * Every version-0 file is a valid version-1 file.
  *
  * Plain TypeScript + Zod, no app imports: this folder is copied as-is into
  * the editor repo (see README.md), so keep it self-contained.
- * lib/schema.ts stays the documented type the viewer uses; compat.ts fails
- * type-check if the two drift apart.
+ * lib/schema.ts stays the documented type the viewer uses (= ResolvedProject);
+ * lib/contract-compat.ts fails type-check if the two drift apart.
  */
 import { z } from "zod";
 
@@ -36,6 +37,13 @@ export const Media = z.strictObject({
   links: z.array(TourLink).optional(),
 });
 
+/** v1: a placeholder in a media list for the resource assigned to `slot`
+ *  (plan, tour…); expanded in place by resolveProject (resolve.ts). */
+export const MediaSlot = z.strictObject({ use: Kebab });
+
+/** A media list entry: an item, or (v1) a slot placeholder. */
+export const MediaEntry = z.union([Media, MediaSlot]);
+
 export const VillaDetails = z.strictObject({
   kind: z.enum(["villa", "unit"]).optional(),
   title: z.string(),
@@ -48,7 +56,7 @@ export const VillaDetails = z.strictObject({
   plan: z.string().optional(),
   planScene: z.string().optional(),
   cutsheet: z.string().optional(),
-  tour: z.array(Media).optional(),
+  tour: z.array(MediaEntry).optional(),
   onFloor: z.strictObject({ image: z.string(), size: Size, outline: z.array(Point) }).optional(),
   interior: z.array(z.string()).optional(),
   gallery: z.array(z.string()).optional(),
@@ -64,7 +72,7 @@ export const Info = z.strictObject({
   description: z.string().optional(),
   rows: z.array(LabelValue).optional(),
   cta: z.strictObject({ label: z.string(), href: z.string() }).optional(),
-  media: z.array(Media).optional(),
+  media: z.array(MediaEntry).optional(),
   gallery: z.array(z.string()).optional(),
   amenities: z.array(z.string()).optional(),
 });
@@ -99,6 +107,19 @@ export const Orbit = z.strictObject({
     .optional(),
 });
 
+/** One way to pick a resource: applies to what matches `when` (category id
+ *  → option value, or value id → number, all must match). No `when` = all. */
+export const ResourceRule = z.strictObject({
+  when: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
+  resource: Id,
+});
+
+/** Resource assignments by slot: a resource id, or rules picking one by the
+ *  unit's data (the rule with the most matching `when` keys wins). Resolved
+ *  hotspot → its entity → the entity's ancestors → project; the nearest
+ *  answer wins (resolve.ts). */
+export const ResourceUse = z.record(Kebab, z.union([Id, z.array(ResourceRule).min(1)]));
+
 const ShapeStyle = z.enum(["fill", "outline", "hidden", "invisible"]);
 
 export const Hotspot = z.strictObject({
@@ -115,6 +136,8 @@ export const Hotspot = z.strictObject({
   /** v1: the entity (unit, building…) this outline shows. Several hotspots
    *  (a unit on the orbit and on its floor plan) may show one entity. */
   entity: Id.optional(),
+  /** v1: this hotspot's own resource assignments (override inherited ones). */
+  use: ResourceUse.optional(),
 });
 
 export const Marker = z.strictObject({
@@ -204,18 +227,6 @@ export const PaymentPlan = z.strictObject({ name: z.string(), steps: z.array(Lab
 /** Which template the project is built on, pinned to a version. */
 export const TemplateRef = z.strictObject({ id: Kebab, version: SemVer });
 
-/** One way to pick a resource: applies to the units below that match `when`
- *  (category id → option value, or value id → number). No `when` = all. */
-export const ResourceRule = z.strictObject({
-  when: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
-  resource: Id,
-});
-
-/** Resource assignments by slot (plan, tour, photos…): a resource id for
- *  everything below this entity, or rules picking one by the unit's data.
- *  The nearest entity with an answer wins (resolution: milestone 2). */
-export const ResourceUse = z.record(Kebab, z.union([Id, z.array(ResourceRule).min(1)]));
-
 /** A phase, district, building, floor, unit… keyed by its stable id in
  *  `entities`. `type` names a level of the project's template. */
 export const Entity = z.strictObject({
@@ -283,6 +294,23 @@ export type ContractProject = z.infer<typeof Project>;
 export type ContractScene = z.infer<typeof Scene>;
 export type ContractHotspot = z.infer<typeof Hotspot>;
 export type ContractMedia = z.infer<typeof Media>;
+export type ContractInfo = z.infer<typeof Info>;
+export type ContractMediaSlot = z.infer<typeof MediaSlot>;
+export type ContractMediaEntry = z.infer<typeof MediaEntry>;
+export type ContractResourceUse = z.infer<typeof ResourceUse>;
+export type ContractResourceRule = z.infer<typeof ResourceRule>;
 export type ContractEntity = z.infer<typeof Entity>;
 export type ContractResource = z.infer<typeof Resource>;
 export type ContractAsset = z.infer<typeof Asset>;
+
+/** A type with slot placeholders and `use` assignments taken out: what
+ *  resolveProject gives (tuples such as Point keep their shape). */
+type Resolved<T> = T extends readonly unknown[]
+  ? { [K in keyof T]: Resolved<Exclude<T[K], ContractMediaSlot>> }
+  : T extends object
+    ? { [K in keyof T as K extends "use" ? never : K]: Resolved<T[K]> }
+    : T;
+
+/** A project as the viewer reads it: slots expanded, `asset:` refs replaced
+ *  by paths, `resources` / `use` / `assets` consumed. */
+export type ResolvedProject = Omit<Resolved<ContractProject>, "resources" | "assets">;

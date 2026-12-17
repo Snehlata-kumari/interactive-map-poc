@@ -8,7 +8,8 @@
  * `scenes[mistral].hotspots[mis-4001].link`.
  */
 import type { z } from "zod";
-import { Project, type ContractEntity, type ContractProject } from "./schema.ts";
+import { isSlot, lineage, pickResource, expandMedia, type Owner } from "./resolve.ts";
+import { Project, type ContractInfo, type ContractMediaEntry, type ContractProject, type ContractResourceUse } from "./schema.ts";
 import { CONTRACT_VERSION, majorOf } from "./version.ts";
 
 export interface Issue {
@@ -119,6 +120,8 @@ function referenceIssues(p: ContractProject): Issue[] {
       if (!(h.slot && !h.points.length) && (h.points.length < 3 || !h.points.every(inPct))) error(`${hat}.points`, "needs ≥ 3 points in 0–100");
       if (h.link && !scenes.has(h.link)) error(`${hat}.link`, `scene "${h.link}" not found`);
       if (h.entity && !entities[h.entity]) error(`${hat}.entity`, `entity "${h.entity}" not found`);
+      const chain = lineage(entities, h.entity);
+      checkUse(hat, h.use, (scope) => scope === "project" || chain.includes(entities[scope]));
       checkData(hat, h);
     }
     const markerIds = new Set<string>();
@@ -131,23 +134,37 @@ function referenceIssues(p: ContractProject): Issue[] {
       if (m.link && !scenes.has(m.link)) error(`${mat}.link`, `scene "${m.link}" not found`);
       if (m.callout && !m.link) error(`${mat}.callout`, "needs a link");
     }
-    for (const [x, kind] of [...(s.hotspots ?? []).map((h) => [h, "hotspots"] as const), ...(s.markers ?? []).map((m) => [m, "markers"] as const)]) {
-      const xat = `${at}.${kind}[${x.id}].info`;
-      for (const a of x.info?.amenities ?? []) if (!p.amenities?.[a]) error(`${xat}.amenities`, `"${a}" is not in amenities`);
-      const labels = new Set(x.info?.media?.map((m) => m.label));
-      for (const m of x.info?.media ?? [])
-        for (const l of m.links ?? []) if (!labels.has(l.to)) error(`${xat}.media`, `tour link "${l.to}" (from "${m.label}") is not a media label`);
+    const owners: [Owner, string, ContractInfo | undefined][] = [
+      ...(s.hotspots ?? []).map((h): [Owner, string, ContractInfo | undefined] => [h, `${at}.hotspots[${h.id}]`, h.info]),
+      ...(s.markers ?? []).map((m): [Owner, string, ContractInfo | undefined] => [{}, `${at}.markers[${m.id}]`, m.info]),
+    ];
+    if (s.details) owners.push([{}, at, { details: s.details }]);
+    for (const [owner, xat, info] of owners) {
+      for (const a of info?.amenities ?? []) if (!p.amenities?.[a]) error(`${xat}.info.amenities`, `"${a}" is not in amenities`);
+      checkMedia(`${xat}.info.media`, owner, info?.media);
+      checkMedia(`${xat}${xat === at ? "" : ".info"}.details.tour`, owner, info?.details?.tour);
     }
   }
 
   // ── v1: entities, resources, assets ──
-  /** The entity and its ancestors, nearest first (stops at a cycle). */
-  const lineage = (id: string) => {
-    const seen: string[] = [];
-    for (let at: string | undefined = id; at && entities[at] && !seen.includes(at); at = entities[at].parent) seen.push(at);
-    return seen;
-  };
-  const checkUse = (path: string, use: ContractEntity["use"], allowed: (scope: string) => boolean) => {
+  // (function declarations: the scene loop above calls checkMedia / checkUse)
+
+  /** Slots resolve to exactly one resource; tour links name a label of the
+   *  list as the viewer gets it (slots expanded). */
+  function checkMedia(path: string, owner: Owner, list: ContractMediaEntry[] | undefined) {
+    if (!list) return;
+    for (const m of list) {
+      if (!isSlot(m)) continue;
+      const pick = pickResource(p, owner, m.use);
+      if (pick.conflict) error(path, `slot "${m.use}": equally specific rules give ${pick.conflict.map((r) => `"${r}"`).join(" and ")}; add a rule that decides`);
+      else if (!pick.resource) error(path, `slot "${m.use}": no resource assigned here, on its entity, its parents or the project`);
+    }
+    const media = expandMedia(p, owner, list);
+    const labels = new Set(media.map((m) => m.label));
+    for (const m of media)
+      for (const l of m.links ?? []) if (!labels.has(l.to)) error(path, `tour link "${l.to}" (from "${m.label}") is not a media label`);
+  }
+  function checkUse(path: string, use: ContractResourceUse | undefined, allowed: (scope: string) => boolean) {
     for (const [slot, pick] of Object.entries(use ?? {})) {
       for (const rule of typeof pick === "string" ? [{ resource: pick, when: undefined }] : pick) {
         const r = resources[rule.resource];
@@ -163,15 +180,15 @@ function referenceIssues(p: ContractProject): Issue[] {
         }
       }
     }
-  };
+  }
   for (const [id, e] of Object.entries(entities)) {
     const at = `entities.${id}`;
     if (e.parent && !entities[e.parent]) error(`${at}.parent`, `entity "${e.parent}" not found`);
-    const chain = lineage(id);
-    const last = entities[chain[chain.length - 1]];
+    const chain = lineage(entities, id);
+    const last = chain[chain.length - 1];
     if (last.parent && entities[last.parent]) error(`${at}.parent`, "its parents loop back on themselves");
     checkData(at, e);
-    checkUse(at, e.use, (scope) => scope === "project" || chain.includes(scope));
+    checkUse(at, e.use, (scope) => scope === "project" || chain.includes(entities[scope]));
   }
   checkUse("(project)", p.use, (scope) => scope === "project");
   for (const [id, r] of Object.entries(resources))

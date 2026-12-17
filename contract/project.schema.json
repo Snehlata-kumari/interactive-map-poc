@@ -533,62 +533,79 @@
               "tour": {
                 "type": "array",
                 "items": {
-                  "type": "object",
-                  "properties": {
-                    "type": {
-                      "type": "string",
-                      "enum": [
-                        "image",
-                        "video",
-                        "tour",
-                        "pdf",
-                        "model"
-                      ]
-                    },
-                    "src": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "label": {
-                      "type": "string"
-                    },
-                    "poster": {
-                      "type": "string"
-                    },
-                    "start": {
-                      "type": "boolean"
-                    },
-                    "yaw": {
-                      "type": "number"
-                    },
-                    "links": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "to": {
-                            "type": "string"
-                          },
-                          "yaw": {
-                            "type": "number"
-                          },
-                          "pitch": {
-                            "type": "number"
-                          }
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image",
+                            "video",
+                            "tour",
+                            "pdf",
+                            "model"
+                          ]
                         },
-                        "required": [
-                          "to",
-                          "yaw"
-                        ],
-                        "additionalProperties": false
-                      }
+                        "src": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "poster": {
+                          "type": "string"
+                        },
+                        "start": {
+                          "type": "boolean"
+                        },
+                        "yaw": {
+                          "type": "number"
+                        },
+                        "links": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "to": {
+                                "type": "string"
+                              },
+                              "yaw": {
+                                "type": "number"
+                              },
+                              "pitch": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "to",
+                              "yaw"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "src"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "use": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                        }
+                      },
+                      "required": [
+                        "use"
+                      ],
+                      "additionalProperties": false
                     }
-                  },
-                  "required": [
-                    "type",
-                    "src"
-                  ],
-                  "additionalProperties": false
+                  ]
                 }
               },
               "onFloor": {
@@ -1191,62 +1208,79 @@
                         "tour": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "properties": {
-                              "type": {
-                                "type": "string",
-                                "enum": [
-                                  "image",
-                                  "video",
-                                  "tour",
-                                  "pdf",
-                                  "model"
-                                ]
-                              },
-                              "src": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "label": {
-                                "type": "string"
-                              },
-                              "poster": {
-                                "type": "string"
-                              },
-                              "start": {
-                                "type": "boolean"
-                              },
-                              "yaw": {
-                                "type": "number"
-                              },
-                              "links": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "properties": {
-                                    "to": {
-                                      "type": "string"
-                                    },
-                                    "yaw": {
-                                      "type": "number"
-                                    },
-                                    "pitch": {
-                                      "type": "number"
-                                    }
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "image",
+                                      "video",
+                                      "tour",
+                                      "pdf",
+                                      "model"
+                                    ]
                                   },
-                                  "required": [
-                                    "to",
-                                    "yaw"
-                                  ],
-                                  "additionalProperties": false
-                                }
+                                  "src": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "poster": {
+                                    "type": "string"
+                                  },
+                                  "start": {
+                                    "type": "boolean"
+                                  },
+                                  "yaw": {
+                                    "type": "number"
+                                  },
+                                  "links": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "to": {
+                                          "type": "string"
+                                        },
+                                        "yaw": {
+                                          "type": "number"
+                                        },
+                                        "pitch": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "to",
+                                        "yaw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "src"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "use": {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                                  }
+                                },
+                                "required": [
+                                  "use"
+                                ],
+                                "additionalProperties": false
                               }
-                            },
-                            "required": [
-                              "type",
-                              "src"
-                            ],
-                            "additionalProperties": false
+                            ]
                           }
                         },
                         "onFloor": {
@@ -1362,62 +1396,79 @@
                     "media": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "properties": {
-                          "type": {
-                            "type": "string",
-                            "enum": [
-                              "image",
-                              "video",
-                              "tour",
-                              "pdf",
-                              "model"
-                            ]
-                          },
-                          "src": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "label": {
-                            "type": "string"
-                          },
-                          "poster": {
-                            "type": "string"
-                          },
-                          "start": {
-                            "type": "boolean"
-                          },
-                          "yaw": {
-                            "type": "number"
-                          },
-                          "links": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "to": {
-                                  "type": "string"
-                                },
-                                "yaw": {
-                                  "type": "number"
-                                },
-                                "pitch": {
-                                  "type": "number"
-                                }
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "image",
+                                  "video",
+                                  "tour",
+                                  "pdf",
+                                  "model"
+                                ]
                               },
-                              "required": [
-                                "to",
-                                "yaw"
-                              ],
-                              "additionalProperties": false
-                            }
+                              "src": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "poster": {
+                                "type": "string"
+                              },
+                              "start": {
+                                "type": "boolean"
+                              },
+                              "yaw": {
+                                "type": "number"
+                              },
+                              "links": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "to": {
+                                      "type": "string"
+                                    },
+                                    "yaw": {
+                                      "type": "number"
+                                    },
+                                    "pitch": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "to",
+                                    "yaw"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "src"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "use": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                              }
+                            },
+                            "required": [
+                              "use"
+                            ],
+                            "additionalProperties": false
                           }
-                        },
-                        "required": [
-                          "type",
-                          "src"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     },
                     "gallery": {
@@ -1438,6 +1489,50 @@
                 "entity": {
                   "type": "string",
                   "minLength": 1
+                },
+                "use": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  },
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "when": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "type": [
+                                  "string",
+                                  "number"
+                                ]
+                              }
+                            },
+                            "resource": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "resource"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    ]
+                  }
                 }
               },
               "required": [
@@ -1591,62 +1686,79 @@
                         "tour": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "properties": {
-                              "type": {
-                                "type": "string",
-                                "enum": [
-                                  "image",
-                                  "video",
-                                  "tour",
-                                  "pdf",
-                                  "model"
-                                ]
-                              },
-                              "src": {
-                                "type": "string",
-                                "minLength": 1
-                              },
-                              "label": {
-                                "type": "string"
-                              },
-                              "poster": {
-                                "type": "string"
-                              },
-                              "start": {
-                                "type": "boolean"
-                              },
-                              "yaw": {
-                                "type": "number"
-                              },
-                              "links": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "properties": {
-                                    "to": {
-                                      "type": "string"
-                                    },
-                                    "yaw": {
-                                      "type": "number"
-                                    },
-                                    "pitch": {
-                                      "type": "number"
-                                    }
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "image",
+                                      "video",
+                                      "tour",
+                                      "pdf",
+                                      "model"
+                                    ]
                                   },
-                                  "required": [
-                                    "to",
-                                    "yaw"
-                                  ],
-                                  "additionalProperties": false
-                                }
+                                  "src": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "poster": {
+                                    "type": "string"
+                                  },
+                                  "start": {
+                                    "type": "boolean"
+                                  },
+                                  "yaw": {
+                                    "type": "number"
+                                  },
+                                  "links": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "to": {
+                                          "type": "string"
+                                        },
+                                        "yaw": {
+                                          "type": "number"
+                                        },
+                                        "pitch": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "to",
+                                        "yaw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "src"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "use": {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                                  }
+                                },
+                                "required": [
+                                  "use"
+                                ],
+                                "additionalProperties": false
                               }
-                            },
-                            "required": [
-                              "type",
-                              "src"
-                            ],
-                            "additionalProperties": false
+                            ]
                           }
                         },
                         "onFloor": {
@@ -1762,62 +1874,79 @@
                     "media": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "properties": {
-                          "type": {
-                            "type": "string",
-                            "enum": [
-                              "image",
-                              "video",
-                              "tour",
-                              "pdf",
-                              "model"
-                            ]
-                          },
-                          "src": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "label": {
-                            "type": "string"
-                          },
-                          "poster": {
-                            "type": "string"
-                          },
-                          "start": {
-                            "type": "boolean"
-                          },
-                          "yaw": {
-                            "type": "number"
-                          },
-                          "links": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "to": {
-                                  "type": "string"
-                                },
-                                "yaw": {
-                                  "type": "number"
-                                },
-                                "pitch": {
-                                  "type": "number"
-                                }
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "image",
+                                  "video",
+                                  "tour",
+                                  "pdf",
+                                  "model"
+                                ]
                               },
-                              "required": [
-                                "to",
-                                "yaw"
-                              ],
-                              "additionalProperties": false
-                            }
+                              "src": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "poster": {
+                                "type": "string"
+                              },
+                              "start": {
+                                "type": "boolean"
+                              },
+                              "yaw": {
+                                "type": "number"
+                              },
+                              "links": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "to": {
+                                      "type": "string"
+                                    },
+                                    "yaw": {
+                                      "type": "number"
+                                    },
+                                    "pitch": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "to",
+                                    "yaw"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "src"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "use": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                              }
+                            },
+                            "required": [
+                              "use"
+                            ],
+                            "additionalProperties": false
                           }
-                        },
-                        "required": [
-                          "type",
-                          "src"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     },
                     "gallery": {
