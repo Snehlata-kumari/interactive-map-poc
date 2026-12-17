@@ -34,7 +34,7 @@ Only the `app/(map)/` route group (layout: `ProjectProvider` + `PlacementSwitch`
 
 ## Rules
 
-- **Data, not code:** a project is `data/project.json` (types: `lib/schema.ts`). Never add routes/components per project. A new field goes into `lib/schema.ts`, `checkProject` (`lib/project.ts`) if it can be mistyped, and README.
+- **Data, not code:** a project is `data/project.json` (types: `lib/schema.ts`). Never add routes/components per project. A new field goes into `lib/schema.ts` **and** `contract/schema.ts` (type-check fails in `lib/contract-compat.ts` until they agree), `checkProject` (`lib/project.ts`) and `contract/validate.ts` if it can be mistyped, and README; then `npm run contract:schema && npm run contract:check`. `contract/` is the versioned format shared with the editor repo: no app imports in it (see `contract/README.md`).
 - **Points are image percentages (0–100)**, never px. `HotspotLayer` draws in an `<svg viewBox="0 0 100 100" preserveAspectRatio="none">` inside the stage's image box; unscaled UI (pins, tooltips) positions itself with `useStage().toScreen`.
 - **Geometry only from project.json.** The content API (`ContentPatch`) changes text/images/icons/data; `applyPatch` ignores keys without a shape.
 - **External calls only in the BFF** (`lib/server/`, `import "server-only"`): `fetchJson` (timeout, token, mock fallback) + `cached` (TTL, last-good). Adapt an upstream's shape in `normalizeContent` / `normalizeUnits` only. The browser calls only `/api/project` and `/api/units`.

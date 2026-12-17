@@ -47,7 +47,9 @@ Right now the main `data/project.json` is empty and `/` opens the four POCs
 
 ## `data/project.json`
 
-Types with comments: `lib/schema.ts`. The shape:
+Types with comments: `lib/schema.ts`. The format is versioned as the project
+contract (`contract/`, see its README): `npm run contract:check` validates every
+project file. The shape:
 
 ```jsonc
 {
@@ -384,7 +386,7 @@ whose setup can't run server-side routes.
 | Next.js + TypeScript + Tailwind, reusable components | `app/`, `components/` |
 | Design system | tokens `app/globals.css`, primitives `components/ui/`, icons `components/ui/icons.tsx` |
 | BFF (aggregation, normalisation, caching, errors) | `app/api/*`, `lib/server/` |
-| Data schema | `lib/schema.ts`, `data/project.json` |
+| Data schema | `lib/schema.ts`, `data/project.json`, contract and validator `contract/` |
 | Map viewer (zoom, pan, navigation) | `components/map/map-stage.tsx`, `components/scene/` |
 | SVG hotspots, highlight, tooltip, card | `hotspot-layer.tsx`, `marker-layer.tsx`, `info-card.tsx` |
 | Dynamic filters | `filter-panel.tsx`, `lib/filters.ts` |
