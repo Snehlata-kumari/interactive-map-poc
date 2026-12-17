@@ -1,16 +1,13 @@
 /** Loads one POC's project.json (server side, per POC route). */
+import { getPoc } from "./pocs";
 import { toProject } from "./project";
 import type { Project } from "./schema";
 
-const LOADERS: Record<string, () => Promise<{ default: unknown }>> = {
-  "coral-bay": () => import("@/data/pocs/coral-bay/project.json"),
-  "lumen-ridge": () => import("@/data/pocs/lumen-ridge/project.json"),
-  "maserati-island": () => import("@/data/pocs/maserati-island/project.json"),
-  uae: () => import("@/data/pocs/uae/project.json"),
-  "verdes-by-haven": () => import("@/data/pocs/verdes-by-haven/project.json"),
-};
-
 export async function loadPocProject(slug: string): Promise<Project | null> {
-  const load = LOADERS[slug];
-  return load ? toProject((await load()).default) : null;
+  const poc = getPoc(slug);
+  if (!poc || poc.pages) return null;
+  // One import for every registered POC: the bundler includes each
+  // data/pocs/*/project.json, so a new POC needs no code here.
+  const json: { default: unknown } = await import(`../data/pocs/${poc.slug}/project.json`);
+  return toProject(json.default);
 }

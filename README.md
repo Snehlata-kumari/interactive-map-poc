@@ -348,7 +348,11 @@ types, sizes, prices, payment plans) on fictional inventory and placeholder imag
 - Assets go in folders by kind: `location/`, `masterplan/`, `buildings/`,
   `floors/`, `plans/`, `units/`, `amenities/`, `gallery/`, `tours/`,
   `videos/`, `brochures/`. A real file saved at a placeholder's path replaces it.
-- A POC is added in `lib/pocs.ts`, `lib/poc-projects.ts` and `scripts/pocs/slugs.mjs`.
+- A POC is added by its folder `data/pocs/<slug>/` and an entry in
+  `data/pocs/pocs.json` (card text, `template`); no code. Add it to
+  `scripts/pocs/slugs.mjs` too if it has a seed spec. Each data-driven POC
+  names a template (`templates/<id>/template.json`, see `templates/README.md`),
+  and `npm run contract:check` checks it against that template.
 - `npm run import-editor` still writes only `data/project.json`; importing
   editor geometry into a POC is the next step for the editor and importer.
 

@@ -1,8 +1,10 @@
-/** Writes contract/project.schema.json from contract/schema.ts. */
+/** Writes contract/*.schema.json from contract/schema.ts and contract/template.ts. */
 import fs from "node:fs";
 import path from "node:path";
-import { projectJsonSchemaText } from "../contract/json-schema.ts";
+import { jsonSchemaFiles } from "../contract/json-schema.ts";
 
-const file = path.resolve(import.meta.dirname, "../contract/project.schema.json");
-fs.writeFileSync(file, projectJsonSchemaText());
-console.log(`✔ ${path.relative(process.cwd(), file)}`);
+for (const [name, text] of Object.entries(jsonSchemaFiles())) {
+  const file = path.resolve(import.meta.dirname, "../contract", name);
+  fs.writeFileSync(file, text);
+  console.log(`✔ ${path.relative(process.cwd(), file)}`);
+}
