@@ -16,6 +16,8 @@
     "contract:schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-schema.mts",
     "contract:normalize": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-normalize.mts",
     "import-editor": "node scripts/import-editor.mjs",
+    "project:pull": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/project-pull.mjs",
+    "client:package": "node scripts/client-package.mjs",
     "poc:seed": "node scripts/pocs/seed.mjs",
     "poc:assets": "node scripts/pocs/assets.mjs"
   },

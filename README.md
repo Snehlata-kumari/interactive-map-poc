@@ -357,6 +357,35 @@ types, sizes, prices, payment plans) on fictional inventory and placeholder imag
 - `npm run import-editor` still writes only `data/project.json`; importing
   editor geometry into a POC is the next step for the editor and importer.
 
+## The client's project, and shipping it
+
+The site renders one project at `/`: `data/project.json`. It is configured in
+the editor (`interactive-map-editor`) and pulled from there:
+
+```bash
+npm run project:pull -- <name>                    # from the editor at http://localhost:3001 (or EDITOR_URL)
+npm run project:pull -- <name> --from <editor URL> --dry-run
+```
+
+It reads the editor's `GET /api/projects/<name>?format=contract`, checks it
+against the contract (nothing is written if it fails), writes
+`data/project.json` and downloads the files it uses into `public/` at the
+same paths (unchanged files are left alone; files the editor doesn't have are
+listed). The showcase POCs (`/poc`) stay in this repo for reference.
+
+For a client, ship only their project:
+
+```bash
+npm run client:package -- --out ../client-site
+cd ../client-site && npm ci && npm run build
+```
+
+writes a copy of this repo without the showcase POCs, their data, media,
+build scripts and docs, the editor preview and the npm scripts that run them
+(`client-package.json` lists what is left out), and with only the files
+`data/project.json` uses from `public/`. It refuses an empty or invalid
+project, a non-empty `--out`, and a kept file that imports a left-out one.
+
 ## Preview a project from the editor (`/preview/<id>`, dev)
 
 With the editor (`interactive-map-editor`) running too, `/preview/<id>` shows
