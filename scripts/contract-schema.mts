@@ -1,4 +1,4 @@
-/** Writes contract/*.schema.json from contract/schema.ts and contract/template.ts. */
+/** Writes contract/*.schema.json from contract/schema.ts. */
 import fs from "node:fs";
 import path from "node:path";
 import { jsonSchemaFiles } from "../contract/json-schema.ts";

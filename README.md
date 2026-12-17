@@ -349,10 +349,11 @@ types, sizes, prices, payment plans) on fictional inventory and placeholder imag
   `floors/`, `plans/`, `units/`, `amenities/`, `gallery/`, `tours/`,
   `videos/`, `brochures/`. A real file saved at a placeholder's path replaces it.
 - A POC is added by its folder `data/pocs/<slug>/` and an entry in
-  `data/pocs/pocs.json` (card text, `template`); no code. Add it to
-  `scripts/pocs/slugs.mjs` too if it has a seed spec. Each data-driven POC
-  names a template (`templates/<id>/template.json`, see `templates/README.md`),
-  and `npm run contract:check` checks it against that template.
+  `data/pocs/pocs.json` (card text); no code. Add it to
+  `scripts/pocs/slugs.mjs` too if it has a seed spec. Templates (what kind of
+  project a file is, the data and files it needs) belong to the editor repo
+  (`templates/`, `npm run templates:check` there); this site only reads the
+  project contract.
 - `npm run import-editor` still writes only `data/project.json`; importing
   editor geometry into a POC is the next step for the editor and importer.
 

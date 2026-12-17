@@ -1,7 +1,6 @@
 [
  {
   "slug": "uae",
-  "template": "masterplan-villas",
   "name": "UAE",
   "developer": "Bloom Holding",
   "location": "Al Ain, Abu Dhabi",
@@ -19,7 +18,6 @@
  },
  {
   "slug": "coral-bay",
-  "template": "floors-first",
   "name": "Coral Bay Residences",
   "developer": "Fictional demo",
   "location": "Jumeirah, Dubai",
@@ -37,7 +35,6 @@
  },
  {
   "slug": "lumen-ridge",
-  "template": "facade-video",
   "name": "Lumen Ridge",
   "developer": "Fictional demo",
   "location": "Abu Dhabi",
@@ -55,7 +52,6 @@
  },
  {
   "slug": "maserati-island",
-  "template": "orbit-tower",
   "name": "Maserati Island",
   "developer": "SAMANA Collecta",
   "location": "The World Islands, Dubai",
