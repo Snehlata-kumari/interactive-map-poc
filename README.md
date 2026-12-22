@@ -499,7 +499,8 @@ This site runs one with made-up units:
 To run the POCs live on it, set `REFERENCE_API_URL` to this server's own address
 (`.env.example`). Change a status in `data/reference-api/<slug>.json` and it shows on
 the map within two minutes. `npm run reference:build` makes that data from the POCs,
-keeping edited statuses and prices. UAE's cutsheet PDF keeps its sample price.
+keeping edited statuses and prices. UAE's cluster MT05 (56 villas outlined on
+`public/projects/uae/city-4.webp`) is made by `node scripts/pocs/uae/cluster-mt05.mjs`. UAE's cutsheet PDF keeps its sample price.
 
 ## What's in Phase 1
 

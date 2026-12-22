@@ -20,12 +20,12 @@ const POCS: Record<string, { currency: string; areaUnit: "sqm" | "sqft"; source?
   "maserati-island": { currency: "AED", areaUnit: "sqft" },
   uae: {
     currency: "AED", areaUnit: "sqm",
-    // Villas only, by their plot numbers; the page colours by its own option names.
+    // Villas and apartments in one project: each has fields the other hasn't.
     source: (p) => ({
-      ...standardSource(p), link: "unitRef",
+      ...standardSource(p),
       fields: {
-        status: { from: "status", map: { unreleased: "unassigned" } }, typology: { from: "type" }, facade: { from: "attributes.facade" },
-        area: { from: "areas.plot" }, gfa: { from: "areas.gfa" }, price: { from: "price", showWhen: { status: ["available"] } },
+        status: { from: "status", map: { unreleased: "unassigned" } }, typology: { from: "attributes.typology" }, facade: { from: "attributes.facade" }, apartment: { from: "attributes.apartment" },
+        area: { from: "areas.plot" }, gfa: { from: "areas.gfa" }, sellable: { from: "areas.interior" }, floor: { from: "location.floor" }, price: { from: "price", showWhen: { status: ["available"] } },
       },
     }),
   },
@@ -50,7 +50,7 @@ for (const [slug, poc] of Object.entries(POCS)) {
       const home = s.floor === undefined ? s : (scenes.get(s.parent ?? "") ?? s);
       const row = (label: string) => h.info?.rows?.find((r) => r.label === label)?.value;
       const count = (label: string) => (/^\d+$/.test(row(label) ?? "") ? Number(row(label)) : undefined);
-      const type = c.type ?? c.typology ?? "unit";
+      const type = c.type ?? c.typology ?? c.apartment ?? "unit";
       const floor = v.floor ?? s.floor ?? (/-f(\d+)$/.exec(h.link ?? "")?.[1] && Number(/-f(\d+)$/.exec(h.link!)![1]));
       const status = c.status === "unassigned" ? "unreleased" : c.status;
       if (!(UNIT_STATUSES as readonly string[]).includes(status)) throw new Error(`${slug}/${id}: status "${status}" isn't in the standard`);
@@ -68,8 +68,8 @@ for (const [slug, poc] of Object.entries(POCS)) {
         bedrooms: v.bedrooms ?? count("Bedrooms") ?? (/^studio$/i.test(row("Bedrooms") ?? "") || type === "studio" ? 0 : (Number(/(\d)br/.exec(type)?.[1]) || null)),
         ...(count("Bathrooms") !== undefined && { bathrooms: count("Bathrooms") }),
         ...(count("Parking") !== undefined && { parking: count("Parking") }),
-        areas: { ...(c.typology ? { plot: v.area ?? null, gfa: v.gfa ?? null } : { total: v.area ?? null }), ...(v.interior !== undefined && { interior: v.interior }), ...(v.balcony !== undefined && { balcony: v.balcony }) },
-        attributes: { ...(row("View") && { view: row("View") }), ...(facade && { facade: facade.toLowerCase().replace(" ", "-") }) },
+        areas: { ...(c.typology ? { plot: v.area ?? null, gfa: v.gfa ?? null, interior: null } : c.apartment ? { plot: null, gfa: null, interior: v.sellable ?? null } : { total: v.area ?? null }), ...(v.interior !== undefined && { interior: v.interior }), ...(v.balcony !== undefined && { balcony: v.balcony }) },
+        attributes: { ...(row("View") && { view: row("View") }), ...((c.typology || c.apartment) && { typology: c.typology ?? null, apartment: c.apartment ?? null, facade: facade ? facade.toLowerCase().replace(" ", "-") : null }) },
         updatedAt: kept?.updatedAt ?? STAMP,
       });
     }
