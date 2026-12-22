@@ -198,7 +198,10 @@ for (const b of BUILDINGS) {
   const plan = await scanPlan(b.plan);
 
   // Units: one per traced apartment; type from its bedrooms, top two floors' 3+-bed units are penthouses.
-  const unitsOf = (floor) => Object.entries(plan.units).map(([n, u]) => {
+  // Made once per floor: every view of the tower shows the same unit, status included.
+  const made = new Map();
+  const unitsOf = (floor) => made.get(floor) ?? made.set(floor, makeUnits(floor)).get(floor);
+  const makeUnits = (floor) => Object.entries(plan.units).map(([n, u]) => {
     const type = u.type === "3br" && floor > b.floors - 2 ? "penthouse" : u.type;
     const id = `${letter}-${floor}${pad(Number(n))}`;
     const area = r2(u.area + u.balcony);
