@@ -1,6 +1,7 @@
 import "server-only";
 import { at, readUnits, reportProblems, type LiveUnit, type UnitsReport } from "../../contract/units.ts";
 import type { ContractProject, ContractUnitsSource } from "../../contract/schema.ts";
+import { REFERENCE_TOKEN } from "./reference-api.ts";
 import { cached } from "./upstream.ts";
 
 /**
@@ -11,6 +12,10 @@ import { cached } from "./upstream.ts";
  * The address and token come from the server's environment, per project:
  * UNITS_API_URL_<KEY> (wins over the file's `url`) and UNITS_API_TOKEN_<KEY>,
  * e.g. KEY = CORAL_BAY for coral-bay; the main project's have no suffix.
+ *
+ * REFERENCE_API_URL (this site's own address) connects every POC that has no
+ * other address to the reference API (app/api/reference), over HTTP like any
+ * client's.
  */
 const TIMEOUT_MS = 15_000;
 const CACHE_MS = 30_000;
@@ -20,11 +25,17 @@ const MAX_PAGES = 200;
 export const envKey = (slug: string) => slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
 const env = (name: string, slug: string) => process.env[slug ? `${name}_${envKey(slug)}` : name]?.trim() || undefined;
 
+/** The reference API's address for a POC, when it is switched on. */
+function referenceUrl(slug: string) {
+  const base = env("REFERENCE_API_URL", "");
+  return base && slug ? `${base.replace(/\/$/, "")}/api/reference/v1/projects/${slug}/units` : undefined;
+}
+
 /** The settings with the environment's URL in place, or undefined when the
  *  project has no API (or nobody has said yet where it is). */
 export function unitsSource(p: ContractProject, slug: string): (ContractUnitsSource & { url: string }) | undefined {
   const source = p.dataSource?.units;
-  const url = env("UNITS_API_URL", slug) ?? source?.url;
+  const url = env("UNITS_API_URL", slug) ?? source?.url ?? referenceUrl(slug);
   return source && url ? { ...source, url } : undefined;
 }
 
@@ -33,16 +44,18 @@ export function unitsSource(p: ContractProject, slug: string): (ContractUnitsSou
 export interface LiveUnits {
   url: string;
   fields: string[];
+  /** Outlines are linked by their own id too (`link: "id"`). */
+  byId?: boolean;
 }
 export function liveUnits(p: ContractProject, slug: string, url: string): LiveUnits | undefined {
   const source = unitsSource(p, slug);
-  return source && { url, fields: Object.keys(source.fields) };
+  return source && { url, fields: Object.keys(source.fields), ...(source.link === "id" && { byId: true }) };
 }
 
-function headersOf(source: ContractUnitsSource, slug: string): Record<string, string> {
+function headersOf(source: ContractUnitsSource & { url: string }, slug: string): Record<string, string> {
   const { auth = "none", header = "X-API-Key" } = source;
   if (auth === "none") return {};
-  const token = env("UNITS_API_TOKEN", slug);
+  const token = env("UNITS_API_TOKEN", slug) ?? (source.url === referenceUrl(slug) ? REFERENCE_TOKEN : undefined);
   if (!token) throw new Error(`units API: auth "${auth}" needs ${slug ? `UNITS_API_TOKEN_${envKey(slug)}` : "UNITS_API_TOKEN"} in the environment`);
   return auth === "bearer" ? { Authorization: `Bearer ${token}` } : { [header]: token };
 }

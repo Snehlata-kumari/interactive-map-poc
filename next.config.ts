@@ -26,6 +26,8 @@ if (process.env.NODE_ENV === "development") {
 const IMAGE_HOSTS = (process.env.IMAGE_HOSTS ?? "images.ctfassets.net").split(",").map((h) => h.trim()).filter(Boolean);
 
 const nextConfig: NextConfig = {
+  // Read at run time, so the build must be told to ship it.
+  outputFileTracingIncludes: { "/api/reference/**": ["./data/reference-api/**"] },
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],

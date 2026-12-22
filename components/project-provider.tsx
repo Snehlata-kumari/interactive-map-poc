@@ -13,7 +13,7 @@ interface ProjectContextValue {
   units: Unit[];
   /** Live fields to hold back until the first answer, so a saved price or
    *  status never flashes up before the real one. */
-  pending?: string[];
+  pending?: LiveUnits;
   /** URL prefix of this project's scenes ("" or "/poc/<slug>"). */
   base: string;
   /** Extra controls from the layout, shown top-right on every scene. */
@@ -89,5 +89,5 @@ export function ProjectProvider({ children, project: given, live, base = "", act
   }, [brand]);
 
   if (!project) return <Spinner />;
-  return <ProjectContext.Provider value={{ project, units: units ?? NO_UNITS, pending: units ? undefined : live?.fields, base, actions }}>{children}</ProjectContext.Provider>;
+  return <ProjectContext.Provider value={{ project, units: units ?? NO_UNITS, pending: units ? undefined : live, base, actions }}>{children}</ProjectContext.Provider>;
 }

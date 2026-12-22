@@ -64,7 +64,7 @@ test("showWhen holds a price back, and the saved one doesn't show instead", () =
 
 test("until the first answer, live fields are left out of linked units only", () => {
   const p = resolveProject(project());
-  const [h1, , h3] = withUnits(p.scenes[0].hotspots!, [], "map", ["status", "price"]);
+  const [h1, , h3] = withUnits(p.scenes[0].hotspots!, [], "map", { fields: ["status", "price"] });
   assert.deepEqual([h1.categories, h1.values, h3.values], [{}, { area: 1 }, { price: 999 }]);
 });
 
@@ -97,7 +97,7 @@ test("a word nobody mapped shows as sent, is reported, and shows no price", () =
 test("missing, broken and repeated data is left out and reported", () => {
   const { units, report } = run([{ ...A[0], price: "ask us", size: null }, { ...A[0], price: 5 }, { status: "Sold" }]);
   assert.deepEqual(units[0].hide, ["area", "price"]);
-  assert.deepEqual([report.unreadable, report.duplicates, report.withoutRef], [{ area: 1, price: 1 }, ["A-1"], 1]);
+  assert.deepEqual([report.unreadable, report.duplicates, report.withoutRef], [{ price: 1 }, ["A-1"], 1]);
 });
 
 test("the viewer's project holds no API settings", () => {

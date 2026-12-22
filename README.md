@@ -486,8 +486,20 @@ APIs that must do the filtering themselves. `/preview` shows saved data only.
 A unit's full page (`info.details`) takes its status and numbers from its outline, so
 imported or live data shows on both.
 
-UAE is set up this way (`auth` still to be confirmed with the client). Its cutsheet
-PDF keeps its sample price.
+`"link": "id"` also links every outline with live data by its own id, for projects
+where the shape ids are the API's (no `unitRef` needed).
+
+### The standard, and the reference API
+
+`contract/units-api.ts` is the API we ask new clients for (guide: the editor repo's
+`client-kit/UNITS-API.md`); `standardSource(project)` gives the `dataSource` for it.
+This site runs one with made-up units:
+`/api/reference/v1/projects/<slug>/units`, token `reference-demo-token`.
+
+To run the POCs live on it, set `REFERENCE_API_URL` to this server's own address
+(`.env.example`). Change a status in `data/reference-api/<slug>.json` and it shows on
+the map within two minutes. `npm run reference:build` makes that data from the POCs,
+keeping edited statuses and prices. UAE's cutsheet PDF keeps its sample price.
 
 ## What's in Phase 1
 

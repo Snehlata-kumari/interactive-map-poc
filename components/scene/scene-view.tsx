@@ -237,7 +237,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
       </FilterShell>
       {page && (
         <VillaDetailsPage
-          project={project} details={withUnitDetails(project, page, units, pending)} onClose={closePage}
+          project={project} details={withUnitDetails(project, page, units, pending?.fields)} onClose={closePage}
           onPlanScene={page.planScene ? () => { setPage(null); void follow({ link: page.planScene, at: [50, 50] }); } : undefined}
         />
       )}

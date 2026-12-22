@@ -135,14 +135,16 @@ function dropFields<T extends { categories?: Record<string, string>; values?: Re
 
 /** Live units over a scene's hotspots (by `unitRef`, else id). `pending`:
  *  fields to leave out of linked hotspots while no answer has come yet. */
-export function withUnits(hotspots: Hotspot[], units: Unit[], sceneId: string, pending?: string[]): Hotspot[] {
-  if (pending) return hotspots.map((h) => (h.unitRef ? dropFields(h, pending) : h));
+export function withUnits(hotspots: Hotspot[], units: Unit[], sceneId: string, pending?: { fields: string[]; byId?: boolean }): Hotspot[] {
+  if (pending) return hotspots.map((h) => (h.unitRef || pending.byId ? dropFields(h, pending.fields) : h));
   if (!units.length) return hotspots;
   const byId = new Map(units.filter((u) => !u.scene || u.scene === sceneId).map((u) => [u.id, u]));
   return hotspots.map((h) => {
     const u = byId.get(h.unitRef ?? h.id);
     if (!u) return h;
-    return dropFields({ ...h, categories: { ...h.categories, ...u.categories }, values: { ...h.values, ...u.values } }, u.hide ?? []);
+    // Marked as linked, so its full page hides what is held back too.
+    const linked = u.hide?.length ? { ...h, unitRef: u.id } : h;
+    return dropFields({ ...linked, categories: { ...h.categories, ...u.categories }, values: { ...h.values, ...u.values } }, u.hide ?? []);
   });
 }
 

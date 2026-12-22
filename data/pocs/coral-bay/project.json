@@ -351,6 +351,43 @@
    "label": "Floor"
   }
  },
+ "dataSource": {
+  "units": {
+   "auth": "bearer",
+   "list": "units",
+   "paging": {
+    "type": "page",
+    "param": "page",
+    "sizeParam": "pageSize",
+    "size": 200
+   },
+   "matchBy": "id",
+   "link": "id",
+   "fields": {
+    "type": {
+     "from": "type"
+    },
+    "status": {
+     "from": "status"
+    },
+    "area": {
+     "from": "areas.total"
+    },
+    "interior": {
+     "from": "areas.interior"
+    },
+    "balcony": {
+     "from": "areas.balcony"
+    },
+    "price": {
+     "from": "price"
+    },
+    "floor": {
+     "from": "location.floor"
+    }
+   }
+  }
+ },
  "scenes": [
   {
    "id": "uae",

@@ -3,6 +3,9 @@
  "exclude": [
   "app/poc",
   "app/api/poc",
+  "app/api/reference",
+  "data/reference-api",
+  "scripts/reference-api.mts",
   "app/preview",
   "app/preview-media",
   "lib/preview.ts",
