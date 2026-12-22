@@ -6,7 +6,8 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { resolveProject, reportProblems, readUnits, validateProject, type ContractProject, type ContractUnitsSource } from "../contract/index.ts";
 import { sharedPage, unitPage, withUnitDetails, withUnitOptions, withUnits } from "../lib/project.ts";
-import { envKey, fetchItems, loadUnits, unitsResponse, unitsSource } from "../lib/server/units-api.ts";
+import { fetchItems } from "../contract/units-fetch.ts";
+import { envKey, loadUnits, unitsResponse, unitsSource } from "../lib/server/units-api.ts";
 
 const square = [[0, 0], [10, 0], [10, 10]] as [number, number][];
 
@@ -171,8 +172,8 @@ test("client B: API key, nested fields, number refs, every kind of paging", asyn
 
 test("redirects, a wrong list path and failures", async (t) => {
   t.mock.method(console, "error", () => {});
-  await assert.rejects(fetchItems({ url: `${base}/moved`, list: "units", matchBy: "label", fields: {} }));
-  await assert.rejects(fetchItems({ url: `${base}/a`, list: "rows", matchBy: "label", fields: {} }, { Authorization: "Bearer secret-a" }), /no list at "rows"/);
+  await assert.rejects(fetchItems({ url: `${base}/moved`, list: "units" }));
+  await assert.rejects(fetchItems({ url: `${base}/a`, list: "rows" }, { Authorization: "Bearer secret-a" }), /no list at "rows"/);
   failing = true;
   assert.equal((await unitsResponse(project({ url: `${base}/a` }), "test-down")).status, 502);
   failing = false;
