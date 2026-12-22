@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { PocSwitcher } from "@/components/poc/poc-switcher";
 import { ProjectProvider } from "@/components/project-provider";
 import { PlacementSwitch } from "@/components/svg-placement/placement-switch";
-import { loadPocProject } from "@/lib/poc-projects";
+import { loadPocFile, loadPocProject } from "@/lib/poc-projects";
 import { POCS, getPoc } from "@/lib/pocs";
+import { liveUnits } from "@/lib/server/units-api";
 
 export const dynamicParams = false;
 // POCs with their own pages (app/poc/<slug>/) are not project.json viewers.
@@ -20,8 +21,10 @@ export default async function PocLayout({ children, params }: { children: React.
   const { poc } = await params;
   const project = getPoc(poc) && (await loadPocProject(poc));
   if (!project) notFound();
+  // Its own API, if the file describes one and the server knows its address.
+  const live = liveUnits((await loadPocFile(poc))!, poc, `/api/poc/${poc}/units`);
   return (
-    <ProjectProvider project={project} base={`/poc/${poc}`} actions={<PocSwitcher current={poc} />}>
+    <ProjectProvider project={project} live={live} base={`/poc/${poc}`} actions={<PocSwitcher current={poc} />}>
       {children}
       <PlacementSwitch />
     </ProjectProvider>

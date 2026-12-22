@@ -2,6 +2,7 @@
  "about": "What npm run client:package leaves out of a client's copy: the showcase POCs, their data, media, build scripts and docs, and the dev-only preview of the editor's projects. public/ is left out too; only the files data/project.json uses go back in.",
  "exclude": [
   "app/poc",
+  "app/api/poc",
   "app/preview",
   "app/preview-media",
   "lib/preview.ts",

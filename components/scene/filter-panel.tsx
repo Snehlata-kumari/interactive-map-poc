@@ -59,12 +59,13 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown, 
 
       {(config.categories ?? []).map((cat) => {
         const category = project.categories?.[cat];
-        if (!category) return null;
+        const options = present(project, hotspots, cat);
+        if (!category || !options.length) return null;
         const n = counts(hotspots.filter((h) => matches(h, without(value, "categories", cat))), cat);
         return (
           <fieldset key={cat}>
             <SectionTitle>{category.label}</SectionTitle>
-            {present(project, hotspots, cat).map((o) => (
+            {options.map((o) => (
               <Checkbox
                 key={o.value} name={`${cat}:${o.value}`} label={o.label} color={o.color} count={n[o.value] ?? 0}
                 checked={isTicked(value.categories[cat], o.value)} onChange={toggle}

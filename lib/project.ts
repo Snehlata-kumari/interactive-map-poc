@@ -2,7 +2,7 @@
 // resolve.ts directly, not "@/contract": that index pulls zod into the bundle.
 import { resolveProject } from "@/contract/resolve.ts";
 import type { ContractProject } from "@/contract/schema.ts";
-import type { ContentPatch, Hotspot, Point, Project, Scene, Unit, ValueField } from "./schema";
+import type { ContentPatch, Hotspot, Point, Project, Scene, Unit, ValueField, VillaDetails } from "./schema";
 
 /** Any parsed JSON as a Project: an empty or partial file (`{}`) becomes an
  *  empty project, so the UI shows "No map data yet" instead of crashing.
@@ -126,14 +126,62 @@ export function applyPatch(base: Project, patch: ContentPatch): Project {
   return p;
 }
 
-/** Live units over a scene's hotspots (by id). */
-export function withUnits(hotspots: Hotspot[], units: Unit[], sceneId: string): Hotspot[] {
+/** Data without the named categories / values. */
+function dropFields<T extends { categories?: Record<string, string>; values?: Record<string, number> }>(x: T, names: string[]): T {
+  if (!names.length) return x;
+  const keep = <V,>(o?: Record<string, V>) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !names.includes(k)));
+  return { ...x, categories: keep(x.categories), values: keep(x.values) };
+}
+
+/** Live units over a scene's hotspots (by `unitRef`, else id). `pending`:
+ *  fields to leave out of linked hotspots while no answer has come yet. */
+export function withUnits(hotspots: Hotspot[], units: Unit[], sceneId: string, pending?: string[]): Hotspot[] {
+  if (pending) return hotspots.map((h) => (h.unitRef ? dropFields(h, pending) : h));
   if (!units.length) return hotspots;
   const byId = new Map(units.filter((u) => !u.scene || u.scene === sceneId).map((u) => [u.id, u]));
   return hotspots.map((h) => {
-    const u = byId.get(h.id);
-    return u ? { ...h, categories: { ...h.categories, ...u.categories }, values: { ...h.values, ...u.values } } : h;
+    const u = byId.get(h.unitRef ?? h.id);
+    if (!u) return h;
+    return dropFields({ ...h, categories: { ...h.categories, ...u.categories }, values: { ...h.values, ...u.values } }, u.hide ?? []);
   });
+}
+
+/** The project with an option for every live category value it doesn't know
+ *  ("On hold"), shown as the API sent it, in the neutral colour. */
+export function withUnitOptions(p: Project, units: Unit[]): Project {
+  let categories = p.categories;
+  for (const u of units)
+    for (const [id, value] of Object.entries(u.categories ?? {})) {
+      const c = categories?.[id];
+      if (!c || c.options.some((o) => o.value === value)) continue;
+      const color = c.options.some((o) => o.color) ? NEUTRAL : undefined;
+      categories = { ...categories, [id]: { ...c, options: [...c.options, { value, label: value, color }] } };
+    }
+  return categories === p.categories ? p : { ...p, categories };
+}
+
+/** A unit's full page with its live data: the status badge, and each headline
+ *  number or specification labelled like a live field ("Price", "Status"). */
+export function withUnitDetails(p: Project, d: VillaDetails, units: Unit[], pending?: string[]): VillaDetails {
+  const unit = d.unitRef ? units.find((u) => u.id === d.unitRef) : undefined;
+  const hide = pending ?? unit?.hide ?? [];
+  if (!d.unitRef || (!unit && !pending)) return d;
+  const { categories = {}, values = {} } = pending ? {} : unit!;
+  const hidden = new Set(hide.flatMap((id) => p.values?.[id]?.label ?? p.categories?.[id]?.label ?? []));
+  const numbers = new Map(Object.entries(values).flatMap(([id, v]) => (p.values?.[id] ? [[p.values[id].label, { v, field: p.values[id] }] as const] : [])));
+  const texts = new Map([
+    ...[...numbers].map(([label, { v, field }]) => [label, formatValue(v, field)] as const),
+    ...Object.entries(categories).flatMap(([id, v]) => {
+      const c = p.categories?.[id];
+      return c ? [[c.label, c.options.find((o) => o.value === v)?.label ?? v] as const] : [];
+    }),
+  ]);
+  return {
+    ...d,
+    status: hide.includes("status") ? undefined : (categories.status ?? d.status),
+    stats: d.stats?.filter((s) => !hidden.has(s.label)).map((s) => ({ ...s, value: numbers.get(s.label)?.v ?? s.value })),
+    specs: d.specs?.filter((s) => !hidden.has(s.label)).map((s) => ({ ...s, value: texts.get(s.label) ?? s.value })),
+  };
 }
 
 const defined = <T extends object>(o: T | undefined) =>

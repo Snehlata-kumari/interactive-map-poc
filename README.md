@@ -429,13 +429,62 @@ good copy if they fail:
 - **Units** are a list: `{ "id": "p1-001", "scene": "phase-1", "status": "sold", "price": 3200000 }`.
   Text fields become categories and number fields become values. The browser
   refreshes them every 60 s.
-- **A different CMS or sales API** only needs its shape mapped in
-  `normalizeContent` / `normalizeUnits` (`lib/server/content.ts`).
+- **A different CMS** only needs its shape mapped in `normalizeContent`
+  (`lib/server/content.ts`). A different units API needs settings, not code (below).
 - Images from another host must be listed in `IMAGE_HOSTS`.
 - If the BFF is down, the site shows plain `project.json`.
 
 `local` mode needs no server code at all. It suits static hosting, or clients
 whose setup can't run server-side routes.
+
+## A client's own units API (`dataSource`)
+
+Every client's API is different, so the project file describes it. This works
+in both modes, for the main project and for each POC; without a `dataSource`, or
+without an address, the project shows its saved data as always.
+
+```json
+"dataSource": {
+  "units": {
+    "auth": "bearer",
+    "list": "units",
+    "matchBy": "unitLabel",
+    "fields": {
+      "status": { "from": "status", "map": { "Hold": "blocked" } },
+      "area":   { "from": "plotArea" },
+      "price":  { "from": "pricing.net", "showWhen": { "status": ["available"] } }
+    }
+  }
+}
+```
+
+1. **Link the shapes:** give each hotspot (and `details` page) the client's own
+   reference as `unitRef`, e.g. `"unitRef": "MT-P7-020"`. `matchBy` names the API
+   field it is compared with. Several shapes may share one unit.
+2. **Map the fields:** each key is one of the project's `categories` or `values`.
+   Text equal to an option's value or label (any case) needs no `map`. `showWhen`
+   holds a field back unless the unit is in that state.
+3. **Address and token** go in the server's environment: `UNITS_API_URL` and
+   `UNITS_API_TOKEN` for the main project, with the slug added for a POC
+   (`UNITS_API_URL_UAE`). `url` may also be in the file; a token never may.
+4. **Check it:** `npm run units:check -- uae` calls the API, `-- uae --sample
+   response.json` reads a saved response. Keep real responses out of the repo.
+
+| Setting | Values |
+|---|---|
+| `auth` | `none` (default), `bearer`, `api-key` (sent in `header`, default `X-API-Key`) |
+| `list` | Path to the list; left out when the response is the list |
+| `paging` | `{ "type": "page", "param": "page" }`, `{ "type": "offset", "param": "skip" }` (both take `sizeParam` + `size`), or `{ "type": "next", "path": "links.next" }` |
+
+The browser asks `/api/units` or `/api/poc/<slug>/units` every 60 s and only ever
+gets linked units and mapped fields. Until the first answer the live fields are
+left out, so no saved price flashes up. If the API fails, the last good units
+stay (the saved data if there are none). Text that matches no option shows as
+sent, in grey, and the server log says so. Not covered: OAuth, GraphQL, and
+APIs that must do the filtering themselves. `/preview` shows saved data only.
+
+UAE is set up this way (`auth` still to be confirmed with the client). Its cutsheet
+PDF keeps its sample price.
 
 ## What's in Phase 1
 

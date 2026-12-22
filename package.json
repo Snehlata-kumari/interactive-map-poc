@@ -12,6 +12,8 @@
     "lint": "eslint .",
     "pretype-check": "npm run ensure-project",
     "type-check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --conditions=react-server --import ./tests/register.mjs --test --test-reporter=spec \"tests/*.test.mts\"",
+    "units:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --conditions=react-server --env-file-if-exists=.env.local scripts/units-check.mts",
     "contract:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-check.mts",
     "contract:schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-schema.mts",
     "contract:normalize": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-normalize.mts",

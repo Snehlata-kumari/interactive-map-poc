@@ -237,7 +237,7 @@ export interface Scene {
 }
 
 export interface Hotspot {
-  /** Unique in its scene; API content and live units match on it. */
+  /** Unique in its scene; API content matches on it, and live units without a `unitRef`. */
   id: string;
   /** Image percentages. With a `slot`: the outline on the scene's image
    *  (frame 0), empty when that unit faces away there. */
@@ -256,6 +256,9 @@ export interface Hotspot {
   style?: "fill" | "outline" | "hidden" | "invisible";
   categories?: Record<string, string>;
   values?: Record<string, number>;
+  /** The client's own reference of this unit ("MT-P7-020"), which live units
+   *  match on (contract: `dataSource`). */
+  unitRef?: string;
   /** A details card opened on click (its button then follows link/href). */
   info?: Info;
 }
@@ -279,6 +282,8 @@ export interface Marker {
 export interface VillaDetails {
   /** "unit" for an apartment (labels say unit / floor plan, not plot / villa). */
   kind?: "villa" | "unit";
+  /** The client's own reference of this unit: live status, price… replace the saved ones. */
+  unitRef?: string;
   /** Plot / unit number, e.g. "MT07-V6-102". */
   title: string;
   /** Typology and façade, shown under the title ("Villa 6BR", "Type 3"). */
@@ -337,12 +342,14 @@ export interface ContentPatch {
   markers?: Record<string, Partial<Pick<Marker, "label" | "icon" | "info">>>;
 }
 
-/** Live unit data (status, price…), matched to a hotspot by id. */
+/** Live unit data (status, price…), matched to a hotspot by its `unitRef`, else its id. */
 export interface Unit {
   id: string;
   scene?: string;
   categories?: Record<string, string>;
   values?: Record<string, number>;
+  /** Categories / values to leave out, saved ones included (no price for a sold unit). */
+  hide?: string[];
 }
 
 /** A floor of the building between two plan angles (degrees round it); on a

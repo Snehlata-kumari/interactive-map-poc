@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnits, withPalette } from "@/lib/project";
+import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnitDetails, withUnits, withPalette } from "@/lib/project";
 import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
@@ -41,7 +41,7 @@ const PlacementPanel = dynamic(() => import("../svg-placement/svg-placement").th
 /** `chain` = root → … → this scene, as the URL walked it. */
 export function SceneView({ chain }: { chain: Scene[] }) {
   const scene = chain.at(-1)!;
-  const { project: loaded, units, base, actions } = useProject();
+  const { project: loaded, units, pending, base, actions } = useProject();
   // The scene's own category colours (scene.palette), if any.
   const project = useMemo(() => withPalette(loaded, scene.palette), [loaded, scene.palette]);
   const ui = useUi(project.ui);
@@ -68,7 +68,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const film = scene.films?.find((f) => f.id === filmId);
   const turner = useRef<Turner | null>(null);
 
-  const hotspots = useMemo(() => withUnits(scene.hotspots ?? [], units, scene.id), [scene, units]);
+  const hotspots = useMemo(() => withUnits(scene.hotspots ?? [], units, scene.id, pending), [scene, units, pending]);
   // As drawn: in an orbit scene, the units facing the camera, where that frame shows them.
   const placed = useMemo(() => (scene.orbit ? placeOnOrbit(scene.orbit, hotspots, turn) : hotspots), [scene.orbit, hotspots, turn]);
   const markers = scene.markers ?? [];
@@ -237,7 +237,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
       </FilterShell>
       {page && (
         <VillaDetailsPage
-          project={project} details={page} onClose={closePage}
+          project={project} details={withUnitDetails(project, page, units, pending)} onClose={closePage}
           onPlanScene={page.planScene ? () => { setPage(null); void follow({ link: page.planScene, at: [50, 50] }); } : undefined}
         />
       )}
