@@ -4,7 +4,7 @@
  * Everything drawn unscaled over a scene's map (MapStage `chrome`): pins,
  * building labels, tooltip, the bottom bar (Day/Night, legend, marker
  * groups) and the bottom-end column: floor picker above the toolbar (sound,
- * project tools, zoom).
+ * project tools, zoom). project.ui can hide these or move them to the other corner.
  */
 import { useState } from "react";
 import { centroid } from "@/lib/project";
@@ -19,6 +19,7 @@ import { Legend } from "./filter-panel";
 import { ProjectTools } from "./project-tools";
 import { AngleSwitch, FloorPicker, MarkerBar, ViewSwitch } from "./scene-controls";
 import { SceneSound } from "./scene-sound";
+import { useUi } from "./use-ui";
 
 export function SceneOverlays({ project, scene, hotspots, hovered, selected, colorBy, colorChoices, onColorBy, floors, angles, view, onView, onActivate, onHover }: {
   project: Project;
@@ -37,6 +38,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   onActivate: (id: string) => void;
   onHover: (id: string | null) => void;
 }) {
+  const ui = useUi(project.ui);
   const [hidden, setHidden] = useState<string[]>([]);
   const markers: Marker[] = scene.markers ?? [];
   const categories = project.markerCategories ?? {};
@@ -61,6 +63,30 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
     ? hotspots.filter((h) => !h.dimmed && !unseen(h) && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
     : [];
 
+  const bottom = scene.films?.length ? "bottom-28" : "bottom-4";
+  // The sidebar's checkboxes already show these colours on desktop; phones keep the key (their filters fold away).
+  const inSidebar = ui.desktop.filter.visible && !ui.desktop.filter.collapsed && !!colorBy && scene.filters?.categories?.includes(colorBy);
+  const legend = ui.legend.visible && colorBy ? <Legend project={project} categoryId={colorBy} hotspots={hotspots} choices={colorChoices} onPick={onColorBy} /> : null;
+  /** The controls placed in a corner: floor picker above the toolbar. */
+  const column = (corner: "bottom-left" | "bottom-right") => {
+    const here = (c: { visible: boolean; position: string }) => c.visible && c.position === corner;
+    const picker = here(ui.floorPicker) && floors.length > 1;
+    const sound = corner === "bottom-right" && scene.audio;
+    if (!picker && !sound && !here(ui.projectTools) && !here(ui.zoomControls)) return null;
+    return (
+      <div className={cx("pointer-events-none absolute", corner === "bottom-left" ? "start-4 top-20 bottom-4 flex flex-col items-start" : "end-4 top-20 bottom-4 flex flex-col items-end", "justify-end gap-2")}>
+        {picker && <FloorPicker floors={floors} current={scene.floor !== undefined ? scene.id : undefined} />}
+        <div className="pointer-events-auto flex shrink-0 flex-col gap-2">
+          {sound && <SceneSound src={sound} />}
+          {here(ui.projectTools) && <ProjectTools project={project} />}
+          {here(ui.zoomControls) && <ZoomControls />}
+        </div>
+      </div>
+    );
+  };
+  const left = column("bottom-left");
+  const right = column("bottom-right");
+
   return (
     <>
       <HotspotLabels labels={labels} />
@@ -69,27 +95,20 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
       {tip && !callouts.length && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       {/* Above the film strip (scene.films) when there is one. */}
-      <div className={cx("pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-16", scene.films?.length ? "bottom-28" : "bottom-4")}>
+      <div className={cx("pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-16", bottom)}>
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
-        {colorBy && (
-          // The sidebar's checkboxes already show these colours on desktop; phones keep the key (their filters fold away).
-          <div className={scene.filters?.categories?.includes(colorBy) ? "md:hidden" : undefined}>
-            <Legend project={project} categoryId={colorBy} hotspots={hotspots} choices={colorChoices} onPick={onColorBy} />
-          </div>
-        )}
-        {scene.markerFilter !== false && <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />}
+        {legend && ui.legend.position === "bottom" && <div className={inSidebar ? "md:hidden" : undefined}>{legend}</div>}
+        {ui.markerBar.visible && scene.markerFilter !== false && <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />}
       </div>
       {/* Bottom-end column: the floor picker sits above the toolbar and scrolls
           in whatever height is left under the top bar. */}
-      <div className="pointer-events-none absolute end-4 top-20 bottom-4 flex flex-col items-end justify-end gap-2">
-        <FloorPicker floors={floors} current={scene.floor !== undefined ? scene.id : undefined} />
-        <div className="pointer-events-auto flex shrink-0 flex-col gap-2">
-          {scene.audio && <SceneSound src={scene.audio} />}
-          <ProjectTools project={project} />
-          <ZoomControls />
-        </div>
-      </div>
+      {right}
+      {left}
+      {/* A legend in a corner stands beside that corner's controls. */}
+      {legend && ui.legend.position !== "bottom" && (
+        <div className={cx("pointer-events-none absolute max-w-72", bottom, ui.legend.position === "bottom-left" ? (left ? "start-16" : "start-4") : right ? "end-16" : "end-4", inSidebar && "md:hidden")}>{legend}</div>
+      )}
     </>
   );
 }

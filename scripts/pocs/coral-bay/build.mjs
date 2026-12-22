@@ -301,6 +301,22 @@ const project = {
   name: "Coral Bay Residences",
   rootScene: "uae",
   theme: { brand: "#0e7490" },
+  // The standard layout, spelled out (contract/ui.ts): change it here, or a rebuild puts this back.
+  ui: {
+    preset: "sidebar-left",
+    components: {
+      filter: { visible: true, position: "left", collapsed: false, width: 320 },
+      search: { visible: true },
+      legend: { visible: true, position: "bottom" },
+      markerBar: { visible: true },
+      floorPicker: { visible: true, position: "bottom-right" },
+      zoomControls: { visible: true, position: "bottom-right" },
+      projectTools: { visible: true, position: "bottom-right" },
+      breadcrumb: { visible: true },
+      detailPanel: { visible: true, position: "right", mode: "panel", width: 320 },
+    },
+    mobile: { filter: { collapsed: true } },
+  },
   about: {
     demo: true, developer: "Coral Bay Developments (fictional)", location: "Jumeirah, Dubai",
     tagline: "Island residences on the Jumeirah coast",

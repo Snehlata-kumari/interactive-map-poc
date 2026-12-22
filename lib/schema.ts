@@ -13,6 +13,9 @@ export interface Project {
   rootScene: string;
   /** Overrides the design-system brand colour (`--color-brand`). */
   theme?: { brand?: string };
+  /** Which on-screen parts show, and where. Without it: the standard layout
+   *  (defaults, presets and precedence in contract/ui.ts). */
+  ui?: Ui;
   /** Filterable dimensions (status, type…); hotspots pick one value each. */
   categories?: Record<string, Category>;
   /** Numeric fields (area, price…): card rows and range filters. */
@@ -32,6 +35,43 @@ export interface Project {
   nearby?: { label: string; distance?: string; category?: string }[];
   paymentPlans?: PaymentPlan[];
   scenes: Scene[];
+}
+
+type Shown = { visible?: boolean };
+type Corner = "bottom-left" | "bottom-right";
+type LegendPlace = "bottom" | Corner;
+
+export interface Ui {
+  /** Sets several components at once; `components` overrides it. */
+  preset?: "sidebar-left" | "sidebar-right" | "map-only";
+  components?: {
+    /** `collapsed`: starts closed, with a Filters button to open it. `width`: 240–480 px. */
+    filter?: Shown & { position?: "left" | "right"; collapsed?: boolean; width?: number };
+    /** The search box inside the filter panel. */
+    search?: Shown;
+    legend?: Shown & { position?: LegendPlace };
+    markerBar?: Shown;
+    floorPicker?: Shown & { position?: Corner };
+    zoomControls?: Shown & { position?: Corner };
+    /** About, gallery and full screen. */
+    projectTools?: Shown & { position?: Corner };
+    /** The trail only: the Back button always stays. */
+    breadcrumb?: Shown;
+    /** The card of a clicked unit or marker: a floating "panel" or a full-height "drawer". */
+    detailPanel?: Shown & { position?: "left" | "right"; mode?: "panel" | "drawer"; width?: number };
+  };
+  /** Overrides below 768 px, where the filter and the card are bottom sheets. */
+  mobile?: {
+    filter?: Shown & { collapsed?: boolean };
+    search?: Shown;
+    legend?: Shown & { position?: LegendPlace };
+    markerBar?: Shown;
+    floorPicker?: Shown & { position?: Corner };
+    zoomControls?: Shown & { position?: Corner };
+    projectTools?: Shown & { position?: Corner };
+    breadcrumb?: Shown;
+    detailPanel?: Shown;
+  };
 }
 
 export interface About {

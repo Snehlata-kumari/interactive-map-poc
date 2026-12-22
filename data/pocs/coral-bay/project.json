@@ -4,6 +4,53 @@
  "theme": {
   "brand": "#0e7490"
  },
+ "ui": {
+  "preset": "sidebar-left",
+  "components": {
+   "filter": {
+    "visible": true,
+    "position": "left",
+    "collapsed": false,
+    "width": 320
+   },
+   "search": {
+    "visible": true
+   },
+   "legend": {
+    "visible": true,
+    "position": "bottom"
+   },
+   "markerBar": {
+    "visible": true
+   },
+   "floorPicker": {
+    "visible": true,
+    "position": "bottom-right"
+   },
+   "zoomControls": {
+    "visible": true,
+    "position": "bottom-right"
+   },
+   "projectTools": {
+    "visible": true,
+    "position": "bottom-right"
+   },
+   "breadcrumb": {
+    "visible": true
+   },
+   "detailPanel": {
+    "visible": true,
+    "position": "right",
+    "mode": "panel",
+    "width": 320
+   }
+  },
+  "mobile": {
+   "filter": {
+    "collapsed": true
+   }
+  }
+ },
  "about": {
   "demo": true,
   "developer": "Coral Bay Developments (fictional)",

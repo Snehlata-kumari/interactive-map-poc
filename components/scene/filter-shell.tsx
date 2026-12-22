@@ -6,11 +6,13 @@ import type { Hotspot, Project, Scene } from "@/lib/schema";
 import { Button, IconButton, PANEL, cx } from "../ui";
 import { ChevronIcon, CloseIcon, FilterIcon } from "../ui/icons";
 import { FilterPanel } from "./filter-panel";
+import { useUi } from "./use-ui";
 
 /** The map area with the scene's filters: a sidebar on desktop (a card
  *  floating over the stage on video scenes, which stay full screen, as on
  *  ICTReD's façades), a "Filters" button + bottom sheet on phones. `actions`
- *  (from the layout, e.g. the POC switcher) sit top-end next to that button. */
+ *  (from the layout, e.g. the POC switcher) sit top-end next to that button.
+ *  project.ui sets its side, width, and whether it starts closed. */
 export function FilterShell({ project, scene, hotspots, value, onChange, shown, actions, children }: {
   project: Project;
   scene: Scene;
@@ -21,23 +23,26 @@ export function FilterShell({ project, scene, hotspots, value, onChange, shown, 
   actions?: ReactNode;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const ui = useUi(project.ui);
+  const [open, setOpen] = useState(!ui.phone.filter.collapsed);
+  const [collapsed, setCollapsed] = useState(ui.desktop.filter.collapsed);
+  const right = ui.desktop.filter.position === "right";
+  const width = ui.desktop.filter.width;
   const floating = !!scene.video;
-  const hasFilters = !!(scene.filters?.categories?.length || scene.filters?.ranges?.length || scene.filters?.search);
-  const panel = <FilterPanel project={project} scene={scene} hotspots={hotspots} value={value} onChange={onChange} shown={shown} />;
+  const hasFilters = ui.filter.visible && !!(scene.filters?.categories?.length || scene.filters?.ranges?.length || (scene.filters?.search && ui.search.visible));
+  const panel = <FilterPanel project={project} scene={scene} hotspots={hotspots} value={value} onChange={onChange} shown={shown} search={ui.search.visible} />;
 
   return (
     <>
-      {hasFilters && !floating && (
-        <aside className="hidden w-80 shrink-0 overflow-y-auto border-e border-line bg-surface pt-16 md:block" aria-label="Filters">
+      {hasFilters && !floating && !collapsed && (
+        <aside style={{ width }} className={cx("hidden w-80 shrink-0 overflow-y-auto", right ? "order-last border-s" : "border-e", "border-line bg-surface pt-16 md:block")} aria-label="Filters">
           {panel}
         </aside>
       )}
       <div className="group/shell relative min-w-0 flex-1" data-filters={hasFilters && floating && !collapsed ? "open" : undefined}>
         {children}
         {hasFilters && floating && (
-          <aside aria-label="Filters" className={cx(PANEL, "absolute start-4 top-18 z-10 hidden w-64 overflow-hidden md:block")}>
+          <aside aria-label="Filters" style={{ width }} className={cx(PANEL, "absolute", right ? "end-16" : "start-4", "top-18 z-10 hidden w-64 overflow-hidden md:block")}>
             <button
               type="button"
               aria-expanded={!collapsed}
@@ -53,6 +58,12 @@ export function FilterShell({ project, scene, hotspots, value, onChange, shown, 
         <div className="absolute end-4 top-4 z-10 flex gap-2">
           {hasFilters && (
             <Button className="md:hidden" onClick={() => setOpen(true)}>
+              <FilterIcon /> Filters
+            </Button>
+          )}
+          {/* A docked sidebar that starts closed needs a way to open it on desktop. */}
+          {hasFilters && !floating && ui.desktop.filter.collapsed && (
+            <Button className="max-md:hidden" aria-expanded={!collapsed} onClick={() => setCollapsed((c) => !c)}>
               <FilterIcon /> Filters
             </Button>
           )}

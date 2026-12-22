@@ -16,10 +16,12 @@ export interface Step { label: string; onClick?: () => void }
 /** Back button + breadcrumb along the path the user took (root → this scene),
  *  then any `steps` inside it. With steps, the scene's crumb calls `onScene`
  *  and Back calls `onUp` (one step up) instead of navigating. */
-export function TopBar({ project, chain, steps = [], onScene, onUp }: {
+export function TopBar({ project, chain, steps = [], trail = true, onScene, onUp }: {
   project: Project;
   chain: Scene[];
   steps?: Step[];
+  /** `false` (project.ui): only the Back button. */
+  trail?: boolean;
   onScene?: () => void;
   onUp?: () => void;
 }) {
@@ -39,7 +41,7 @@ export function TopBar({ project, chain, steps = [], onScene, onUp }: {
           <BackIcon />
         </Link>
       )}
-      <nav aria-label="Breadcrumb" className={cx(PANEL, "pointer-events-auto min-w-0 rounded-control px-3 py-2 text-sm")}>
+      {trail && <nav aria-label="Breadcrumb" className={cx(PANEL, "pointer-events-auto min-w-0 rounded-control px-3 py-2 text-sm")}>
         <ol className="flex min-w-0 items-center gap-1.5">
           {chain.map((s, i) => (
             <Fragment key={s.id}>
@@ -67,7 +69,7 @@ export function TopBar({ project, chain, steps = [], onScene, onUp }: {
             </Fragment>
           ))}
         </ol>
-      </nav>
+      </nav>}
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type JSX } from "react";
+import { useEffect, useRef, type CSSProperties, type JSX } from "react";
 import { formatValue } from "@/lib/project";
+import type { ResolvedUi } from "@/contract/ui.ts";
 import type { Info, Media, Project } from "@/lib/schema";
 import { Button, Chip, IconButton, PANEL, cx } from "../ui";
 import { CloseIcon, CubeIcon, FileIcon, GalleryIcon, PlanIcon, PlayIcon, TourIcon } from "../ui/icons";
@@ -40,11 +41,18 @@ export function cardRows(project: Project, { info, values = {} }: CardContent) {
   ];
 }
 
-/** Details card: a side panel on desktop, a bottom sheet on mobile.
+/** Where the card sits on desktop, by project.ui.detailPanel (mode, side). */
+const PLACE = {
+  panel: { right: "sm:end-16 sm:top-20 sm:bottom-auto", left: "sm:start-16 sm:top-20 sm:bottom-auto" },
+  drawer: { right: "sm:end-0 sm:top-16 sm:bottom-0 sm:max-h-none sm:rounded-e-none", left: "sm:start-0 sm:top-16 sm:bottom-0 sm:max-h-none sm:rounded-s-none" },
+};
+
+/** Details card: a side panel (or drawer) on desktop, a bottom sheet on mobile.
  *  Non-modal dialog — takes focus on open, Esc closes, map stays usable. */
-export function InfoCard({ project, content, onClose, onAction, onMedia, onDetails }: {
+export function InfoCard({ project, content, layout, onClose, onAction, onMedia, onDetails }: {
   project: Project;
   content: CardContent;
+  layout: ResolvedUi["detailPanel"];
   onClose: () => void;
   onAction: () => void;
   /** Open `info.media[i]` in the media viewer. */
@@ -83,7 +91,8 @@ export function InfoCard({ project, content, onClose, onAction, onMedia, onDetai
       role="dialog"
       aria-label={title}
       tabIndex={-1}
-      className={cx(PANEL, "absolute inset-x-2 bottom-2 z-20 flex max-h-[70dvh] flex-col overflow-hidden outline-none sm:inset-x-auto sm:end-16 sm:top-20 sm:bottom-auto sm:w-80")}
+      style={layout.width ? ({ "--card-width": `${layout.width}px` } as CSSProperties) : undefined}
+      className={cx(PANEL, "absolute inset-x-2 bottom-2 z-20 flex max-h-[70dvh] flex-col overflow-hidden outline-none sm:inset-x-auto", PLACE[layout.mode][layout.position], layout.width ? "sm:w-(--card-width)" : "sm:w-80")}
     >
       {/* The rounded box clips; this inner box scrolls, so the scrollbar keeps inside its corners. */}
       <div className="min-h-0 overflow-y-auto overscroll-contain">

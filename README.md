@@ -165,6 +165,15 @@ façade unit goes straight to its floor), or opens `href`, or just zooms closer.
 In dev, mistakes in the file (a bad parent, a link to a missing scene, a point
 outside 0–100) are listed in the browser console.
 
+### Layout (`ui`)
+
+`ui` in `project.json` hides or moves the filter, search, legend, marker groups,
+floor picker, zoom buttons, project tools, breadcrumb and details card, with
+separate settings for phones. Leave it out for the standard layout. Every
+setting is listed in `contract/README.md`; `data/pocs/coral-bay/project.json` has
+the standard layout written out (its build script `scripts/pocs/coral-bay/build.mjs`
+holds the same block: change both).
+
 ## Making a new project
 
 **From the SVG editor (recommended).** Draw the scenes and shapes in the editor

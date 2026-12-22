@@ -16,13 +16,15 @@ import { RangeSlider } from "../ui/range-slider";
  *  slider spans the values left by the other filters. The header button reads
  *  "Clear all" while everything shows (unticks every option, so no shapes
  *  show) and "Reset" once anything is filtered (everything back). */
-export function FilterPanel({ project, scene, hotspots, value, onChange, shown }: {
+export function FilterPanel({ project, scene, hotspots, value, onChange, shown, search = true }: {
   project: Project;
   scene: Scene;
   hotspots: Hotspot[];
   value: FilterState;
   onChange: (next: FilterState) => void;
   shown: number;
+  /** project.ui can hide the search box. */
+  search?: boolean;
 }) {
   const config = scene.filters ?? {};
   const toggle = (e: ChangeEvent<HTMLInputElement>) => {
@@ -44,7 +46,7 @@ export function FilterPanel({ project, scene, hotspots, value, onChange, shown }
         {isActive(value) && <Button variant="ghost" onClick={() => onChange(EMPTY_FILTERS)}>Clear all</Button>}
       </div>
 
-      {config.search !== false && (
+      {search && config.search !== false && (
         <label className="flex h-9 items-center gap-2 rounded-control border border-line px-2.5 focus-within:border-brand">
           <SearchIcon />
           <input

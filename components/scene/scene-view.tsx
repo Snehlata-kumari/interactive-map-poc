@@ -30,6 +30,7 @@ import { OrbitLayer, type Turner } from "./orbit-layer";
 import { placeOnOrbit } from "@/lib/orbit-hotspots";
 import { TourView } from "./tour-view";
 import { UnitExplore } from "./unit-explore";
+import { useUi } from "./use-ui";
 
 type Target = { link?: string; href?: string; at: Point };
 
@@ -43,6 +44,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const { project: loaded, units, base, actions } = useProject();
   // The scene's own category colours (scene.palette), if any.
   const project = useMemo(() => withPalette(loaded, scene.palette), [loaded, scene.palette]);
+  const ui = useUi(project.ui);
   const router = useRouter();
   const stage = useRef<StageApi | null>(null);
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
@@ -123,7 +125,8 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     const x = find(id);
     if (!x) return;
     const hasData = "points" in x && (Object.keys(x.categories ?? {}).length || Object.keys(x.values ?? {}).length);
-    if (x.info || (hasData && !x.link)) select(id);
+    // With the card hidden (project.ui), a click goes straight to what the shape opens.
+    if (ui.detailPanel.visible && (x.info || (hasData && !x.link))) select(id);
     else void follow({ link: x.link, href: "href" in x ? x.href : undefined, at: at(x) });
   };
 
@@ -216,18 +219,18 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         {film && <FilmView film={film} />}
         {scene.films?.length && !placing ? <FilmStrip films={scene.films} image={image} value={film ? film.id : null} onChange={setFilmId} /> : null}
         {scene.orbit && !placing && !film && <OrbitControls frames={scene.orbit.frames} frame={turn} turner={turner} />}
-        <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} onScene={zoomOut} onUp={zoomOut} />
+        <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} trail={ui.breadcrumb.visible} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
         {card && exploring && !placing && (
           <UnitExplore
             title={card.info?.title ?? card.title} subtitle={card.info?.subtitle} chips={cardChips(project, card)}
-            rows={cardRows(project, card)} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
+            rows={cardRows(project, card)} side={ui.detailPanel.position} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
           />
         )}
         {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setPage(scene.details!)} />}
         {card && !exploring && !placing && !details && !film && (
           <InfoCard
-            project={project} content={card} onClose={closeCard} onAction={followPicked}
+            project={project} content={card} layout={ui.detailPanel} onClose={closeCard} onAction={followPicked}
             onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(picked.info.details) : setDetails(true)) : undefined}
           />
         )}

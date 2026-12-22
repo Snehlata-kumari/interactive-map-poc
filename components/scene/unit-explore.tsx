@@ -6,11 +6,13 @@ import { TourIcon, ZoomOutIcon } from "../ui/icons";
 
 /** "Explore Plan" on a floor: the unit fills the screen, its key facts stay
  *  in a panel and the bottom bar offers Zoom Out (also Esc) and Enter VR. */
-export function UnitExplore({ title, subtitle, chips, rows, onZoomOut, onVr }: {
+export function UnitExplore({ title, subtitle, chips, rows, side = "right", onZoomOut, onVr }: {
   title: string;
   subtitle?: string;
   chips: { key: string; label: string; color?: string }[];
   rows: { label: string; value: string }[];
+  /** Where the facts sit: the details card's side (project.ui). */
+  side?: "left" | "right";
   onZoomOut: () => void;
   /** Opens the unit's tour; omitted when it has none. */
   onVr?: () => void;
@@ -24,7 +26,7 @@ export function UnitExplore({ title, subtitle, chips, rows, onZoomOut, onVr }: {
 
   return (
     <>
-      <section aria-label={title} className={cx(PANEL, "absolute end-16 top-20 z-20 hidden w-72 space-y-3 p-4 sm:block")}>
+      <section aria-label={title} className={cx(PANEL, "absolute", side === "left" ? "start-16" : "end-16", "top-20 z-20 hidden w-72 space-y-3 p-4 sm:block")}>
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold">{title}</h2>
           {subtitle && <p className="text-sm text-ink-muted">{subtitle}</p>}
