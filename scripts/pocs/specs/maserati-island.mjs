@@ -69,7 +69,8 @@ const towerUnits = (b) =>
   });
 /** Its units on reference 2: 16 floors (1–16), across the faces in view. */
 const towerUnits2 = (b) =>
-  orbitUnits(b, TOWER_3, () => FACE_SLOTS.map(([from, to], i) => ({ type: FACE_MIX[i], from, to })));
+  orbitUnits(b, TOWER_3, () => FACE_SLOTS.map(([from, to], i) => ({ type: FACE_MIX[i], from, to })))
+    .map((u) => ({ ...u, id: u.id.replace(`${b.code}-`, `${b.code}2-`) })); // other units than reference 1's, so other ids
 
 /** Units on a filmed tower: per model floor, the slots `perFloor` gives; `base` is added to the floor number shown. */
 function orbitUnits(b, tower, perFloor, base = 0) {

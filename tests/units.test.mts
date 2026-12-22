@@ -5,7 +5,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { resolveProject, reportProblems, readUnits, validateProject, type ContractProject, type ContractUnitsSource } from "../contract/index.ts";
-import { withUnitDetails, withUnitOptions, withUnits } from "../lib/project.ts";
+import { unitPage, withUnitDetails, withUnitOptions, withUnits } from "../lib/project.ts";
 import { envKey, fetchItems, loadUnits, unitsResponse, unitsSource } from "../lib/server/units-api.ts";
 
 const square = [[0, 0], [10, 0], [10, 10]] as [number, number][];
@@ -74,6 +74,14 @@ test("a details page follows its unit", () => {
   assert.equal(d.status, "sold");
   assert.deepEqual(d.stats, [{ label: "Bedrooms", value: 4 }, { label: "Plot area", value: 1200 }]);
   assert.deepEqual(d.specs, [{ label: "Status", value: "Sold" }, { label: "Zone", value: "North" }]);
+});
+
+test("a unit's own page says what its outline says", () => {
+  const p = resolveProject(project());
+  const details = { title: "h1", image: "/b.webp", status: "sold", specs: [{ label: "Price", value: "AED 1" }, { label: "Zone", value: "North" }] };
+  const h = { ...p.scenes[0].hotspots![0], info: { details } };
+  assert.deepEqual(unitPage(p, h), { ...details, status: "available", stats: undefined, unitRef: undefined, specs: [{ label: "Price", value: "AED 999" }, { label: "Zone", value: "North" }] });
+  assert.deepEqual(unitPage(p, { ...h, values: {} })!.specs, [{ label: "Zone", value: "North" }], "a price held back is not on the page either");
 });
 
 test("a word nobody mapped shows as sent, is reported, and shows no price", () => {

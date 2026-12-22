@@ -483,6 +483,9 @@ stay (the saved data if there are none). Text that matches no option shows as
 sent, in grey, and the server log says so. Not covered: OAuth, GraphQL, and
 APIs that must do the filtering themselves. `/preview` shows saved data only.
 
+A unit's full page (`info.details`) takes its status and numbers from its outline, so
+imported or live data shows on both.
+
 UAE is set up this way (`auth` still to be confirmed with the client). Its cutsheet
 PDF keeps its sample price.
 

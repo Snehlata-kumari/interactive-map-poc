@@ -184,6 +184,17 @@ export function withUnitDetails(p: Project, d: VillaDetails, units: Unit[], pend
   };
 }
 
+/** A unit's full page (`info.details`), saying what its outline says: an
+ *  imported or edited status, price… shows on both. */
+export function unitPage(p: Project, h: Hotspot): VillaDetails | undefined {
+  const d = h.info?.details;
+  if (!d) return undefined;
+  // A live unit without a value has it held back; a saved one just never had it.
+  const hide = h.unitRef ? Object.keys(p.values ?? {}).filter((id) => h.values?.[id] === undefined) : [];
+  const page = withUnitDetails(p, { ...d, unitRef: h.id }, [{ id: h.id, categories: h.categories, values: h.values, hide }]);
+  return { ...page, unitRef: d.unitRef };
+}
+
 const defined = <T extends object>(o: T | undefined) =>
   Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v !== undefined)) as Partial<T>;
 

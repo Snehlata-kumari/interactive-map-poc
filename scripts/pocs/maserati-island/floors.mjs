@@ -45,8 +45,8 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 /** Each 360° view and its floors: [floor numbers, plan, file name of the plan]. */
 const TOWERS = [
-  { scene: "mistral-2", plans: [[range(1, 16), SLAB_FLOOR, "mistral-2"]] },
-  { scene: "mistral", plans: BANDS.map((b) => [range(b[0], b[1]), ovalFloor(b), `mistral-${b[0]}-${b[1]}`]), slots: true },
+  { scene: "mistral-2", code: "mis2", plans: [[range(1, 16), SLAB_FLOOR, "mistral-2"]] },
+  { scene: "mistral", code: "mis", plans: BANDS.map((b) => [range(b[0], b[1]), ovalFloor(b), `mistral-${b[0]}-${b[1]}`]), slots: true },
 ];
 
 /** Pexels clips (Pexels licence): [file, Pexels id, what]. */
@@ -161,7 +161,7 @@ for (const t of TOWERS) {
     hotspotStyle: "fill", colorBy: "type", showLabels: true, explore: "Explore Plan",
     filters: { categories: ["type", "status"], ranges: ["area", "price"], search: true },
     hotspots: floor.units.map((u) => {
-      const rest = { ...byId.get(`mis-${f}${u.id}`) };
+      const rest = { ...byId.get(`${t.code}-${f}${u.id}`) };
       delete rest.slot; // the plan has its own outline, and is where the 360° view's link leads
       delete rest.link;
       return { ...rest, label: `${f}${u.id}`, points: u.outline.map(pct(floor.box)) };

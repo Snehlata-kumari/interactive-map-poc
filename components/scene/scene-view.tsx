@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, withUnitDetails, withUnits, withPalette } from "@/lib/project";
+import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
 import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
@@ -231,7 +231,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         {card && !exploring && !placing && !details && !film && (
           <InfoCard
             project={project} content={card} layout={ui.detailPanel} onClose={closeCard} onAction={followPicked}
-            onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(picked.info.details) : setDetails(true)) : undefined}
+            onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(("points" in picked && unitPage(project, picked)) || picked.info.details) : setDetails(true)) : undefined}
           />
         )}
       </FilterShell>
