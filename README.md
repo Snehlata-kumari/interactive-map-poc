@@ -174,6 +174,15 @@ setting is listed in `contract/README.md`; `data/pocs/coral-bay/project.json` ha
 the standard layout written out (its build script `scripts/pocs/coral-bay/build.mjs`
 holds the same block: change both).
 
+`"unitList": { "visible": true }` adds a **Units** tab to the filter panel: the
+units the filters leave, sorted by name or price; a row does what a click on the
+map does. Off by default; on for UAE and Coral Bay.
+
+**One page for many units:** outlines can link to the same scene with `details`
+(every 4-bedroom villa does). The page then shows the unit it was opened from
+(`?unit=<outline id>` in the URL): its name, status, price and numbers. Pictures and plan are
+the type's; the cutsheet shows only for the unit named in the page's `unitRef`.
+
 ## Making a new project
 
 **From the SVG editor (recommended).** Draw the scenes and shapes in the editor

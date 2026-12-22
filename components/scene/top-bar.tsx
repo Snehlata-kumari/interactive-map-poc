@@ -16,9 +16,11 @@ export interface Step { label: string; onClick?: () => void }
 /** Back button + breadcrumb along the path the user took (root → this scene),
  *  then any `steps` inside it. With steps, the scene's crumb calls `onScene`
  *  and Back calls `onUp` (one step up) instead of navigating. */
-export function TopBar({ project, chain, steps = [], trail = true, onScene, onUp }: {
+export function TopBar({ project, chain, query = () => "", steps = [], trail = true, onScene, onUp }: {
   project: Project;
   chain: Scene[];
+  /** What a crumb's URL keeps after its path (the unit a page is about). */
+  query?: (chain: Scene[]) => string;
   steps?: Step[];
   /** `false` (project.ui): only the Back button. */
   trail?: boolean;
@@ -30,7 +32,7 @@ export function TopBar({ project, chain, steps = [], trail = true, onScene, onUp
   const inside = steps.length > 0;
   /** URL of the i-th step: the path up to it. */
   const { base } = useProject();
-  const pathTo = (i: number) => withBase(base, chainPath(project, chain.slice(0, i + 1)));
+  const pathTo = (i: number) => withBase(base, chainPath(project, chain.slice(0, i + 1))) + query(chain.slice(0, i + 1));
   const crumb = "text-ink-muted hover:text-ink";
   return (
     <div className="pointer-events-none absolute start-4 top-4 z-10 flex max-w-[calc(100%-10rem)] items-center gap-2 md:max-w-[calc(100%-5rem)]">

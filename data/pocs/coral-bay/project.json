@@ -43,6 +43,9 @@
     "position": "right",
     "mode": "panel",
     "width": 320
+   },
+   "unitList": {
+    "visible": true
    }
   },
   "mobile": {

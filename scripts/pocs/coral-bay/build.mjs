@@ -307,6 +307,7 @@ const project = {
     components: {
       filter: { visible: true, position: "left", collapsed: false, width: 320 },
       search: { visible: true },
+      unitList: { visible: true },
       legend: { visible: true, position: "bottom" },
       markerBar: { visible: true },
       floorPicker: { visible: true, position: "bottom-right" },

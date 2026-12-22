@@ -49,6 +49,8 @@ export interface Ui {
     filter?: Shown & { position?: "left" | "right"; collapsed?: boolean; width?: number };
     /** The search box inside the filter panel. */
     search?: Shown;
+    /** The units as a list, a second tab of the filter panel (off by default). */
+    unitList?: Shown;
     legend?: Shown & { position?: LegendPlace };
     markerBar?: Shown;
     floorPicker?: Shown & { position?: Corner };
@@ -64,6 +66,7 @@ export interface Ui {
   mobile?: {
     filter?: Shown & { collapsed?: boolean };
     search?: Shown;
+    unitList?: Shown;
     legend?: Shown & { position?: LegendPlace };
     markerBar?: Shown;
     floorPicker?: Shown & { position?: Corner };

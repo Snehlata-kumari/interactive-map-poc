@@ -197,6 +197,35 @@ export function unitPage(p: Project, h: Hotspot): VillaDetails | undefined {
   return { ...page, unitRef: d.unitRef };
 }
 
+/** A page several units share (every 4-bedroom villa opens the same scene),
+ *  for the unit it was opened from: its name, status and numbers, and what its
+ *  card says under the same labels. The pictures and plan stay the type's; a
+ *  cutsheet is only shown for the unit it was made for. */
+export function sharedPage(p: Project, d: VillaDetails, h: Hotspot): VillaDetails {
+  const id = h.unitRef ?? h.id;
+  const name = h.info?.title ?? h.label ?? h.id;
+  const own = d.unitRef ? d.unitRef === id : d.title === name;
+  // "Villa 6BR · Façade Type 3 · Cluster MT07": facts, and what is after a label.
+  const facts = h.info?.subtitle?.split(" · ") ?? [];
+  const said = (label: string) => h.info?.rows?.find((r) => r.label === label)?.value ?? facts.find((f) => f.startsWith(`${label} `))?.slice(label.length + 1);
+  const number = (s: string) => /\d{2,}$/.exec(s)?.[0];
+  const [was, is] = [number(d.title), number(name)];
+  const row = (r: { label: string; value: string }) => ({
+    ...r,
+    value: said(r.label) ?? (r.value === d.title ? name : was && is && number(r.value) === was ? r.value.slice(0, -was.length) + is : r.value),
+  });
+  const page: VillaDetails = {
+    ...d,
+    title: name,
+    subtitle: facts.length ? facts.slice(0, d.subtitle?.length ?? facts.length) : d.subtitle,
+    stats: d.stats?.map((s) => ({ ...s, value: Number(said(s.label) ?? NaN) || s.value })),
+    specs: d.specs?.map(row),
+    location: d.location?.map(row),
+    cutsheet: own ? d.cutsheet : undefined,
+  };
+  return { ...unitPage(p, { ...h, info: { details: page } })!, unitRef: id };
+}
+
 const defined = <T extends object>(o: T | undefined) =>
   Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v !== undefined)) as Partial<T>;
 

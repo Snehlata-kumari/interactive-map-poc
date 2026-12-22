@@ -7,10 +7,10 @@
  * The card can open media (VR, plans) and a full details page.
  */
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
+import { centroid, chainFromPath, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, sharedPage, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
 import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
@@ -32,7 +32,7 @@ import { TourView } from "./tour-view";
 import { UnitExplore } from "./unit-explore";
 import { useUi } from "./use-ui";
 
-type Target = { link?: string; href?: string; at: Point };
+type Target = { link?: string; href?: string; at: Point; from?: string };
 
 // The SVG placement tool loads only while its switch is on.
 const PlacementOverlay = dynamic(() => import("../svg-placement/svg-placement").then((m) => m.PlacementOverlay), { ssr: false });
@@ -46,6 +46,8 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const project = useMemo(() => withPalette(loaded, scene.palette), [loaded, scene.palette]);
   const ui = useUi(project.ui);
   const router = useRouter();
+  /** `?unit=`: the unit a shared page (scene.details) was opened from. */
+  const unitId = useSearchParams().get("unit");
   const stage = useRef<StageApi | null>(null);
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -83,6 +85,17 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     if (changed && scene.colorBy) setColorBy(changed);
     setFilters(next);
   };
+  // The page of the unit it was opened from: that unit is an outline further up the path.
+  const pageScene = chain.findLastIndex((s) => s.details);
+  const opener = unitId && pageScene > 0
+    ? chain.slice(0, pageScene).flatMap((s) => withUnits((s.hotspots ?? []).filter((h) => h.id === unitId && h.link === chain[pageScene].id), units, s.id, pending))[0]
+    : undefined;
+  const sceneDetails = scene.details && (opener ? sharedPage(project, scene.details, opener) : scene.details);
+  /** Paths through a shared page keep saying whose page it is. */
+  const unitQuery = useCallback((to: Scene[], from?: string) => {
+    const unit = to.at(-1)?.details && from ? from : unitId;
+    return unit && to.some((s) => s.details) ? `?unit=${encodeURIComponent(unit)}` : "";
+  }, [unitId]);
   const image = scene.views?.find((v) => v.id === view)?.image ?? scene.image;
 
   // Floor picker: on a floor, its siblings; on a building, its floors.
@@ -100,16 +113,17 @@ export function SceneView({ chain }: { chain: Scene[] }) {
 
   /** Zoom toward the target, then navigate (or just zoom closer). */
   const follow = useCallback(
-    async ({ link, href, at }: Target) => {
+    async ({ link, href, at, from }: Target) => {
       if (link) {
         await stage.current?.zoomTo(at, 3);
-        router.push(withBase(base, linkPath(project, chain, link)));
+        const path = linkPath(project, chain, link);
+        router.push(withBase(base, path) + unitQuery(chainFromPath(project, path.split("/").filter(Boolean)) ?? [], from));
       } else if (href) {
         if (/^https?:/.test(href)) window.open(href, "_blank", "noopener");
         else router.push(href);
       } else void stage.current?.zoomTo(at, Math.max(2.5, (stage.current?.view.scale ?? 1) * 1.6));
     },
-    [project, chain, router, base],
+    [project, chain, router, base, unitQuery],
   );
 
   const find = (id: string): (Hotspot | Marker) | undefined =>
@@ -127,7 +141,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     const hasData = "points" in x && (Object.keys(x.categories ?? {}).length || Object.keys(x.values ?? {}).length);
     // With the card hidden (project.ui), a click goes straight to what the shape opens.
     if (ui.detailPanel.visible && (x.info || (hasData && !x.link))) select(id);
-    else void follow({ link: x.link, href: "href" in x ? x.href : undefined, at: at(x) });
+    else void follow({ link: x.link, href: "href" in x ? x.href : undefined, at: at(x), from: "points" in x ? x.id : undefined });
   };
 
   const closeCard = useCallback(() => setSelected(null), []);
@@ -168,7 +182,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
       const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 1);
       setExploring(true);
       void stage.current?.zoomTo(at(picked), Math.min(8, Math.max(1.5, 80 / span)));
-    } else void follow({ link: picked.link, href: "href" in picked ? picked.href : undefined, at: at(picked) });
+    } else void follow({ link: picked.link, href: "href" in picked ? picked.href : undefined, at: at(picked), from: "points" in picked ? picked.id : undefined });
   };
 
   /** Other units of the same kind (the scene's first filter category, else
@@ -194,7 +208,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   return (
     <main className="flex h-dvh overflow-hidden">
       <h1 className="sr-only">{project.name} — {scene.title}</h1>
-      <FilterShell project={project} scene={scene} hotspots={hotspots} value={filters} onChange={filter} shown={shown} actions={actions}>
+      <FilterShell project={project} scene={scene} hotspots={hotspots} value={filters} onChange={filter} shown={shown} actions={actions} colorBy={colorBy} selected={selected} onHover={setHovered} onPick={activate}>
         <MapStage
           apiRef={stage}
           image={image}
@@ -219,7 +233,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         {film && <FilmView film={film} />}
         {scene.films?.length && !placing ? <FilmStrip films={scene.films} image={image} value={film ? film.id : null} onChange={setFilmId} /> : null}
         {scene.orbit && !placing && !film && <OrbitControls frames={scene.orbit.frames} frame={turn} turner={turner} />}
-        <TopBar project={project} chain={chain} steps={exploring && unit ? [{ label: unit }] : []} trail={ui.breadcrumb.visible} onScene={zoomOut} onUp={zoomOut} />
+        <TopBar project={project} chain={chain} query={unitQuery} steps={exploring && unit ? [{ label: unit }] : []} trail={ui.breadcrumb.visible} onScene={zoomOut} onUp={zoomOut} />
         {placing && <PlacementPanel sceneId={scene.id} />}
         {card && exploring && !placing && (
           <UnitExplore
@@ -227,7 +241,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
             rows={cardRows(project, card)} side={ui.detailPanel.position} onZoomOut={zoomOut} onVr={tourAt >= 0 ? () => setMedia(tourAt) : undefined}
           />
         )}
-        {scene.details && !card && !placing && <VillaBar details={scene.details} onOpen={() => setPage(scene.details!)} />}
+        {sceneDetails && !card && !placing && <VillaBar details={sceneDetails} onOpen={() => setPage(sceneDetails)} />}
         {card && !exploring && !placing && !details && !film && (
           <InfoCard
             project={project} content={card} layout={ui.detailPanel} onClose={closeCard} onAction={followPicked}

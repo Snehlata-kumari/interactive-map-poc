@@ -5,7 +5,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { resolveProject, reportProblems, readUnits, validateProject, type ContractProject, type ContractUnitsSource } from "../contract/index.ts";
-import { unitPage, withUnitDetails, withUnitOptions, withUnits } from "../lib/project.ts";
+import { sharedPage, unitPage, withUnitDetails, withUnitOptions, withUnits } from "../lib/project.ts";
 import { envKey, fetchItems, loadUnits, unitsResponse, unitsSource } from "../lib/server/units-api.ts";
 
 const square = [[0, 0], [10, 0], [10, 10]] as [number, number][];
@@ -177,4 +177,17 @@ test("redirects, a wrong list path and failures", async (t) => {
   assert.equal((await unitsResponse(project({ url: `${base}/a` }), "test-down")).status, 502);
   failing = false;
   assert.equal((await unitsResponse(project({ url: `${base}/a`, auth: "bearer" }), "test-a")).status, 200);
+});
+
+test("a page many units share is about the one it was opened from", () => {
+  const p = resolveProject(project());
+  const page = { title: "V-102", unitRef: "V-102", image: "/b.webp", status: "sold", subtitle: ["Villa 6BR", "Façade Type 3"], cutsheet: "/102.pdf", stats: [{ label: "Bedrooms", value: 6 }, { label: "Price", value: 9 }], specs: [{ label: "Unit", value: "Villa 102" }, { label: "Plot ID", value: "V-102" }, { label: "Façade", value: "Type 3" }, { label: "Finish", value: "Full" }], location: [{ label: "Cluster", value: "C7" }] };
+  const h = { id: "V-007", points: square, categories: { status: "available" }, values: { price: 5 }, info: { title: "V-007", subtitle: "Villa 5BR · Façade Type 2 · Cluster C5", rows: [{ label: "Bedrooms", value: "5" }] } };
+  assert.deepEqual(sharedPage(p, page, h), {
+    ...page, title: "V-007", unitRef: "V-007", status: "available", subtitle: ["Villa 5BR", "Façade Type 2"], cutsheet: undefined,
+    stats: [{ label: "Bedrooms", value: 5 }, { label: "Price", value: 5 }],
+    specs: [{ label: "Unit", value: "Villa 007" }, { label: "Plot ID", value: "V-007" }, { label: "Façade", value: "Type 2" }, { label: "Finish", value: "Full" }],
+    location: [{ label: "Cluster", value: "C5" }],
+  });
+  assert.equal(sharedPage(p, page, { ...h, id: "V-102", info: { title: "V-102" } }).cutsheet, "/102.pdf", "its own cutsheet stays");
 });
