@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 7,
     remotePatterns: IMAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname })),
   },
+  // The Dubai Explorer's pages were at /poc/verdes-by-haven, now a project.json POC.
+  async redirects() {
+    return ["palm-jumeirah", "dubai-marina"].map((page) => ({ source: `/poc/verdes-by-haven/${page}/:path*`, destination: `/poc/dubai-explorer/${page}/:path*`, permanent: false }));
+  },
   async headers() {
     return [
       { source: "/sample/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },

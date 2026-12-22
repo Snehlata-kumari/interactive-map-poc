@@ -1,5 +1,5 @@
-/** Where the Dubai explorer lives: the Verdes by Haven POC. */
-export const BASE = "/poc/verdes-by-haven";
+/** Where the Dubai Explorer lives. Its data also makes the Verdes by Haven POC (scripts/pocs/verdes-by-haven/build.mts). */
+export const BASE = "/poc/dubai-explorer";
 
 /** Every Dubai scene has its own URL; each click goes one level deeper. */
 export const ROUTES: {

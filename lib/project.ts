@@ -26,6 +26,19 @@ export const formatValue = (v: number, field: ValueField) =>
 export const floorsOf = (p: Project, from: Scene) =>
   p.scenes.filter((s) => s.floor !== undefined && opensFrom(from, s)).sort((a, b) => b.floor! - a.floor!);
 
+/** Units (hotspots with data and no onward link) in a scene, or in the scenes
+ *  it opens (a building → its floors), up to two levels down. Façade units
+ *  link to their floor, so the floors are counted, each once; so are floors
+ *  nothing is drawn for (hidden in the photo), which the floor picker opens. */
+export function unitsIn(p: Project, id: string, depth = 0): NonNullable<Hotspot["categories"]>[] {
+  const scene = getScene(p, id);
+  const hotspots = scene?.hotspots ?? [];
+  if (hotspots.some((h) => (h.categories || h.values) && !h.link)) return hotspots.map((h) => h.categories ?? {});
+  if (!scene || depth >= 2) return [];
+  const opens = new Set([...hotspots.flatMap((h) => (h.link ? [h.link] : [])), ...floorsOf(p, scene).map((f) => f.id)]);
+  return [...opens].flatMap((l) => unitsIn(p, l, depth + 1));
+}
+
 export const getScene = (p: Project, id: string) => p.scenes.find((s) => s.id === id);
 
 /** Root → scene, following `parent`: the default path to a scene. */

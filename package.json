@@ -21,6 +21,7 @@
     "import-editor": "node scripts/import-editor.mjs",
     "project:pull": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/project-pull.mjs",
     "client:package": "node scripts/client-package.mjs",
+    "verdes:build": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pocs/verdes-by-haven/build.mts",
     "poc:seed": "node scripts/pocs/seed.mjs",
     "poc:assets": "node scripts/pocs/assets.mjs"
   },

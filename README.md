@@ -18,7 +18,8 @@ npm run build && npm start
 npm run lint         # eslint
 npm run type-check   # tsc
 npm run import-editor -- ~/Downloads/new-project.json   # shapes + images from the SVG editor
-npm run poc:seed     # demo data for Maserati Island and Verdes by Haven (/poc), skips existing files
+npm run poc:seed     # demo data for Maserati Island (/poc), skips existing files
+npm run verdes:build # Verdes by Haven, from the Dubai Explorer's data and photos
 npm run poc:assets   # POC placeholders + stakeholder asset list and data sheet
 ```
 
@@ -263,10 +264,10 @@ reduced to their end points.
 
 ## POCs (`/poc`)
 
-Three showcase projects run on the same viewer and data format, each with its
+Five showcase projects run on the same viewer and data format, each with its
 own file. A switcher at the top right of their screens jumps between them. The
-fourth, Verdes by Haven, is the Phase-1 property experience: its own pages, not
-a project.json (see below).
+Dubai Explorer beside them is the hand-built Phase-1 property experience: its
+own pages, not a project.json (see below).
 
 | POC | Modelled on | Data | Images |
 |---|---|---|---|
@@ -274,16 +275,25 @@ a project.json (see below).
 | `/poc/lumen-ridge` | ICTReD, ictred.ae/project (how it works only) | `data/pocs/lumen-ridge/project.json` | `public/projects/lumen-ridge/` |
 | `/poc/maserati-island` | SAMANA Collecta, samana-collecta.com/experience | `data/pocs/maserati-island/project.json` | `public/projects/maserati-island/` |
 | `/poc/coral-bay` | Bloom map-plot demo (map-plot-dev.appskeeper.in/c3d9): floors first | `data/pocs/coral-bay/project.json` (built by `scripts/pocs/coral-bay/build.mjs`) | `public/projects/coral-bay/` |
-| `/poc/verdes-by-haven` | Phase-1 property experience (no reference) | code in `components/dubai/` | `public/uae/`, `public/palm-jumeirah/`, `public/dubai-marina/` |
+| `/poc/verdes-by-haven` | Dubai Explorer (below) | `data/pocs/verdes-by-haven/project.json` (built by `npm run verdes:build`) | `public/projects/verdes-by-haven/` and the Dubai Explorer's |
+| `/poc/dubai-explorer` | Phase-1 property experience (no reference) | code in `components/dubai/` | `public/uae/`, `public/palm-jumeirah/`, `public/dubai-marina/` |
 
-**Verdes by Haven** shows the Phase-1 property experience (from the
-`feature/phase-1-property-experience` branch): UAE satellite map → Palm Jumeirah
-from above (wide view, drone tour, places) → Dubai Marina towers → a tower's
-floors → apartment floor plan, room gallery and 360° home tour. It is code, not
-data: pages in `app/poc/verdes-by-haven/`, components in `components/dubai/`
-(towers, floors and apartments in `marina/buildings.ts`, `building/floors.ts`,
-`apartment/plans.ts`; URLs in `routes.ts`). Its old seeded data in
-`data/pocs/verdes-by-haven/` is no longer shown.
+**Verdes by Haven**: UAE map → Palm Jumeirah → eleven towers on one Dubai Marina
+photo, coloured by stage → a tower in up to three real photos (Change View) with
+its floors marked → floor plan (floor picker, filters, unit list) → apartment
+plan, photos and 360° rooms. `npm run verdes:build` makes it from the Dubai
+Explorer's own towers, floors, plans and photos, then `npm run reference:build`
+makes its API data. A floor hidden behind other buildings in the photos opens
+from the floor picker. Units and prices are samples; photo credits are in
+`docs/pocs/verdes-by-haven/CREDITS.md`.
+
+**Dubai Explorer** is that experience as it was first built (from the
+`feature/phase-1-property-experience` branch), with what the data-driven viewer
+doesn't have: the drone tour, the animated Palm and pins inside the 360° rooms.
+It is code, not data: pages in `app/poc/dubai-explorer/`, components in
+`components/dubai/` (towers, floors and apartments in `marina/buildings.ts`,
+`building/floors.ts`, `apartment/plans.ts`; URLs in `routes.ts`). Its old
+addresses under `/poc/verdes-by-haven/` redirect.
 
 **Coral Bay Residences** (fictional) focuses on a building's floors: UAE map → Jumeirah
 location with landmark icons → two island residences (the team's renders) where each floor

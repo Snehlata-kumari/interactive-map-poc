@@ -70,7 +70,23 @@
   "name": "Verdes by Haven",
   "developer": "Aldar",
   "location": "Dubai Marina, Dubai",
-  "summary": "The Phase-1 property experience: satellite map of the UAE → Palm Jumeirah from above (wide view, drone tour) → Dubai Marina towers → a tower's floors → apartment floor plan, room gallery and 360° home tour.",
+  "summary": "Skyline towers: UAE map → Palm Jumeirah → eleven towers on one Marina photo by stage → each tower in several real photos (Change View) with every floor marked → floor plan with floor picker, filters and unit list → apartment plan, photos and 360° rooms. Real photos, sample units and prices.",
+  "flow": [
+   "UAE",
+   "Palm Jumeirah",
+   "Dubai Marina",
+   "Tower",
+   "Floor",
+   "Apartment · VR"
+  ],
+  "cover": "/palm-jumeirah/tour/marina.jpg"
+ },
+ {
+  "slug": "dubai-explorer",
+  "name": "Dubai Explorer",
+  "developer": "Phase 1",
+  "location": "Dubai Marina, Dubai",
+  "summary": "The hand-built Phase-1 pages Verdes by Haven's data comes from, with their own effects: satellite map → Palm Jumeirah with a drone tour → Dubai Marina towers → floors → apartment plan, room gallery and 360° home tour.",
   "flow": [
    "UAE",
    "Palm Jumeirah",

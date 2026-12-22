@@ -15,9 +15,8 @@ export default function PocIndex() {
           <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">Proof of concept</p>
           <h1 className="text-3xl font-semibold">Interactive sales experiences</h1>
           <p className="max-w-2xl text-ink-muted">
-            Four projects on one platform and one data format. UAE (Bloom&apos;s Al Metlaa community) is the platform&apos;s first project,
-            made in the SVG editor; Lumen Ridge is a fictional project on free stock photos, films and 360° rooms; the other two use
-            placeholders and fictional inventory until the stakeholders send their assets and data sheet.
+            Five projects on one platform and one data format, each on its own template, with sample units and prices. Dubai Explorer
+            is the earlier hand-built version of Verdes by Haven.
           </p>
         </header>
         <ul className="grid gap-6 md:grid-cols-3">

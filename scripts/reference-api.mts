@@ -18,6 +18,7 @@ const POCS: Record<string, { currency: string; areaUnit: "sqm" | "sqft"; source?
   "coral-bay": { currency: "AED", areaUnit: "sqm" },
   "lumen-ridge": { currency: "USD", areaUnit: "sqm" },
   "maserati-island": { currency: "AED", areaUnit: "sqft" },
+  "verdes-by-haven": { currency: "AED", areaUnit: "sqft" },
   uae: {
     currency: "AED", areaUnit: "sqm",
     // Villas and apartments in one project: each has fields the other hasn't.
@@ -69,7 +70,7 @@ for (const [slug, poc] of Object.entries(POCS)) {
         ...(count("Bathrooms") !== undefined && { bathrooms: count("Bathrooms") }),
         ...(count("Parking") !== undefined && { parking: count("Parking") }),
         areas: { ...(c.typology ? { plot: v.area ?? null, gfa: v.gfa ?? null, interior: null } : c.apartment ? { plot: null, gfa: null, interior: v.sellable ?? null } : { total: v.area ?? null }), ...(v.interior !== undefined && { interior: v.interior }), ...(v.balcony !== undefined && { balcony: v.balcony }) },
-        attributes: { ...(row("View") && { view: row("View") }), ...((c.typology || c.apartment) && { typology: c.typology ?? null, apartment: c.apartment ?? null, facade: facade ? facade.toLowerCase().replace(" ", "-") : null }) },
+        attributes: { ...((row("View") ?? c.view) && { view: row("View") ?? c.view }), ...((c.typology || c.apartment) && { typology: c.typology ?? null, apartment: c.apartment ?? null, facade: facade ? facade.toLowerCase().replace(" ", "-") : null }) },
         updatedAt: kept?.updatedAt ?? STAMP,
       });
     }

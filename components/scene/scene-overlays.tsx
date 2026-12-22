@@ -7,7 +7,7 @@
  * project tools, zoom). project.ui can hide these or move them to the other corner.
  */
 import { useState } from "react";
-import { centroid } from "@/lib/project";
+import { centroid, unitsIn } from "@/lib/project";
 import type { Marker, Point, Project, Scene } from "@/lib/schema";
 import type { DrawnHotspot } from "../map/hotspot-layer";
 import { HotspotLabels, MarkerLayer, Tooltip } from "../map/marker-layer";
@@ -125,20 +125,10 @@ function floorOf(project: Project, h: DrawnHotspot): string | undefined {
   return floor === undefined ? undefined : `${project.values?.floor?.label ?? "Floor"} ${floor}`;
 }
 
-/** Units (hotspots with data and no onward link) in a scene, or in the
- *  scenes it opens (a building → its floors), up to two levels down. Façade
- *  units link to their floor, so the floors are counted, each once. */
-function unitsIn(project: Project, id: string, depth = 0): DrawnHotspot["categories"][] {
-  const hotspots = project.scenes.find((s) => s.id === id)?.hotspots ?? [];
-  if (hotspots.some((h) => (h.categories || h.values) && !h.link)) return hotspots.map((h) => h.categories ?? {});
-  const links = [...new Set(hotspots.flatMap((h) => (h.link ? [h.link] : [])))];
-  return depth < 2 ? links.flatMap((l) => unitsIn(project, l, depth + 1)) : [];
-}
-
 /** "112 units · 64 available" for a hotspot that opens units (a floor, a building). */
 function summary(project: Project, link?: string): string | undefined {
   const units = link ? unitsIn(project, link) : [];
   if (!units.length) return undefined;
-  const available = units.filter((u) => u?.status === "available").length;
-  return `${units.length} units${units.some((u) => u?.status) ? ` · ${available} available` : ""}`;
+  const available = units.filter((u) => u.status === "available").length;
+  return `${units.length} units${units.some((u) => u.status) ? ` · ${available} available` : ""}`;
 }
