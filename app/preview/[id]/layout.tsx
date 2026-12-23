@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PreviewLive } from "@/components/preview-live";
 import { ProjectProvider } from "@/components/project-provider";
 import { loadPreview, previewEnabled } from "@/lib/preview";
 
 export const dynamic = "force-dynamic";
 
+/** The project's name (the page asks for the same project: one request serves both). */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  return { title: `Preview · ${(await params).id}`, robots: { index: false } };
+  const preview = previewEnabled() ? await loadPreview((await params).id) : undefined;
+  return { title: preview?.ok ? preview.project.name : "Preview", robots: { index: false } };
 }
 
-/** A project from the editor, fetched on every load (lib/preview.ts). Dev only. */
+/** A project from the editor, fetched on every load (lib/preview.ts). Off in production unless PREVIEW=1. */
 export default async function PreviewLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
   if (!previewEnabled()) notFound();
   const { id } = await params;
@@ -27,10 +30,10 @@ export default async function PreviewLayout({ children, params }: { children: Re
   return (
     <ProjectProvider project={preview.project} base={`/preview/${encodeURIComponent(id)}`}>
       {children}
-      <p className="pointer-events-none fixed bottom-2 left-1/2 z-50 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs text-white">
-        Preview from the editor · reload for its latest save
-        {errors.length > 0 && ` · ${errors.length} contract error${errors.length > 1 ? "s" : ""} (first: ${errors[0].path}: ${errors[0].message})`}
-      </p>
+      <PreviewLive
+        id={id}
+        note={errors.length ? ` · ${errors.length} contract error${errors.length > 1 ? "s" : ""} (first: ${errors[0].path}: ${errors[0].message})` : undefined}
+      />
     </ProjectProvider>
   );
 }

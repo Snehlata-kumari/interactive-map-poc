@@ -1,8 +1,9 @@
 /**
- * Preview of a project still in the editor (interactive-map-editor), dev only:
+ * Preview of a project still in the editor (interactive-map-editor), in dev or with PREVIEW=1:
  * /preview/<id> fetches it over HTTP from the editor's
  * GET /api/projects/<id>?format=contract (the project contract's format) and
- * shows it with this site's viewer. No code is shared between the repos.
+ * shows it with this site's viewer. `live-…` ids are projects the deployed
+ * editor sent to its own storage ("View on POC"). No code is shared between the repos.
  * Server side only.
  */
 import fs from "node:fs";
@@ -49,6 +50,7 @@ export async function loadPreview(id: string): Promise<PreviewResult> {
   } catch {
     return { ok: false, status: 502, message: `The editor isn't reachable at ${EDITOR_URL}. Start it (npm run dev in interactive-map-editor) or set EDITOR_URL.` };
   }
+  if (res.status === 404 && id.startsWith("live-")) return { ok: false, status: 404, message: "This project isn't shared any more. Open it in the editor and press “View on POC” again." };
   if (res.status === 404) return { ok: false, status: 404, message: `The editor has no project "${id}". Names are listed at ${EDITOR_URL}/api/projects; "current" is the open one.` };
   if (!res.ok) return { ok: false, status: res.status, message: `The editor answered ${res.status} for ${url}.` };
   const json: unknown = await res.json();

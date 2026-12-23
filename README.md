@@ -424,7 +424,7 @@ build scripts and docs, the editor preview and the npm scripts that run them
 `data/project.json` uses from `public/`. It refuses an empty or invalid
 project, a non-empty `--out`, and a kept file that imports a left-out one.
 
-## Preview a project from the editor (`/preview/<id>`, dev)
+## Preview a project from the editor (`/preview/<id>`)
 
 With the editor (`interactive-map-editor`) running too, `/preview/<id>` shows
 one of its projects with this site's viewer, fetched on every load from the
@@ -438,6 +438,11 @@ contract error shows in the banner at the bottom. `EDITOR_URL` (default
 `http://localhost:3001`) says where the editor runs; previews are off in a
 production build unless `PREVIEW=1`. No code is shared between the repos: only
 HTTP and the contract.
+
+**On the deployed sites:** set `EDITOR_URL` to the deployed editor and `PREVIEW=1`. The
+editor's **View on POC** button then opens `/preview/live-…`, a project made in someone's
+browser. An open preview follows each save in the editor by itself (`components/preview-live.tsx`
+asks `/preview-version/<id>` every 4 seconds while visible).
 
 ## Content from an API (`NEXT_PUBLIC_CONTENT_SOURCE=api`)
 
