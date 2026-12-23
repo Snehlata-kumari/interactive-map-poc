@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { builtinName, iconSrc } from "@/contract/icons.ts";
 import type { Marker, MarkerCategory, Point } from "@/lib/schema";
 import { PANEL, cx } from "../ui";
 import { DestinationPin } from "./destination-pin";
@@ -17,6 +18,22 @@ export const dropIn = (i: number) => ({
 export const pulseAt = (i: number) => ({
   animationDelay: `${((i * 0.37) % 2.4).toFixed(2)}s`,
 });
+
+/** The icon disc's size (px) where the group doesn't say. */
+const DISC = { label: 22, badge: 34, glyph: 30, dot: 24 };
+
+/** A pin's icon on its disc: an SVG or built-in symbol drawn inside it
+ *  (`glyph` = its share of the disc), any other image filling it as a photo. */
+function PinImage({ icon, size, glyph, className, fallback }: { icon?: string; size: number; glyph: number; className?: string; fallback?: string }) {
+  if (!icon) return fallback;
+  const drawn = builtinName(icon) !== null || /\.svg($|\?)/.test(icon);
+  const px = drawn ? Math.round(size * glyph) : size;
+  // Files of this site go through the optimizer; SVGs and other sites' images don't.
+  if (drawn || !icon.startsWith("/"))
+    // eslint-disable-next-line @next/next/no-img-element -- see above
+    return <img src={iconSrc(icon)} alt="" className={cx(!drawn && "rounded-full object-cover", className)} style={{ width: px, height: px }} />;
+  return <Image src={icon} alt="" width={px} height={px} sizes={`${px}px`} className="rounded-full object-cover" style={{ width: px, height: px }} />;
+}
 
 /** Fixed-size pins (schools, malls…) placed with `toScreen`, so they stay
  *  readable at any zoom. Clicking one opens its card or zooms into `link`. */
@@ -59,13 +76,14 @@ export function MarkerLayer({
         const { x, y } = toScreen(m.point);
         const cat = m.category ? categories[m.category] : undefined;
         const icon = m.icon ?? cat?.icon;
-        // A line glyph (SVG) is drawn white on the pin; anything else is a photo thumbnail.
-        const glyph = !!icon && /\.svg($|\?)/.test(icon);
+        const look = cat?.style ?? (cat?.landmark ? "glyph" : cat?.compact ? "dot" : "label");
+        const size = cat?.size ?? DISC[look];
         if (m.callout && m.link)
           return (
             <DestinationPin key={m.id} marker={{ ...m, callout: m.callout }} category={cat} x={x} y={y} side={sideFor(m, x, y)} selected={m.id === selectedId} index={i} onActivate={onActivate} />
           );
-        if (cat?.landmark && icon)
+        // The icon with the name under it: a see-through disc (glyph) or one in the group's colour (badge).
+        if (cat && (look === "badge" || (look === "glyph" && icon)))
           return (
             <button
               key={m.id}
@@ -74,29 +92,30 @@ export function MarkerLayer({
               onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
               aria-pressed={m.id === selectedId}
               aria-label={`${m.label} (${cat.label})`}
-              className="group absolute flex w-26 -translate-x-1/2 -translate-y-[15px] flex-col items-center gap-0.5 motion-safe:animate-pin-in"
-              style={{ left: x, top: y, ...dropIn(i) }}
+              className="group absolute flex w-26 -translate-x-1/2 flex-col items-center motion-safe:animate-pin-in"
+              // The name stays clear of a big disc, its ring and its growth when picked.
+              style={{ left: x, top: y - size / 2, gap: look === "badge" ? 4 + size / 20 : 2, ...dropIn(i) }}
             >
               {/* A landmark that opens the next step glows, so it reads as the way in. */}
               {m.link && (
-                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 size-[30px] -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
+                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ width: size, height: size, background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
               )}
               <span
                 className={cx(
-                  "relative grid size-[30px] place-items-center rounded-full bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] transition-[scale,background-color] group-hover:scale-110 group-hover:bg-ink/55",
-                  m.id === selectedId && "scale-110 bg-ink/60 ring-2 ring-white",
+                  "relative grid shrink-0 place-items-center rounded-full transition-[scale,background-color] group-hover:scale-110",
+                  look === "badge" ? "shadow-panel ring-2 ring-white" : "bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] group-hover:bg-ink/55",
+                  m.id === selectedId && (look === "badge" ? "scale-110 ring-4" : "scale-110 bg-ink/60 ring-2 ring-white"),
                 )}
-                style={cat.color ? { boxShadow: `0 0 0 3px ${cat.color}55` } : undefined}
+                style={{ width: size, height: size, ...(look === "badge" ? { background: cat.color ?? "var(--color-brand)" } : cat.color ? { boxShadow: `0 0 0 3px ${cat.color}55` } : {}) }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
-                <img src={icon} alt="" className="size-[18px] drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" />
+                <PinImage icon={icon} size={size} glyph={0.6} className={look === "glyph" ? "drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" : undefined} fallback={cat.label.charAt(0)} />
               </span>
               <span className="text-center text-[8.5px] leading-tight font-bold tracking-wider text-white uppercase [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_0_8px_rgb(0_0_0/0.5)]">
                 {m.label}
               </span>
             </button>
           );
-        if (cat?.compact)
+        if (cat && look === "dot")
           return (
             <button
               key={m.id}
@@ -107,12 +126,14 @@ export function MarkerLayer({
               aria-label={`${m.label} (${cat.label})`}
               title={m.label}
               className={cx(
-                "absolute isolate grid size-6 -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in",
+                "absolute isolate grid -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in",
                 m.id === selectedId && "scale-125 ring-brand",
               )}
               style={{
                 left: x,
                 top: y,
+                width: size,
+                height: size,
                 background: cat.color ?? "var(--color-brand)",
                 ...dropIn(i),
               }}
@@ -125,21 +146,7 @@ export function MarkerLayer({
                   ...pulseAt(i),
                 }}
               />
-              {glyph ? (
-                // eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph
-                <img src={icon} alt="" className="size-4" />
-              ) : icon ? (
-                <Image
-                  src={icon}
-                  alt=""
-                  width={24}
-                  height={24}
-                  sizes="24px"
-                  className="size-6 rounded-full"
-                />
-              ) : (
-                cat.label.charAt(0)
-              )}
+              <PinImage icon={icon} size={size} glyph={0.67} fallback={cat.label.charAt(0)} />
             </button>
           );
         return (
@@ -172,30 +179,12 @@ export function MarkerLayer({
                 />
               </span>
             </span>
-            {glyph ? (
-              <span
-                className="grid size-[22px] place-items-center rounded-full bg-brand"
-                style={cat?.color ? { background: cat.color } : undefined}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG glyph */}
-                <img src={icon} alt="" className="size-3.5" />
-              </span>
-            ) : icon ? (
-              <Image
-                src={icon}
-                alt=""
-                width={22}
-                height={22}
-                sizes="22px"
-                className="size-[22px] rounded-full"
-              />
-            ) : (
-              <span
-                className="size-[22px] rounded-full bg-brand"
-                style={cat?.color ? { background: cat.color } : undefined}
-                aria-hidden
-              />
-            )}
+            <span
+              className="grid shrink-0 place-items-center rounded-full bg-brand text-white"
+              style={{ width: size, height: size, ...(cat?.color && { background: cat.color }) }}
+            >
+              <PinImage icon={icon} size={size} glyph={0.64} />
+            </span>
             {m.label}
           </button>
         );

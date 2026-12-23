@@ -8,11 +8,12 @@
  */
 import { useState } from "react";
 import { centroid, unitsIn } from "@/lib/project";
-import type { Marker, Point, Project, Scene } from "@/lib/schema";
+import type { Marker, Point, Project, Route, Scene } from "@/lib/schema";
 import type { DrawnHotspot } from "../map/hotspot-layer";
 import { HotspotLabels, MarkerLayer, Tooltip } from "../map/marker-layer";
 import { ZoomControls } from "../map/zoom-controls";
 import { cx } from "../ui";
+import { RouteLayer } from "../map/route-layer";
 import { ZoneRings } from "../map/zone-rings";
 import { HotspotCallouts } from "../map/hotspot-callouts";
 import { Legend } from "./filter-panel";
@@ -21,7 +22,7 @@ import { AngleSwitch, FloorPicker, MarkerBar, ViewSwitch } from "./scene-control
 import { SceneSound } from "./scene-sound";
 import { useUi } from "./use-ui";
 
-export function SceneOverlays({ project, scene, hotspots, hovered, selected, colorBy, colorChoices, onColorBy, floors, angles, view, onView, onActivate, onHover }: {
+export function SceneOverlays({ project, scene, hotspots, hovered, selected, colorBy, colorChoices, onColorBy, floors, angles, view, onView, onActivate, onHover, route }: {
   project: Project;
   scene: Scene;
   hotspots: DrawnHotspot[];
@@ -37,6 +38,8 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   onView: (id: string) => void;
   onActivate: (id: string) => void;
   onHover: (id: string | null) => void;
+  /** The way to the picked place, and its two ends. */
+  route?: { route: Route; from: Point; to: Point };
 }) {
   const ui = useUi(project.ui);
   const [hidden, setHidden] = useState<string[]>([]);
@@ -92,6 +95,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       <HotspotLabels labels={labels} />
       <ZoneRings rings={rings} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       <HotspotCallouts callouts={callouts} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
+      {route && <RouteLayer key={route.route.id} {...route} settings={project.routes} />}
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
       {tip && !callouts.length && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       {/* Above the film strip (scene.films) when there is one. */}

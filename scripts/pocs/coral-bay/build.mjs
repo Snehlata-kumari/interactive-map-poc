@@ -278,6 +278,21 @@ const map = {
     mk("abu-dhabi", "Abu Dhabi", "city", [31.19, 65.71], "city", place("Abu Dhabi", "City", "The capital, about 140 km along the E11.", [["Drive", "1 h 30 min"]], "Capital")),
   ],
 };
+/** Ways to the places nearby from either residence. The times are the ones
+ *  under "nearby"; the distances are sample figures. [to, mode, km, minutes, points it passes] */
+const ROUTES = BUILDINGS.flatMap((b, i) => {
+  const start = [[13.6, 27.4], [27, 19.5]][i];
+  return [
+    ["beach", "walk", 0.4, 5, []],
+    ["beach", "drive", 0.9, 3, []],
+    ["port", "drive", 5.2, 10, []],
+    ["difc", "drive", 7.8, 12, [[start[0] + 12, 40], [46, 47]]],
+    ["szr", "drive", 6.1, 8, [[start[0] + 5, 42], [27, 58]]],
+    ["park", "drive", 9.4, 15, [[start[0] + 12, 40], [46, 47], [60, 57]]],
+    ["mall", "drive", 7.2, 12, []],
+    ["airport", "drive", 18.5, 25, []],
+  ].map(([to, mode, distance, minutes, via]) => ({ id: `${b.id}-${to}-${mode}`, from: `${b.id}-pin`, to, ...(via.length && { via }), mode, distance, minutes }));
+});
 const dubai = {
   id: "dubai", parent: "uae", title: "Coral Bay · Jumeirah, Dubai", image: `${BASE}/location/dubai.webp`, size: [3840, 2560], focus: [40, 40],
   markers: [
@@ -295,6 +310,7 @@ const dubai = {
     mk("mall", "City Walk & Malls", "retail", [86, 33], "shopping", place("City Walk", "Retail & dining", "Open-air shopping, dining and Dubai Mall nearby.", [["Drive", "12 min"]], "Open")),
     mk("airport", "DXB Airport", "transport", [94, 14], "airplane", place("Dubai International Airport", "Transport", "One of the world's busiest airports.", [["Drive", "25 min"]], "Open")),
   ],
+  routes: ROUTES,
 };
 
 const project = {

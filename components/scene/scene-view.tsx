@@ -11,6 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
 import { centroid, chainFromPath, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, sharedPage, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
+import { iconSrc } from "@/contract/icons.ts";
 import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
 import { MapStage, type StageApi } from "../map/map-stage";
@@ -22,6 +23,7 @@ import { VillaBar } from "../villa/villa-bar";
 import { VillaDetailsPage } from "../villa/villa-details";
 import { FilterShell } from "./filter-shell";
 import { cardChips, cardRows, InfoCard, type CardContent } from "./info-card";
+import { RouteInfo, type RouteChoice } from "./route-info";
 import { SceneOverlays } from "./scene-overlays";
 import { TopBar } from "./top-bar";
 import { OrbitControls } from "./orbit-controls";
@@ -53,6 +55,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [media, setMedia] = useState<number | null>(null);
+  /** Where the visitor said routes start, and the way they picked (car, foot). */
+  const [origin, setOrigin] = useState<string | null>(null);
+  const [way, setWay] = useState<string | null>(null);
   const [details, setDetails] = useState(false);
   /** The open villa / unit page: scene.details, or a unit card's info.details. */
   const [page, setPage] = useState<VillaDetails | null>(null);
@@ -135,9 +140,13 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     setExploring(false);
   };
 
+  /** Routes to a place, if the project shows them. */
+  const routesTo = (id: string) => (project.routes?.visible === false ? [] : (scene.routes ?? []).filter((r) => r.to === id && find(r.from)));
+
   const activate = (id: string) => {
     const x = find(id);
     if (!x) return;
+    if (routesTo(id).length) return select(id === selected ? null : id);
     const hasData = "points" in x && (Object.keys(x.categories ?? {}).length || Object.keys(x.values ?? {}).length);
     // With the card hidden (project.ui), a click goes straight to what the shape opens.
     if (ui.detailPanel.visible && (x.info || (hasData && !x.link))) select(id);
@@ -158,7 +167,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     if ("points" in m) return {};
     const cat = m.category ? project.markerCategories?.[m.category] : undefined;
     const icon = m.icon ?? cat?.icon;
-    return icon ? { icon, color: cat?.color } : {};
+    return icon ? { icon: iconSrc(icon), color: cat?.color } : {};
   };
   const card: CardContent | null = picked
     ? {
@@ -170,6 +179,14 @@ export function SceneView({ chain }: { chain: Scene[] }) {
         ...markerLook(picked),
       }
     : null;
+  const routes = picked ? routesTo(picked.id) : [];
+  const from = routes.some((r) => r.from === origin) ? origin : routes[0]?.from;
+  const ways = routes.filter((r) => r.from === from);
+  const route = ways.find((r) => r.id === way) ?? ways[0];
+  const routeChoice: RouteChoice | undefined = route && {
+    route, ways, onOrigin: setOrigin, onWay: setWay,
+    origins: [...new Set(routes.map((r) => r.from))].map((id) => ({ id, label: find(id)?.label ?? id })),
+  };
   const unit = card ? card.info?.title ?? card.title : "";
   const tours = (picked?.info?.media ?? []).map((m, i) => ({ ...m, i })).filter((m) => m.type === "tour");
   const tourAt = (tours.find((m) => m.start) ?? tours[0])?.i ?? -1; // "Enter VR" in Explore Plan
@@ -223,6 +240,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
               project={project} scene={scene} hotspots={drawn} hovered={hovered} selected={selected}
               colorBy={colorBy} colorChoices={scene.colorBy ? colorable : []} onColorBy={setColorBy}
               floors={floors} angles={angles} view={view} onView={setView} onActivate={activate} onHover={setHovered}
+              route={route && picked && !film ? { route, from: at(find(route.from)!), to: at(picked) } : undefined}
             />
           }
         >
@@ -242,8 +260,9 @@ export function SceneView({ chain }: { chain: Scene[] }) {
           />
         )}
         {sceneDetails && !card && !placing && <VillaBar details={sceneDetails} onOpen={() => setPage(sceneDetails)} />}
-        {card && !exploring && !placing && !details && !film && (
+        {card && ui.detailPanel.visible && !exploring && !placing && !details && !film && (
           <InfoCard
+            route={routeChoice && <RouteInfo choice={routeChoice} settings={project.routes} />}
             project={project} content={card} layout={ui.detailPanel} onClose={closeCard} onAction={followPicked}
             onMedia={setMedia} onDetails={hasDetails ? () => (picked?.info?.details ? setPage(("points" in picked && unitPage(project, picked)) || picked.info.details) : setDetails(true)) : undefined}
           />

@@ -166,6 +166,16 @@ façade unit goes straight to its floor), or opens `href`, or just zooms closer.
 In dev, mistakes in the file (a bad parent, a link to a missing scene, a point
 outside 0–100) are listed in the browser console.
 
+### Routes and pin looks
+
+`scenes[].routes` joins two places of a picture (marker or hotspot ids): picking `to` draws the
+way from `from`, with its card saying how and how long; two starts or two ways become a choice.
+`distance` (km) and `minutes` are the project's own figures. `routes` at the top of the file sets
+`showTime`, `showDistance`, `unit` (`km` / `mi`), `color`, `width`, `dashed`, `animate` or
+`visible: false`; one route can have its own `color`. A marker group's `style` (`label`, `badge`,
+`glyph`, `dot`) and `size` set how its pins look; `icon` is a file or `builtin:<name>`
+(`contract/icons.ts`). Coral Bay's Dubai photo is the example.
+
 ### Layout (`ui`)
 
 `ui` in `project.json` hides or moves the filter, search, legend, marker groups,

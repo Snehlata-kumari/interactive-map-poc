@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type JSX } from "react";
+import { useEffect, useRef, type CSSProperties, type JSX, type ReactNode } from "react";
 import { formatValue } from "@/lib/project";
 import type { ResolvedUi } from "@/contract/ui.ts";
 import type { Info, Media, Project } from "@/lib/schema";
@@ -49,7 +49,7 @@ const PLACE = {
 
 /** Details card: a side panel (or drawer) on desktop, a bottom sheet on mobile.
  *  Non-modal dialog — takes focus on open, Esc closes, map stays usable. */
-export function InfoCard({ project, content, layout, onClose, onAction, onMedia, onDetails }: {
+export function InfoCard({ project, content, layout, onClose, onAction, onMedia, onDetails, route }: {
   project: Project;
   content: CardContent;
   layout: ResolvedUi["detailPanel"];
@@ -59,6 +59,8 @@ export function InfoCard({ project, content, layout, onClose, onAction, onMedia,
   onMedia: (i: number) => void;
   /** Open the full details page (shown when the item has photos or amenities). */
   onDetails?: () => void;
+  /** The way there (RouteInfo). */
+  route?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { title, info, action } = content;
@@ -138,6 +140,7 @@ export function InfoCard({ project, content, layout, onClose, onAction, onMedia,
               ))}
             </dl>
           )}
+          {route}
           {/* Media buttons ("Enter VR", "Unit plan"…) and the action ("Explore Plan") share one row, equal width. */}
           {(mediaButtons.length > 0 || action) && (
             <div className={cx("grid gap-2", mediaButtons.length + (action ? 1 : 0) > 1 && "grid-cols-2")}>

@@ -29,6 +29,8 @@ export interface Project {
   /** Marker groups (landmarks, schools, pools…): a show/hide bar on scenes
    *  whose markers use them. */
   markerCategories?: Record<string, MarkerCategory>;
+  /** How routes between places show. */
+  routes?: RouteSettings;
   /** Amenities by id; a unit lists the ones it has in `info.amenities`. */
   amenities?: Record<string, string>;
   /** Nearby places (with travel time) shown in a unit's details. */
@@ -99,8 +101,42 @@ export interface MarkerCategory {
   /** Map-style landmarks (Bloom's maps): the white outline icon itself on the
    *  map with the name in capitals under it, no pin. Needs an `icon`. */
   landmark?: boolean;
-  /** Icon (SVG / image URL) for this group's markers; a marker's own `icon` wins. */
+  /** Icon (SVG / image URL, or `builtin:<name>`: contract/icons.ts) for this group's markers; a marker's own `icon` wins. */
   icon?: string;
+  /** How its pins look; wins over `compact` / `landmark`: a name on a pill,
+   *  the icon on a coloured disc or a see-through one, or a small dot. */
+  style?: "label" | "badge" | "glyph" | "dot";
+  /** The icon disc's size, screen pixels. */
+  size?: number;
+}
+
+/** The way from one place on a scene to another, shown when `to` is picked. */
+export interface Route {
+  id: string;
+  /** Marker or hotspot ids of the scene. */
+  from: string;
+  to: string;
+  /** Points it passes in between; none = a plain arc. */
+  via?: Point[];
+  mode?: "drive" | "walk" | "cycle" | "transit";
+  /** Kilometres. */
+  distance?: number;
+  minutes?: number;
+  /** Instead of the project's route colour. */
+  color?: string;
+}
+
+/** How routes look and what they say (defaults: contract/routes.ts). */
+export interface RouteSettings {
+  visible?: boolean;
+  showDistance?: boolean;
+  showTime?: boolean;
+  unit?: "km" | "mi";
+  color?: string;
+  /** Screen pixels. */
+  width?: number;
+  dashed?: boolean;
+  animate?: boolean;
 }
 
 export interface PaymentPlan {
@@ -237,6 +273,8 @@ export interface Scene {
   filters?: { categories?: string[]; ranges?: string[]; search?: boolean };
   hotspots?: Hotspot[];
   markers?: Marker[];
+  /** Routes between its places; picking a place draws the one to it. */
+  routes?: Route[];
 }
 
 export interface Hotspot {

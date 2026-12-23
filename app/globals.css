@@ -30,6 +30,13 @@
       stroke-dashoffset: -8;
     }
   }
+  /* A route draws itself from its start to the picked place. */
+  --animate-route-draw: route-draw 0.9s ease-out backwards;
+  @keyframes route-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
   /* scene.hotspotBlink: shapes fade in and out together (held steady while lit). */
   --animate-hotspot-blink: hotspot-blink 1.6s ease-in-out infinite;
   @keyframes hotspot-blink {

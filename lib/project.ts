@@ -249,7 +249,7 @@ export function checkProject(p: Project): string[] {
   const pct = (pt: Point) => pt.every((v) => typeof v === "number" && v >= 0 && v <= 100);
   if (!ids.has(p.rootScene)) problems.push(`rootScene "${p.rootScene}" is not a scene`);
   for (const [k, c] of Object.entries(p.markerCategories ?? {}))
-    if (c.landmark && !c.icon && p.scenes.some((s) => s.markers?.some((m) => m.category === k && !m.icon))) problems.push(`markerCategories.${k}: landmark markers need an icon (the category's or each marker's)`);
+    if (c.landmark && !c.style && !c.icon && p.scenes.some((s) => s.markers?.some((m) => m.category === k && !m.icon))) problems.push(`markerCategories.${k}: landmark markers need an icon (the category's or each marker's)`);
   for (const s of p.scenes ?? []) {
     if (s.parent && !ids.has(s.parent)) problems.push(`scene "${s.id}": parent "${s.parent}" not found`);
     if (s.colorBy && !p.categories?.[s.colorBy]) problems.push(`scene "${s.id}": colorBy "${s.colorBy}" not a category`);
