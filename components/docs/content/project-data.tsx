@@ -65,7 +65,7 @@ export function ProjectData() {
             ["palette", <>This scene&apos;s own category colours (<Code>{"{ status: { available: \"#84cc16\" } }"}</Code>): shapes, legend, filters and cards use them.</>],
             ["details", <>A villa&apos;s page (Al Metlaa style): a bar with the plot and <em>View details</em> opens Overview (photo, status, stat tiles, specifications, location), Floor plan (<Code>plan</Code>, <Code>planScene</Code>), Cutsheet (PDF), Explore VR (<Code>tour</Code>), Interior and Gallery from a side menu. As a unit card&apos;s <Code>info.details</Code> (with <Code>kind: &quot;unit&quot;</Code> and <Code>onFloor</Code>) it is the unit&apos;s page, with Unit Layout / On the Floor.</>],
             ["hotspotRings", <><Code>true</Code>: a blinking marker in <Code>hotspotColor</Code> with the zone&apos;s name above it marks each zone&apos;s centre; the shape shows while the marker or the area is hovered (a city on a world map, plot areas on an aerial). With <Code>hotspotOpacity</Code> the zones stay washed in <Code>hotspotColor</Code>.</>],
-            ["markerFilter", <><Code>false</Code>: no show/hide bar for the marker categories at the bottom (shown by default when the markers span two or more categories).</>],
+            ["markerFilter", <><Code>false</Code>: no show/hide bar for the marker categories at the bottom (shown by default when the markers span two or more categories). <Code>true</Code>: shown for one category too.</>],
             ["films", "Films of the same place ({ id, label, video, poster, icon? \"drone\" | \"night\" | \"film\" }): a strip of preview cards at the bottom centre plays one over the scene, with a caption and pause button at the top; \"Interactive\" goes back."],
             ["showLabels", "Always show the hotspots' labels (buildings on a masterplan, rooms on a plan)."],
             ["labelStyle", "\"callout\": each label on a card above its shape, on a thin line down to its top, with what it opens (units, available). For towers on a skyline photo. Default \"tag\"."],
@@ -107,6 +107,7 @@ export function ProjectData() {
             ["style", <>Overrides the scene&apos;s <Code>hotspotStyle</Code> for this shape (e.g. an <Code>outline</Code> region around <Code>fill</Code> districts).</>],
             ["categories / values", "Data for colours, filters and the card."],
             ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>; <Code>media</Code> (buttons such as Enter VR / Unit plan / 3D model: <Code>type</Code> is <Code>image</Code>, <Code>video</Code>, <Code>tour</Code>, <Code>pdf</Code> or <Code>model</Code>, a .glb 3D file; “Enter VR · Kitchen”-style labels become rooms of one tour, <Code>start: true</Code> picks the room it opens in, a tour&apos;s <Code>yaw</Code> the direction it faces and its <Code>links</Code> the doorways to walk through to other rooms); <Code>gallery</Code> and <Code>amenities</Code> add a full <b>View details</b> page.</>],
+            ["color", <>Its own colour (<Code>#rrggbb</Code>), instead of its category&apos;s.</>],
             ["category (markers)", <>Id in <Code>markerCategories</Code>.</>],
           ]}
         />

@@ -78,6 +78,8 @@ export function MarkerLayer({
         const icon = m.icon ?? cat?.icon;
         const look = cat?.style ?? (cat?.landmark ? "glyph" : cat?.compact ? "dot" : "label");
         const size = cat?.size ?? DISC[look];
+        const color = m.color ?? cat?.color;
+        const pulse = cat?.pulse ?? (look === "label" || look === "dot" || !!m.link);
         if (m.callout && m.link)
           return (
             <DestinationPin key={m.id} marker={{ ...m, callout: m.callout }} category={cat} x={x} y={y} side={sideFor(m, x, y)} selected={m.id === selectedId} index={i} onActivate={onActivate} />
@@ -97,8 +99,8 @@ export function MarkerLayer({
               style={{ left: x, top: y - size / 2, gap: look === "badge" ? 4 + size / 20 : 2, ...dropIn(i) }}
             >
               {/* A landmark that opens the next step glows, so it reads as the way in. */}
-              {m.link && (
-                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ width: size, height: size, background: cat.color ?? "var(--color-brand)", ...pulseAt(i) }} />
+              {pulse && (
+                <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 rounded-full motion-safe:animate-pin-pulse" style={{ width: size, height: size, background: color ?? "var(--color-brand)", ...pulseAt(i) }} />
               )}
               <span
                 className={cx(
@@ -106,7 +108,7 @@ export function MarkerLayer({
                   look === "badge" ? "shadow-panel ring-2 ring-white" : "bg-ink/35 ring-1 ring-white/25 backdrop-blur-[2px] group-hover:bg-ink/55",
                   m.id === selectedId && (look === "badge" ? "scale-110 ring-4" : "scale-110 bg-ink/60 ring-2 ring-white"),
                 )}
-                style={{ width: size, height: size, ...(look === "badge" ? { background: cat.color ?? "var(--color-brand)" } : cat.color ? { boxShadow: `0 0 0 3px ${cat.color}55` } : {}) }}
+                style={{ width: size, height: size, ...(look === "badge" ? { background: color ?? "var(--color-brand)" } : color ? { boxShadow: `0 0 0 3px ${color}55` } : {}) }}
               >
                 <PinImage icon={icon} size={size} glyph={0.6} className={look === "glyph" ? "drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" : undefined} fallback={cat.label.charAt(0)} />
               </span>
@@ -134,18 +136,20 @@ export function MarkerLayer({
                 top: y,
                 width: size,
                 height: size,
-                background: cat.color ?? "var(--color-brand)",
+                background: color ?? "var(--color-brand)",
                 ...dropIn(i),
               }}
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse"
-                style={{
-                  background: cat.color ?? "var(--color-brand)",
-                  ...pulseAt(i),
-                }}
-              />
+              {pulse && (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full motion-safe:animate-pin-pulse"
+                  style={{
+                    background: color ?? "var(--color-brand)",
+                    ...pulseAt(i),
+                  }}
+                />
+              )}
               <PinImage icon={icon} size={size} glyph={0.67} fallback={cat.label.charAt(0)} />
             </button>
           );
@@ -171,17 +175,19 @@ export function MarkerLayer({
             >
               <span
                 className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand ring-2 ring-surface"
-                style={cat?.color ? { background: cat.color } : undefined}
+                style={color ? { background: color } : undefined}
               >
-                <span
-                  className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse"
-                  style={pulseAt(i)}
-                />
+                {pulse && (
+                  <span
+                    className="absolute inset-0 rounded-full bg-inherit motion-safe:animate-pin-pulse"
+                    style={pulseAt(i)}
+                  />
+                )}
               </span>
             </span>
             <span
               className="grid shrink-0 place-items-center rounded-full bg-brand text-white"
-              style={{ width: size, height: size, ...(cat?.color && { background: cat.color }) }}
+              style={{ width: size, height: size, ...(color && { background: color }) }}
             >
               <PinImage icon={icon} size={size} glyph={0.64} />
             </span>

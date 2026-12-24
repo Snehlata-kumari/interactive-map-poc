@@ -108,6 +108,8 @@ export interface MarkerCategory {
   style?: "label" | "badge" | "glyph" | "dot";
   /** The icon disc's size, screen pixels. */
   size?: number;
+  /** Its pins ripple. Unset: labels and dots do, badges and glyphs only where the pin opens a scene. */
+  pulse?: boolean;
 }
 
 /** The way from one place on a scene to another, shown when `to` is picked. */
@@ -295,6 +297,8 @@ export interface Hotspot {
   /** Overrides the scene's `hotspotStyle` for this shape, e.g. an "outline"
    *  region around coloured "fill" districts. */
   style?: "fill" | "outline" | "hidden" | "invisible";
+  /** Its own colour (#rrggbb), instead of its category's. */
+  color?: string;
   categories?: Record<string, string>;
   values?: Record<string, number>;
   /** The client's own reference of this unit ("MT-P7-020"), which live units
@@ -312,6 +316,8 @@ export interface Marker {
   icon?: string;
   /** Id in `markerCategories` (colour, show/hide bar). */
   category?: string;
+  /** Its own colour (#rrggbb), instead of its category's. */
+  color?: string;
   link?: string;
   info?: Info;
   /** A destination's rich callout (with `link`): a card with this photo, the

@@ -76,14 +76,16 @@ export function ViewSwitch({ views, value, onChange }: {
 }
 
 /** Show/hide marker groups (Landmarks, Malls, Pools…) with counts. */
-export function MarkerBar({ markers, categories, hidden, onChange }: {
+export function MarkerBar({ always, markers, categories, hidden, onChange }: {
+  /** Shown for a single category too (scene.markerFilter: true). */
+  always?: boolean;
   markers: Marker[];
   categories: Record<string, MarkerCategory>;
   hidden: string[];
   onChange: (hidden: string[]) => void;
 }) {
   const used = Object.keys(categories).filter((c) => markers.some((m) => m.category === c));
-  if (used.length < 2) return null;
+  if (used.length < (always ? 1 : 2)) return null;
   const toggle = (e: ChangeEvent<HTMLInputElement>) => {
     const id = e.currentTarget.name;
     onChange(e.currentTarget.checked ? hidden.filter((h) => h !== id) : [...hidden, id]);

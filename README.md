@@ -103,7 +103,7 @@ project file. The shape:
   strip of preview cards at the bottom centre (Interactive first, then each film with its poster and an
   `icon`: `drone`, `night` or `film`) plays one over the scene, e.g. a drone fly-past or a night clip), `showLabels` (always show hotspot labels; `labelStyle: "callout"` puts each on a card up above
   its shape, on a thin line down to its top, with what it opens, e.g. "96 units · 57 available": for towers on a skyline photo),
-  `markerFilter: false` (no show/hide bar for the marker categories at the bottom),
+  `markerFilter` (the show/hide bar for the marker categories at the bottom: by default from two categories; `true` for one too, `false` never),
   `hotspotStyle: "invisible"` (never drawn, no ring or hover label, still clickable and focusable:
   a photo you click into, e.g. Al Metlaa's villa), `hotspotRings` (`true`: a blinking marker in `hotspotColor` with the zone's name above it marks each zone's centre; the
   shape shows on hover of the marker or the area, e.g. a city on a world map, plot areas on an aerial;
@@ -147,6 +147,7 @@ project file. The shape:
   `explore` (label of a card button that zooms onto the clicked unit, e.g.
   "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
   keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
+- Marker or hotspot: `color` (`#rrggbb`, its own colour instead of its category's). A marker category's `pulse` (`true` / `false`): its pins ripple or not.
 - Marker: `category`, `icon`. Card (`info`): `tag` (short status beside the category, e.g. "Opening Q4 2028"), `details` (the unit's full page, as a scene's `details`; replaces the property sheet), `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
   → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
   360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",

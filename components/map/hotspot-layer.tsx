@@ -5,6 +5,8 @@ import type { Hotspot } from "@/lib/schema";
 
 export interface DrawnHotspot extends Hotspot {
   color: string;
+  /** `color` is its own (hotspot.color), so it also wins over the scene's tint. */
+  own?: boolean;
   /** Filtered out: drawn faint and not focusable. */
   dimmed?: boolean;
 }
@@ -51,7 +53,7 @@ export function HotspotLayer({ hotspots, style: sceneStyle = "fill", tint, revea
         // thin edge, deeper when lit. Otherwise coloured plots or white outlines.
         const zone = !!tint && style === "outline";
         // A tint also colours "hidden" shapes (e.g. white floors shown on hover).
-        const color = zone || (tint && style === "hidden") ? tint : h.color;
+        const color = !h.own && tint && (zone || style === "hidden") ? tint : h.color;
         // While a filter is on, the matches fill deeper so they stand out on a busy photo.
         const rest = hide ? 0 : style === "fill" ? (opacity?.rest ?? (filtered ? 0.62 : 0.45)) : zone ? (opacity?.rest ?? 0.3) : 0;
         const edge = hide && !lit ? 0 : zone ? (lit ? 0.95 : (opacity?.stroke ?? 0.45)) : lit || style === "outline" ? 1 : style === "fill" ? (opacity?.stroke ?? 0.9) : 0;

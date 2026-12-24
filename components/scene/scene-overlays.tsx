@@ -103,7 +103,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
         {angles.length > 1 && <AngleSwitch angles={angles} />}
         {scene.views && scene.views.length > 1 && <ViewSwitch views={scene.views} value={view} onChange={onView} />}
         {legend && ui.legend.position === "bottom" && <div className={inSidebar ? "md:hidden" : undefined}>{legend}</div>}
-        {ui.markerBar.visible && scene.markerFilter !== false && <MarkerBar markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />}
+        {ui.markerBar.visible && scene.markerFilter !== false && <MarkerBar always={scene.markerFilter} markers={markers} categories={categories} hidden={hidden} onChange={setHidden} />}
       </div>
       {/* Bottom-end column: the floor picker sits above the toolbar and scrolls
           in whatever height is left under the top bar. */}

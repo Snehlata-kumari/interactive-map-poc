@@ -22,7 +22,7 @@ export function DestinationPin({ marker, category, x, y, selected, index, onActi
   onActivate: (id: string) => void;
   side?: "center" | "right" | "left";
 }) {
-  const color = category?.color ?? "var(--color-brand)";
+  const color = marker.color ?? category?.color ?? "var(--color-brand)";
   const { image, subtitle, cta = "Explore" } = marker.callout;
   // Off-centre, the leader drops from under the photo (32px in from that end).
   const edge = side === "right" ? "ms-[31px]" : side === "left" ? "me-[31px]" : "";

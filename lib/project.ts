@@ -111,6 +111,7 @@ export function withPalette(p: Project, palette?: Record<string, Record<string, 
 }
 
 export function hotspotColor(p: Project, h: Hotspot, colorBy?: string): string {
+  if (h.color) return h.color;
   if (!colorBy) return NEUTRAL;
   const value = h.categories?.[colorBy];
   return p.categories?.[colorBy]?.options.find((o) => o.value === value)?.color ?? NEUTRAL;

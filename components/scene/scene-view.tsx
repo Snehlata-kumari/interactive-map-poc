@@ -80,7 +80,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   const placed = useMemo(() => (scene.orbit ? placeOnOrbit(scene.orbit, hotspots, turn) : hotspots), [scene.orbit, hotspots, turn]);
   const markers = scene.markers ?? [];
   const drawn = useMemo(
-    () => placed.map((h) => ({ ...h, color: hotspotColor(project, h, colorBy), dimmed: !matches(h, filters) })),
+    () => placed.map((h) => ({ ...h, color: hotspotColor(project, h, colorBy), own: !!h.color, dimmed: !matches(h, filters) })),
     [placed, project, colorBy, filters],
   );
   const shown = hotspots.filter((h) => matches(h, filters)).length;
@@ -167,7 +167,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
     if ("points" in m) return {};
     const cat = m.category ? project.markerCategories?.[m.category] : undefined;
     const icon = m.icon ?? cat?.icon;
-    return icon ? { icon: iconSrc(icon), color: cat?.color } : {};
+    return icon ? { icon: iconSrc(icon), color: m.color ?? cat?.color } : {};
   };
   const card: CardContent | null = picked
     ? {
