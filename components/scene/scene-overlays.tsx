@@ -136,5 +136,5 @@ function summary(project: Project, link?: string): string | undefined {
   const units = link ? unitsIn(project, link) : [];
   if (!units.length) return undefined;
   const available = units.filter((u) => u.status === "available").length;
-  return `${units.length} units${units.some((u) => u.status) ? ` · ${available} available` : ""}`;
+  return `${units.length} ${units.length === 1 ? "unit" : "units"}${units.some((u) => u.status) ? ` · ${available} available` : ""}`;
 }
