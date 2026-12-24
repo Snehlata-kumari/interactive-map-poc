@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EMPTY_FILTERS, matches, type FilterState } from "@/lib/filters";
-import { centroid, chainFromPath, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, sharedPage, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
+import { centroid, chainFromPath, chainPath, floorsOf, formatValue, getScene, hotspotColor, linkPath, sharedPage, sideChain, unitPage, withUnitDetails, withUnits, withPalette } from "@/lib/project";
 import { iconSrc } from "@/contract/icons.ts";
 import type { Hotspot, Marker, Point, Scene, VillaDetails } from "@/lib/schema";
 import { HotspotLayer } from "../map/hotspot-layer";
@@ -113,7 +113,7 @@ export function SceneView({ chain }: { chain: Scene[] }) {
   // "Change View": the same place from its sibling scenes.
   const angles = (scene.angles ?? []).flatMap((a) => {
     const to = getScene(project, a.scene);
-    return to ? [{ label: a.label, current: to.id === scene.id, href: withBase(base, chainPath(project, [...chain.slice(0, -1), to])) }] : [];
+    return to ? [{ label: a.label, current: to.id === scene.id, href: withBase(base, chainPath(project, sideChain(chain, to))) }] : [];
   });
 
   /** Zoom toward the target, then navigate (or just zoom closer). */

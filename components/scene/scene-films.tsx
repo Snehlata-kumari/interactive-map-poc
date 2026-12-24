@@ -20,7 +20,7 @@ export function FilmStrip({ films, image, value, onChange }: {
   value: string | null;
   onChange: (id: string | null) => void;
 }) {
-  const cards = [{ id: "", label: "Interactive", poster: image, Icon: CubeIcon }, ...films.map((f) => ({ ...f, Icon: ICONS[f.icon ?? "film"] }))];
+  const cards = [{ id: "", label: "Interactive", poster: image as string | undefined, video: undefined as string | undefined, Icon: CubeIcon }, ...films.map((f) => ({ ...f, Icon: ICONS[f.icon ?? "film"] }))];
   return (
     <div
       role="group"
@@ -28,7 +28,7 @@ export function FilmStrip({ films, image, value, onChange }: {
       data-no-pan
       className={cx(PANEL, "pointer-events-auto absolute bottom-4 left-1/2 z-10 flex max-w-[calc(100%-2rem)] -translate-x-1/2 gap-1.5 overflow-x-auto p-1.5 [scrollbar-width:none]")}
     >
-      {cards.map(({ id, label, poster, Icon }) => {
+      {cards.map(({ id, label, poster, video, Icon }) => {
         const on = (value ?? "") === id;
         return (
           <button
@@ -41,6 +41,7 @@ export function FilmStrip({ films, image, value, onChange }: {
           >
             <span className={cx("relative block aspect-video w-full overflow-hidden rounded-[6px] bg-surface-muted ring-2 transition", on ? "ring-brand" : "ring-transparent group-hover:ring-line")}>
               {poster && <Image src={poster} alt="" fill sizes="96px" className={cx("object-cover transition duration-300", !on && "group-hover:scale-105")} />}
+              {!poster && video && <video src={`${video}#t=0.1`} preload="metadata" muted playsInline aria-hidden tabIndex={-1} className="absolute inset-0 size-full object-cover" />}
               <span className={cx("absolute start-1 top-1 grid size-5 place-items-center rounded-full [&_svg]:size-3", on ? "bg-brand text-white" : "bg-black/55 text-white")}>
                 <Icon />
               </span>

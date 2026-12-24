@@ -48,6 +48,8 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   const visible = markers.filter((m) => !m.category || !hidden.includes(m.category));
   // "invisible" areas (a photo you click into) get no ring, label or tooltip.
   const unseen = (h: { style?: string }) => (h.style ?? scene.hotspotStyle) === "invisible";
+  /** How a shape's name shows: its own choice, else the scene's. */
+  const nameOf = (h: DrawnHotspot) => h.labelStyle ?? (scene.showLabels ? (scene.labelStyle ?? "tag") : "none");
   const tip = hovered ? hotspots.find((h) => h.id === hovered && !unseen(h)) : undefined;
   // Over a ring the name is already shown: the tooltip only adds a summary (units).
   const tipSub = tip ? (summary(project, tip.link) ?? floorOf(project, tip)) : undefined;
@@ -55,15 +57,15 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
   // The zones' colour for their tags (white outlines would vanish on a white tag: brand instead).
   const ringColor = scene.hotspotColor && !/^#f{3}(f{3})?$/i.test(scene.hotspotColor) ? scene.hotspotColor : undefined;
   // Callouts: names up in the sky on a leader line from each shape's top, with its summary.
-  const callouts = scene.showLabels && scene.labelStyle === "callout" && !rings.length
-    ? hotspots.filter((h) => !h.dimmed && !unseen(h)).map((h) => {
+  const callouts = !rings.length
+    ? hotspots.filter((h) => !h.dimmed && !unseen(h) && nameOf(h) === "callout").map((h) => {
       const sub = summary(project, h.link);
       return { id: h.id, text: [h.label ?? h.id, sub].filter(Boolean).join(" · "), at: roofOf(h.points) };
     })
     : [];
   // Rings carry their names, so no separate labels on top of them.
-  const labels = scene.showLabels && !rings.length && !callouts.length
-    ? hotspots.filter((h) => !h.dimmed && !unseen(h) && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
+  const labels = !rings.length
+    ? hotspots.filter((h) => !h.dimmed && !unseen(h) && nameOf(h) === "tag" && h.id !== hovered).map((h) => ({ id: h.id, text: h.label ?? h.id, at: centroid(h.points) }))
     : [];
 
   const bottom = scene.films?.length ? "bottom-28" : "bottom-4";
@@ -97,7 +99,7 @@ export function SceneOverlays({ project, scene, hotspots, hovered, selected, col
       <HotspotCallouts callouts={callouts} color={ringColor} activeId={hovered} onActivate={onActivate} onHover={onHover} />
       {route && <RouteLayer key={route.route.id} {...route} settings={project.routes} />}
       <MarkerLayer markers={visible} categories={categories} selectedId={selected} onActivate={onActivate} />
-      {tip && !callouts.length && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
+      {tip && !callouts.some((c) => c.id === tip.id) && (!rings.length || tipSub) && <Tooltip text={tip.label ?? tip.id} sub={tipSub} at={centroid(tip.points)} lift={rings.length ? 36 : 8} />}
       {/* Above the film strip (scene.films) when there is one. */}
       <div className={cx("pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-16", bottom)}>
         {angles.length > 1 && <AngleSwitch angles={angles} />}

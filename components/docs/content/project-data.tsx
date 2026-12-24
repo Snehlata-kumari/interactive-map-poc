@@ -108,6 +108,7 @@ export function ProjectData() {
             ["categories / values", "Data for colours, filters and the card."],
             ["info", <>Details card: <Code>title</Code>, <Code>subtitle</Code>, <Code>image</Code>, <Code>description</Code>, <Code>rows</Code>, <Code>cta</Code>; <Code>media</Code> (buttons such as Enter VR / Unit plan / 3D model: <Code>type</Code> is <Code>image</Code>, <Code>video</Code>, <Code>tour</Code>, <Code>pdf</Code> or <Code>model</Code>, a .glb 3D file; “Enter VR · Kitchen”-style labels become rooms of one tour, <Code>start: true</Code> picks the room it opens in, a tour&apos;s <Code>yaw</Code> the direction it faces and its <Code>links</Code> the doorways to walk through to other rooms); <Code>gallery</Code> and <Code>amenities</Code> add a full <b>View details</b> page.</>],
             ["color", <>Its own colour (<Code>#rrggbb</Code>), instead of its category&apos;s.</>],
+            ["labelStyle (hotspots) / style (markers)", <>This one&apos;s label: <Code>none</Code>, <Code>tag</Code>, <Code>callout</Code> / <Code>label</Code>, <Code>badge</Code>, <Code>glyph</Code>, <Code>dot</Code>. Wins over the scene&apos;s / category&apos;s.</>],
             ["category (markers)", <>Id in <Code>markerCategories</Code>.</>],
           ]}
         />

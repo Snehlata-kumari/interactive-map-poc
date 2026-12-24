@@ -148,6 +148,7 @@ project file. The shape:
   "Explore Plan" on a furnished floor plan; the unit then fills the screen, joins the breadcrumb and
   keeps its facts in a panel, with *Zoom Out* (or Esc / Back) and *Enter VR* at the bottom).
 - Marker or hotspot: `color` (`#rrggbb`, its own colour instead of its category's). A marker category's `pulse` (`true` / `false`): its pins ripple or not.
+  One place's label: `labelStyle` on a hotspot (`none`, `tag`, `callout`, instead of the scene's), `style` on a marker (`label`, `badge`, `glyph`, `dot`, instead of its category's).
 - Marker: `category`, `icon`. Card (`info`): `tag` (short status beside the category, e.g. "Opening Q4 2028"), `details` (the unit's full page, as a scene's `details`; replaces the property sheet), `media` (`[{ type: "image" | "video" | "tour" | "pdf" | "model", src, label }]`
   → buttons such as *Enter VR* / *Unit plan*; a `model` is a 3D file (.glb / .gltf) to turn and zoom; a tour image is an equirectangular
   360° picture, an http `src` is embedded; items labelled "Enter VR · Kitchen",

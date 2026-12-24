@@ -76,7 +76,7 @@ export function MarkerLayer({
         const { x, y } = toScreen(m.point);
         const cat = m.category ? categories[m.category] : undefined;
         const icon = m.icon ?? cat?.icon;
-        const look = cat?.style ?? (cat?.landmark ? "glyph" : cat?.compact ? "dot" : "label");
+        const look = m.style ?? cat?.style ?? (cat?.landmark ? "glyph" : cat?.compact ? "dot" : "label");
         const size = cat?.size ?? DISC[look];
         const color = m.color ?? cat?.color;
         const pulse = cat?.pulse ?? (look === "label" || look === "dot" || !!m.link);
@@ -85,7 +85,7 @@ export function MarkerLayer({
             <DestinationPin key={m.id} marker={{ ...m, callout: m.callout }} category={cat} x={x} y={y} side={sideFor(m, x, y)} selected={m.id === selectedId} index={i} onActivate={onActivate} />
           );
         // The icon with the name under it: a see-through disc (glyph) or one in the group's colour (badge).
-        if (cat && (look === "badge" || (look === "glyph" && icon)))
+        if (look === "badge" || (look === "glyph" && icon))
           return (
             <button
               key={m.id}
@@ -93,7 +93,7 @@ export function MarkerLayer({
               data-id={m.id}
               onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
               aria-pressed={m.id === selectedId}
-              aria-label={`${m.label} (${cat.label})`}
+              aria-label={cat ? `${m.label} (${cat.label})` : m.label}
               className="group absolute flex w-26 -translate-x-1/2 flex-col items-center motion-safe:animate-pin-in"
               // The name stays clear of a big disc, its ring and its growth when picked.
               style={{ left: x, top: y - size / 2, gap: look === "badge" ? 4 + size / 20 : 2, ...dropIn(i) }}
@@ -110,14 +110,14 @@ export function MarkerLayer({
                 )}
                 style={{ width: size, height: size, ...(look === "badge" ? { background: color ?? "var(--color-brand)" } : color ? { boxShadow: `0 0 0 3px ${color}55` } : {}) }}
               >
-                <PinImage icon={icon} size={size} glyph={0.6} className={look === "glyph" ? "drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" : undefined} fallback={cat.label.charAt(0)} />
+                <PinImage icon={icon} size={size} glyph={0.6} className={look === "glyph" ? "drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]" : undefined} fallback={(cat?.label ?? m.label).charAt(0)} />
               </span>
               <span className="text-center text-[8.5px] leading-tight font-bold tracking-wider text-white uppercase [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_0_8px_rgb(0_0_0/0.5)]">
                 {m.label}
               </span>
             </button>
           );
-        if (cat && look === "dot")
+        if (look === "dot")
           return (
             <button
               key={m.id}
@@ -125,7 +125,7 @@ export function MarkerLayer({
               data-id={m.id}
               onClick={(e) => onActivate(e.currentTarget.dataset.id!)}
               aria-pressed={m.id === selectedId}
-              aria-label={`${m.label} (${cat.label})`}
+              aria-label={cat ? `${m.label} (${cat.label})` : m.label}
               title={m.label}
               className={cx(
                 "absolute isolate grid -translate-1/2 place-items-center rounded-full text-[10px] font-bold text-white shadow-panel ring-2 ring-white transition-[scale,box-shadow] hover:scale-125 motion-safe:animate-pin-in",
@@ -150,7 +150,7 @@ export function MarkerLayer({
                   }}
                 />
               )}
-              <PinImage icon={icon} size={size} glyph={0.67} fallback={cat.label.charAt(0)} />
+              <PinImage icon={icon} size={size} glyph={0.67} fallback={(cat?.label ?? m.label).charAt(0)} />
             </button>
           );
         return (

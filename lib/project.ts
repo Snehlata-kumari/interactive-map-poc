@@ -64,7 +64,17 @@ export function scenePath(p: Project, id: string): string {
  *  also one to another side of it (Change View keeps working on that path). */
 export const opensFrom = (from: Scene, to: Scene) =>
   to.parent === from.id || !!(to.parent && from.angles?.some((a) => a.scene === to.parent)) ||
-  linksTo(from, to.id) || !!to.angles?.some((a) => linksTo(from, a.scene));
+  linksTo(from, to.id) || !!to.angles?.some((a) => linksTo(from, a.scene)) ||
+  // Another side of the scene itself: only the start scene has nothing before it to open that from.
+  !!from.angles?.some((a) => a.scene === to.id);
+
+/** The way to another side of the scene on screen (Change View): in its place
+ *  on the path; the start scene's other sides come one step after it. */
+export function sideChain(chain: Scene[], to: Scene): Scene[] {
+  const at = chain.indexOf(to);
+  if (at >= 0) return chain.slice(0, at + 1);
+  return [...(chain.length > 1 ? chain.slice(0, -1) : chain), to];
+}
 
 const linksTo = (from: Scene, id: string) =>
   !!from.hotspots?.some((h) => h.link === id) || !!from.markers?.some((m) => m.link === id);

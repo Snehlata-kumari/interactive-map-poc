@@ -299,6 +299,8 @@ export interface Hotspot {
   style?: "fill" | "outline" | "hidden" | "invisible";
   /** Its own colour (#rrggbb), instead of its category's. */
   color?: string;
+  /** Its name on the map, instead of the scene's `showLabels` / `labelStyle`. */
+  labelStyle?: "none" | "tag" | "callout";
   categories?: Record<string, string>;
   values?: Record<string, number>;
   /** The client's own reference of this unit ("MT-P7-020"), which live units
@@ -318,6 +320,8 @@ export interface Marker {
   category?: string;
   /** Its own colour (#rrggbb), instead of its category's. */
   color?: string;
+  /** How this pin looks, instead of its category's `style`. */
+  style?: MarkerCategory["style"];
   link?: string;
   info?: Info;
   /** A destination's rich callout (with `link`): a card with this photo, the
